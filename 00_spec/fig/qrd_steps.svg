@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 236" width="930" height="236">
+ <style>polyline,rect,polygon,circle,path{stroke-width:1.8;stroke-linejoin:miter}polyline,path,.n{fill:none}text{font-family:CMS,'Segoe UI',Arial,sans-serif}.M{font-family:CMM,'Times New Roman',serif}.B{font-family:CMB,'Times New Roman',serif}.R{font-family:CMR,'Times New Roman',serif}.M,.B{font-size:1.1em}.k{stroke:#1f2328}.kt{fill:#1f2328}.g{stroke:#77818c}.gt{fill:#77818c}.w{stroke:#4d5661}.wt{fill:#4d5661}.s0{stroke:#1f6fc4}.s0t{fill:#1f6fc4}.s1{stroke:#d9660a}.s1t{fill:#d9660a}.s2{stroke:#2b8a3e}.s2t{fill:#2b8a3e}.s3{stroke:#9a3fa8}.s3t{fill:#9a3fa8}.fy{fill:#e3e6ea}.fo{fill:#fbd3a4}.fb{fill:#bcd6f2}.fg{fill:#c3e2b8}@media(prefers-color-scheme:dark){.k{stroke:#e6edf3}.kt{fill:#e6edf3}.g{stroke:#8b949e}.gt{fill:#8b949e}.w{stroke:#b4bdc7}.wt{fill:#b4bdc7}.s0{stroke:#6cb6ff}.s0t{fill:#6cb6ff}.s1{stroke:#f5a04c}.s1t{fill:#f5a04c}.s2{stroke:#6fd07f}.s2t{fill:#6fd07f}.s3{stroke:#d894e0}.s3t{fill:#d894e0}.fy{fill:#32383f}.fo{fill:#7d4a14}.fb{fill:#1d4c7c}.fg{fill:#2e5e2b}}</style>
+ <style>@font-face{font-family:CMS;src:url(data:font/woff;base64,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)}@font-face{font-family:CMM;src:url(data:font/woff;base64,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)}@font-face{font-family:CMB;src:url(data:font/woff;base64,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)}@font-face{font-family:CMR;src:url(data:font/woff;base64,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)}</style>
+ <defs><pattern id="x" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="g" x1="0" y1="0" x2="0" y2="6" stroke-width="1.4" stroke-opacity="0.6"/></pattern></defs>
+ <text class="kt" x="78" y="26" font-size="17" text-anchor="middle"><tspan class="B">H</tspan></text>
+ <rect class="g fy" x="14" y="44" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="30" y="65" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="46" y="44" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="62" y="65" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="78" y="44" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="94" y="65" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="110" y="44" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="126" y="65" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="14" y="76" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="30" y="97" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="46" y="76" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="62" y="97" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="78" y="76" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="94" y="97" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="110" y="76" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="126" y="97" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="14" y="108" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="30" y="129" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="46" y="108" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="62" y="129" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="78" y="108" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="94" y="129" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="110" y="108" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="126" y="129" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="14" y="140" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="30" y="161" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="46" y="140" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="62" y="161" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="78" y="140" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="94" y="161" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="110" y="140" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="126" y="161" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="k n" x="14" y="44" width="128" height="128"/>
+ <rect class="s0 n" x="14" y="44" width="32" height="128" style="stroke-width:3.2"/>
+ <polyline class="s0" points="30,196 30,183"/>
+ <polygon class="s0t" points="30,177 34.0,187.0 26.0,187.0"/>
+ <text class="s0t" x="14" y="214" font-size="14" text-anchor="start">column 0</text>
+ <polyline class="k" points="152,108 191.5,108"/>
+ <polygon class="kt" points="197.5,108 187.5,112.0 187.5,104.0"/>
+ <text class="gt" x="174.75" y="97" font-size="13.5" text-anchor="middle">round 0</text>
+ <text class="gt" x="174.75" y="128" font-size="13.5" text-anchor="middle">rotate</text>
+ <text class="kt" x="271.5" y="26" font-size="15" text-anchor="middle">after round 0</text>
+ <rect class="g fo" x="207.5" y="44" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="223.5" y="65" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">00</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g fo" x="239.5" y="44" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="255.5" y="65" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">01</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g fo" x="271.5" y="44" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="287.5" y="65" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">02</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g fo" x="303.5" y="44" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="319.5" y="65" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">03</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g n" x="207.5" y="76" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="gt" x="223.5" y="97" font-size="13.5" text-anchor="middle">0</text>
+ <rect class="g fy" x="239.5" y="76" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="255.5" y="97" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="271.5" y="76" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="287.5" y="97" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="303.5" y="76" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="319.5" y="97" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g n" x="207.5" y="108" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="gt" x="223.5" y="129" font-size="13.5" text-anchor="middle">0</text>
+ <rect class="g fy" x="239.5" y="108" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="255.5" y="129" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="271.5" y="108" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="287.5" y="129" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="303.5" y="108" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="319.5" y="129" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g n" x="207.5" y="140" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="gt" x="223.5" y="161" font-size="13.5" text-anchor="middle">0</text>
+ <rect class="g fy" x="239.5" y="140" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="255.5" y="161" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="271.5" y="140" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="287.5" y="161" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="303.5" y="140" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="319.5" y="161" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="k n" x="207.5" y="44" width="128" height="128"/>
+ <rect class="s0 n" x="239.5" y="76" width="32" height="96" style="stroke-width:3.2"/>
+ <polyline class="s0" points="255.5,196 255.5,183"/>
+ <polygon class="s0t" points="255.5,177 259.5,187.0 251.5,187.0"/>
+ <text class="s0t" x="255.5" y="214" font-size="14" text-anchor="middle">column 1</text>
+ <polyline class="k" points="345.5,108 385,108"/>
+ <polygon class="kt" points="391,108 381.0,112.0 381.0,104.0"/>
+ <text class="gt" x="368.25" y="97" font-size="13.5" text-anchor="middle">round 1</text>
+ <text class="gt" x="368.25" y="128" font-size="13.5" text-anchor="middle">rotate</text>
+ <text class="kt" x="465" y="26" font-size="15" text-anchor="middle">after round 1</text>
+ <rect class="g fo" x="401" y="44" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="417" y="65" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">00</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g fo" x="433" y="44" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="449" y="65" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">01</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g fo" x="465" y="44" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="481" y="65" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">02</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g fo" x="497" y="44" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="513" y="65" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">03</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g n" x="401" y="76" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="gt" x="417" y="97" font-size="13.5" text-anchor="middle">0</text>
+ <rect class="g fo" x="433" y="76" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="449" y="97" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">11</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g fo" x="465" y="76" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="481" y="97" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">12</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g fo" x="497" y="76" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="513" y="97" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">13</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g n" x="401" y="108" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="gt" x="417" y="129" font-size="13.5" text-anchor="middle">0</text>
+ <rect class="g n" x="433" y="108" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="gt" x="449" y="129" font-size="13.5" text-anchor="middle">0</text>
+ <rect class="g fy" x="465" y="108" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="481" y="129" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="497" y="108" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="513" y="129" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g n" x="401" y="140" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="gt" x="417" y="161" font-size="13.5" text-anchor="middle">0</text>
+ <rect class="g n" x="433" y="140" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="gt" x="449" y="161" font-size="13.5" text-anchor="middle">0</text>
+ <rect class="g fy" x="465" y="140" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="481" y="161" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="g fy" x="497" y="140" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="513" y="161" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="k n" x="401" y="44" width="128" height="128"/>
+ <rect class="s0 n" x="465" y="108" width="32" height="64" style="stroke-width:3.2"/>
+ <polyline class="s0" points="481,196 481,183"/>
+ <polygon class="s0t" points="481,177 485.0,187.0 477.0,187.0"/>
+ <text class="s0t" x="481" y="214" font-size="14" text-anchor="middle">column 2</text>
+ <polyline class="k" points="539,108 578.5,108"/>
+ <polygon class="kt" points="584.5,108 574.5,112.0 574.5,104.0"/>
+ <text class="gt" x="561.75" y="97" font-size="13.5" text-anchor="middle">round 2</text>
+ <text class="gt" x="561.75" y="128" font-size="13.5" text-anchor="middle">rotate</text>
+ <text class="kt" x="658.5" y="26" font-size="15" text-anchor="middle">after round 2</text>
+ <rect class="g fo" x="594.5" y="44" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="610.5" y="65" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">00</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g fo" x="626.5" y="44" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="642.5" y="65" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">01</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g fo" x="658.5" y="44" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="674.5" y="65" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">02</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g fo" x="690.5" y="44" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="706.5" y="65" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">03</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g n" x="594.5" y="76" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="gt" x="610.5" y="97" font-size="13.5" text-anchor="middle">0</text>
+ <rect class="g fo" x="626.5" y="76" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="642.5" y="97" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">11</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g fo" x="658.5" y="76" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="674.5" y="97" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">12</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g fo" x="690.5" y="76" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="706.5" y="97" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">13</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g n" x="594.5" y="108" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="gt" x="610.5" y="129" font-size="13.5" text-anchor="middle">0</text>
+ <rect class="g n" x="626.5" y="108" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="gt" x="642.5" y="129" font-size="13.5" text-anchor="middle">0</text>
+ <rect class="g fo" x="658.5" y="108" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="674.5" y="129" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">22</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g fo" x="690.5" y="108" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="706.5" y="129" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">23</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g n" x="594.5" y="140" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="gt" x="610.5" y="161" font-size="13.5" text-anchor="middle">0</text>
+ <rect class="g n" x="626.5" y="140" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="gt" x="642.5" y="161" font-size="13.5" text-anchor="middle">0</text>
+ <rect class="g n" x="658.5" y="140" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="gt" x="674.5" y="161" font-size="13.5" text-anchor="middle">0</text>
+ <rect class="g fy" x="690.5" y="140" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="706.5" y="161" font-size="16" text-anchor="middle"><tspan class="R">&#215;</tspan></text>
+ <rect class="k n" x="594.5" y="44" width="128" height="128"/>
+ <rect class="s0 n" x="690.5" y="140" width="32" height="32" style="stroke-width:3.2"/>
+ <polyline class="s0" points="706.5,196 706.5,183"/>
+ <polygon class="s0t" points="706.5,177 710.5,187.0 702.5,187.0"/>
+ <text class="s0t" x="722.5" y="214" font-size="14" text-anchor="end">column 3</text>
+ <polyline class="k" points="732.5,108 772,108"/>
+ <polygon class="kt" points="778,108 768.0,112.0 768.0,104.0"/>
+ <text class="gt" x="755.25" y="97" font-size="13.5" text-anchor="middle">round 3</text>
+ <text class="gt" x="755.25" y="128" font-size="13.5" text-anchor="middle">rotate</text>
+ <text class="kt" x="852" y="26" font-size="17" text-anchor="middle"><tspan class="B">R</tspan></text>
+ <rect class="g fo" x="788" y="44" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="804" y="65" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">00</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g fo" x="820" y="44" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="836" y="65" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">01</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g fo" x="852" y="44" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="868" y="65" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">02</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g fo" x="884" y="44" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="900" y="65" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">03</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g n" x="788" y="76" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="gt" x="804" y="97" font-size="13.5" text-anchor="middle">0</text>
+ <rect class="g fo" x="820" y="76" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="836" y="97" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">11</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g fo" x="852" y="76" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="868" y="97" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">12</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g fo" x="884" y="76" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="900" y="97" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">13</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g n" x="788" y="108" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="gt" x="804" y="129" font-size="13.5" text-anchor="middle">0</text>
+ <rect class="g n" x="820" y="108" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="gt" x="836" y="129" font-size="13.5" text-anchor="middle">0</text>
+ <rect class="g fo" x="852" y="108" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="868" y="129" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">22</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g fo" x="884" y="108" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="900" y="129" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">23</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="g n" x="788" y="140" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="gt" x="804" y="161" font-size="13.5" text-anchor="middle">0</text>
+ <rect class="g n" x="820" y="140" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="gt" x="836" y="161" font-size="13.5" text-anchor="middle">0</text>
+ <rect class="g n" x="852" y="140" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="gt" x="868" y="161" font-size="13.5" text-anchor="middle">0</text>
+ <rect class="g fo" x="884" y="140" width="32" height="32" style="stroke-width:1.1"/>
+ <text class="kt" x="900" y="161" font-size="14" text-anchor="middle"><tspan class="M">r</tspan><tspan class="R" dy="4" font-size="0.75em">33</tspan><tspan dy="-4">&#8203;</tspan></text>
+ <rect class="k n" x="788" y="44" width="128" height="128"/>
+</svg>

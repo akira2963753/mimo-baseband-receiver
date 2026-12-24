@@ -1,0 +1,310 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 268" width="930" height="268">
+ <style>polyline,rect,polygon,circle,path{stroke-width:1.8;stroke-linejoin:miter}polyline,path,.n{fill:none}text{font-family:CMS,'Segoe UI',Arial,sans-serif}.M{font-family:CMM,'Times New Roman',serif}.B{font-family:CMB,'Times New Roman',serif}.R{font-family:CMR,'Times New Roman',serif}.M,.B{font-size:1.1em}.k{stroke:#1f2328}.kt{fill:#1f2328}.g{stroke:#77818c}.gt{fill:#77818c}.w{stroke:#4d5661}.wt{fill:#4d5661}.s0{stroke:#1f6fc4}.s0t{fill:#1f6fc4}.s1{stroke:#d9660a}.s1t{fill:#d9660a}.s2{stroke:#2b8a3e}.s2t{fill:#2b8a3e}.s3{stroke:#9a3fa8}.s3t{fill:#9a3fa8}.fy{fill:#e3e6ea}.fo{fill:#fbd3a4}.fb{fill:#bcd6f2}.fg{fill:#c3e2b8}@media(prefers-color-scheme:dark){.k{stroke:#e6edf3}.kt{fill:#e6edf3}.g{stroke:#8b949e}.gt{fill:#8b949e}.w{stroke:#b4bdc7}.wt{fill:#b4bdc7}.s0{stroke:#6cb6ff}.s0t{fill:#6cb6ff}.s1{stroke:#f5a04c}.s1t{fill:#f5a04c}.s2{stroke:#6fd07f}.s2t{fill:#6fd07f}.s3{stroke:#d894e0}.s3t{fill:#d894e0}.fy{fill:#32383f}.fo{fill:#7d4a14}.fb{fill:#1d4c7c}.fg{fill:#2e5e2b}}</style>
+ <style>@font-face{font-family:CMS;src:url(data:font/woff;base64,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)}@font-face{font-family:CMR;src:url(data:font/woff;base64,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)}</style>
+ <defs><pattern id="x" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="g" x1="0" y1="0" x2="0" y2="6" stroke-width="1.4" stroke-opacity="0.6"/></pattern></defs>
+ <text class="kt" x="134" y="30" font-size="15.5" text-anchor="middle">Block-type</text>
+ <rect class="g fo" x="46" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="68" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="90" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="112" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="134" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="156" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="178" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="200" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="46" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="68" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="90" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="112" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="134" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="156" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="178" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="200" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="46" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="68" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="90" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="112" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="134" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="156" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="178" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="200" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="46" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="68" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="90" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="112" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="134" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="156" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="178" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="200" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="46" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="68" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="90" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="112" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="134" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="156" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="178" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="200" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="46" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="68" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="90" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="112" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="134" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="156" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="178" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="200" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="46" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="68" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="90" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="112" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="134" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="156" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="178" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="200" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="46" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="68" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="90" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="112" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="134" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="156" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="178" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="200" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="k n" x="46" y="46" width="176" height="176"/>
+ <polyline class="g" points="46,236 216,236" style="stroke-width:1.5"/>
+ <polygon class="gt" points="222,236 212.0,240.0 212.0,232.0"/>
+ <text class="kt" x="360" y="30" font-size="15.5" text-anchor="middle">Comb-type</text>
+ <rect class="g fo" x="272" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="294" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="316" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="338" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="360" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="382" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="404" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="426" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="272" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="294" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="316" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="338" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="360" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="382" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="404" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="426" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="272" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="294" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="316" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="338" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="360" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="382" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="404" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="426" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="272" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="294" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="316" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="338" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="360" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="382" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="404" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="426" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="272" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="294" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="316" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="338" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="360" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="382" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="404" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="426" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="272" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="294" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="316" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="338" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="360" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="382" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="404" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="426" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="272" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="294" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="316" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="338" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="360" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="382" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="404" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="426" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="272" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="294" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="316" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="338" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="360" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="382" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="404" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="426" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="k n" x="272" y="46" width="176" height="176"/>
+ <polyline class="g" points="272,236 442,236" style="stroke-width:1.5"/>
+ <polygon class="gt" points="448,236 438.0,240.0 438.0,232.0"/>
+ <text class="kt" x="586" y="30" font-size="15.5" text-anchor="middle">Grid-type</text>
+ <rect class="g fo" x="498" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="520" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="542" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="564" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="586" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="608" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="630" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="652" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="498" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="520" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="542" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="564" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="586" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="608" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="630" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="652" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="498" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="520" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="542" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="564" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="586" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="608" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="630" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="652" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="498" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="520" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="542" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="564" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="586" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="608" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="630" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="652" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="498" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="520" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="542" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="564" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="586" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="608" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="630" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="652" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="498" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="520" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="542" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="564" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="586" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="608" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="630" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="652" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="498" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="520" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="542" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="564" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="586" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="608" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="630" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="652" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="498" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="520" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="542" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="564" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="586" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="608" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="630" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="652" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="k n" x="498" y="46" width="176" height="176"/>
+ <polyline class="g" points="498,236 668,236" style="stroke-width:1.5"/>
+ <polygon class="gt" points="674,236 664.0,240.0 664.0,232.0"/>
+ <text class="kt" x="812" y="30" font-size="15.5" text-anchor="middle">This design</text>
+ <rect class="g fo" x="724" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="746" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="768" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="790" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="812" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="834" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="856" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="878" y="46" width="22" height="22" style="stroke-width:1"/>
+ <rect style="fill:url(#x)" x="724" y="68" width="22" height="22"/>
+ <rect class="g n" x="724" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect style="fill:url(#x)" x="746" y="68" width="22" height="22"/>
+ <rect class="g n" x="746" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect style="fill:url(#x)" x="768" y="68" width="22" height="22"/>
+ <rect class="g n" x="768" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect style="fill:url(#x)" x="790" y="68" width="22" height="22"/>
+ <rect class="g n" x="790" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="812" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="834" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="856" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="878" y="68" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="724" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="746" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="768" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="790" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="812" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="834" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="856" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="878" y="90" width="22" height="22" style="stroke-width:1"/>
+ <rect style="fill:url(#x)" x="724" y="112" width="22" height="22"/>
+ <rect class="g n" x="724" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect style="fill:url(#x)" x="746" y="112" width="22" height="22"/>
+ <rect class="g n" x="746" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect style="fill:url(#x)" x="768" y="112" width="22" height="22"/>
+ <rect class="g n" x="768" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect style="fill:url(#x)" x="790" y="112" width="22" height="22"/>
+ <rect class="g n" x="790" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="812" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="834" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="856" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="878" y="112" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="724" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="746" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="768" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="790" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="812" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="834" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="856" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="878" y="134" width="22" height="22" style="stroke-width:1"/>
+ <rect style="fill:url(#x)" x="724" y="156" width="22" height="22"/>
+ <rect class="g n" x="724" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect style="fill:url(#x)" x="746" y="156" width="22" height="22"/>
+ <rect class="g n" x="746" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect style="fill:url(#x)" x="768" y="156" width="22" height="22"/>
+ <rect class="g n" x="768" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect style="fill:url(#x)" x="790" y="156" width="22" height="22"/>
+ <rect class="g n" x="790" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="812" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="834" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="856" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="878" y="156" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="724" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="746" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="768" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fo" x="790" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="812" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="834" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="856" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="878" y="178" width="22" height="22" style="stroke-width:1"/>
+ <rect style="fill:url(#x)" x="724" y="200" width="22" height="22"/>
+ <rect class="g n" x="724" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect style="fill:url(#x)" x="746" y="200" width="22" height="22"/>
+ <rect class="g n" x="746" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect style="fill:url(#x)" x="768" y="200" width="22" height="22"/>
+ <rect class="g n" x="768" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect style="fill:url(#x)" x="790" y="200" width="22" height="22"/>
+ <rect class="g n" x="790" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="812" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="834" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="856" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="g fb" x="878" y="200" width="22" height="22" style="stroke-width:1"/>
+ <rect class="k n" x="724" y="46" width="176" height="176"/>
+ <text class="gt" x="134" y="256" font-size="14" text-anchor="middle">time</text>
+ <polyline class="g" points="32,46 32,216" style="stroke-width:1.5"/>
+ <polygon class="gt" points="32,222 28.0,212.0 36.0,212.0"/>
+ <g transform="rotate(-90 20 134.0)">
+ <text class="gt" x="20" y="138" font-size="14" text-anchor="middle">subcarrier</text>
+ </g>
+ <text class="kt" x="735" y="239" font-size="12.5" text-anchor="middle">P0</text>
+ <text class="kt" x="757" y="239" font-size="12.5" text-anchor="middle">P1</text>
+ <text class="kt" x="779" y="239" font-size="12.5" text-anchor="middle">P2</text>
+ <text class="kt" x="801" y="239" font-size="12.5" text-anchor="middle">P3</text>
+ <text class="kt" x="856" y="239" font-size="13.5" text-anchor="middle">data</text>
+ <text class="kt" x="914" y="139" font-size="15" text-anchor="middle"><tspan class="R">&#8943;</tspan></text>
+ <rect class="g fo" x="312" y="246" width="15" height="15" style="stroke-width:1.2"/>
+ <text class="kt" x="335" y="258.5" font-size="14" text-anchor="start">pilot</text>
+ <rect class="g fb" x="402" y="246" width="15" height="15" style="stroke-width:1.2"/>
+ <text class="kt" x="425" y="258.5" font-size="14" text-anchor="start">data</text>
+ <rect style="fill:url(#x)" x="492" y="246" width="15" height="15"/>
+ <rect class="g n" x="492" y="246" width="15" height="15" style="stroke-width:1.2"/>
+ <text class="kt" x="515" y="258.5" font-size="14" text-anchor="start">empty</text>
+</svg>
