@@ -1,6 +1,6 @@
 """
 Best-First detector (4x4 16-PSK), the pair search of the MIMO-detector project (bf_float in bf_fxp.py, v15j to
-v17n) without its limit tables: a node stays open while its PED is below the best leaf.
+v17n) without its limit tables: a node stays open while its PED is below the best leaf + margin.
 
 One step of the search is a lap. It goes from a node straight down to a leaf, below that node always along the nearest
 symbols:
@@ -8,35 +8,41 @@ symbols:
            other one waits for the next pair
   layer 3  the next symbol of layer 3 on the last path, up to N3 symbols
   layer 2  the next symbol of layer 2 on the last path, up to N2 symbols
-Layer 2 goes first, then layer 3, then layer 4. The search ends when no open node is below the best leaf, or after max_laps.
-The symbols of a node are taken from the nearest one on.
+Layer 2 goes first, then layer 3, then layer 4. The search ends when no node is open, or after max_laps. The symbols of a
+node are taken from the nearest one on.
+
+The LLRs need two distances per bit: the one of the best leaf, and the smallest one of a leaf where this bit has the other
+value. The second one comes from the leaves of the other laps. The margin makes the search visit more leaves that are nearly
+as close. It does not change the best leaf, unless the search stops at max_laps. Without LLRs it can be 0.
 
 norm is the distance that a layer adds for its residual e: "l2" = Re(e)^2 + Im(e)^2, or "l1" = |Re(e)| + |Im(e)|, which
 needs no multiplier but does not always lead to the ML decision.
 """
 import numpy as np
 
-from psk16 import SYM, nearest
+from psk16 import BITS, SYM, nearest
 
 N3, N2 = 8, 2
 MAX_LAPS = 128
+MARGIN = 2          # x sigma2, for the LLRs. 0 costs 1 dB in the FER of the whole receiver, 3 gains 0.1 dB for 4 more laps
 CHUNK = 16384       # vectors searched side by side
 
 ZZ = np.array([0] + [s * d for d in range(1, 8) for s in (1, -1)] + [8])       # zig-zag around the nearest symbol
 
 
-def bestfirst_float(R, y_tilde, max_laps=MAX_LAPS, norm="l2"):
+def bestfirst_float(R, y_tilde, max_laps=MAX_LAPS, norm="l2", margin=0.0):
     """
     R (N, 4, 4), y_tilde (N, S, 4) -> best leaf: phase indices of x1..x4 (N, S, 4) and its PED (N, S) in the chosen norm,
-    and the laps (N, S) of each search.
+    other_ped (N, S, 4, 4): layer, then bit (MSB first), the smallest PED of a visited leaf where this bit has the other
+    value, inf if there was none, and the laps (N, S) of each search. The margin is a distance.
     """
     assert norm in DIST, f"Unknown norm: {norm}"
     N, S = y_tilde.shape[:2]
     R = np.repeat(R, S, axis=0)
     y = y_tilde.reshape(-1, 4)
-    out = [_search(R[a:a + CHUNK], y[a:a + CHUNK], max_laps, norm) for a in range(0, N * S, CHUNK)]
-    k, ped, laps = (np.concatenate(v) for v in zip(*out))
-    return k.reshape(N, S, 4), ped.reshape(N, S), laps.reshape(N, S)
+    out = [_search(R[a:a + CHUNK], y[a:a + CHUNK], max_laps, norm, margin) for a in range(0, N * S, CHUNK)]
+    k, ped, other, laps = (np.concatenate(v) for v in zip(*out))
+    return k.reshape(N, S, 4), ped.reshape(N, S), other.reshape(N, S, 4, 4), laps.reshape(N, S)
 
 
 DIST = {"l2": lambda e: e.real ** 2 + e.imag ** 2, "l1": lambda e: np.abs(e.real) + np.abs(e.imag)}
@@ -50,11 +56,12 @@ def _symbols(z, r, norm):
     return np.argsort(DIST[norm](z[:, None] - r[:, None] * SYM), axis=1, kind="stable")
 
 
-def _search(R, y, max_laps, norm):
+def _search(R, y, max_laps, norm, margin):
     dist = DIST[norm]
     n = len(y)
     r = np.diagonal(R, axis1=1, axis2=2).real
     leaf, k_hat = np.full(n, np.inf), np.zeros((n, 4), dtype=np.uint8)
+    other_ped = np.full((n, 4, 4), np.inf)
     laps = np.zeros(n, dtype=np.int64)
     layer = np.full(n, 3)                       # where the next lap starts: column 3, 2 or 1 for layers 4, 3 and 2
     # Lists of layers 2..4 on the last path (columns 1..3): z, its symbols from the nearest one on, parent PED, position,
@@ -97,11 +104,11 @@ def _search(R, y, max_laps, norm):
         pos[a, 2], sym[a, 2], T[a, 2] = 0, lst[a, 2, 0], np.minimum(Ta, Tb)
         after[a] = at(a, 3, p[a] + 2, 16)[1]
         other = np.maximum(Ta, Tb)
-        keep = other < leaf[a]
+        keep = other < leaf[a] + margin
         wait[a] = np.where(keep, other, np.inf)
         p[a] += np.where(~keep, 2, np.where(b_first, 0, 1))
         b_done[a] = keep & b_first              # a waits, b is done
-        down[m] = first[m] | (T[a, 2] < leaf[a])
+        down[m] = first[m] | (T[a, 2] < leaf[a] + margin)
 
         a = act[layer[act] == 2]                # layer 3: its next symbol
         pos[a, 2] += 1
@@ -119,13 +126,16 @@ def _search(R, y, max_laps, norm):
         z1 = y[a, 0] - np.sum(R[a, 0, 1:] * SYM[sym[a, 1:]], axis=1)
         sym[a, 0] = nearest(z1)[0] if norm == "l2" else _symbols(z1, r[a, 0], norm)[:, 0]
         T1 = T[a, 1] + dist(z1 - r[a, 0] * SYM[sym[a, 0]])
+        # Bits that differ between this leaf and the best one: the farther of the two leaves has their other value
+        differ, far = BITS[sym[a]] != BITS[k_hat[a]], np.maximum(T1, leaf[a])[:, None, None]
+        other_ped[a] = np.where(differ, np.minimum(other_ped[a], far), other_ped[a])
         w = T1 < leaf[a]
         leaf[a[w]], k_hat[a[w]] = T1[w], sym[a[w]]
 
         more2, more3 = np.zeros((2, len(act)), dtype=bool)
-        more2[down] = at(a, 1, pos[a, 1] + 1, N2)[1] < leaf[a]
-        more3[down] = at(a, 2, pos[a, 2] + 1, N3)[1] < leaf[a]
-        more4 = np.minimum(wait[act], after[act]) < leaf[act]
+        more2[down] = at(a, 1, pos[a, 1] + 1, N2)[1] < leaf[a] + margin
+        more3[down] = at(a, 2, pos[a, 2] + 1, N3)[1] < leaf[a] + margin
+        more4 = np.minimum(wait[act], after[act]) < leaf[act] + margin
         layer[act] = np.where(more2, 1, np.where(more3, 2, 3))
         act = act[(more2 | more3 | more4) & (laps[act] < max_laps)]
-    return k_hat, leaf, laps
+    return k_hat, leaf, other_ped, laps

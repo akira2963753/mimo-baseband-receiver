@@ -1,7 +1,8 @@
 """
 Detector alone, with the true channel and without coding: BER of QRD + Best-First and sorted QRD + Best-First against exact
 ML, all on the same bits, channels and noise. Best-First runs with the L2 and with the L1 norm. The system uses QRD +
-Best-First with L2. The figure goes to results/fig/ber_ml_vs_bestfirst.png, the numbers behind it to results/csv/:
+Best-First with L2. There are no LLRs here, so the search has no margin, which does not change its best leaf. The figure
+goes to results/fig/ber_ml_vs_bestfirst.png, the numbers behind it to results/csv/:
 
     python run/run_detector.py          simulate and draw, about 2 minutes
     python run/run_detector.py --plot   only draw again from the .csv file

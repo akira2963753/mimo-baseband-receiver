@@ -32,8 +32,8 @@ MIN_ERRORS = 20         # points with fewer wrong codewords are too uncertain to
 CFG = {"true_H": SystemCfg(mode={"che": "perfect"}), "estimated_H": SystemCfg()}
 # SNR in dB: batches
 BATCHES = {
-    "true_H": {13: 10, 13.5: 10, 14: 15, 14.5: 25, 15: 50, 15.5: 80},
-    "estimated_H": {13: 10, 13.5: 10, 14: 10, 14.5: 10, 15: 20, 15.5: 30, 16: 60, 16.5: 120},
+    "true_H": {12.5: 10, 13: 10, 13.5: 20, 14: 40, 14.5: 80, 15: 120},
+    "estimated_H": {13: 10, 13.5: 10, 14: 10, 14.5: 20, 15: 40, 15.5: 80, 16: 150},
 }
 STYLE = {
     "true_H": dict(label="True channel", color=INK, marker="o", markerfacecolor="white", markeredgewidth=1.6,

@@ -1,10 +1,10 @@
 """
 LLR calculation alone, with the true channel and the true noise variance: no channel estimator or LDPC. The LLRs of the
-receiver (best leaf and 16 flipped leaves) are compared with the exact max-log LLRs, the smallest distances of all 16^4
-leaves. Both see the same bits, channels and noise. The figures go to results/fig/, the numbers behind them to
+receiver, from the leaves that the search visits, are compared with the exact max-log LLRs, the smallest distances of all
+16^4 leaves. Both see the same bits, channels and noise. The figures go to results/fig/, the numbers behind them to
 results/csv/:
 
-    llr_magnitude     size of the LLRs against the exact ones, before the limit, at one SNR
+    llr_magnitude     size of the LLRs against the exact ones, at one SNR
     llr_information   information that the LLR of one coded bit carries over the SNR
 
 Information = 1 - mean(log2(1 + exp(-a x LLR))) with x = +1 for bit 0 and -1 for bit 1: 1 if the LLRs always tell the bit,
@@ -27,7 +27,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import channel  # noqa: E402
 from ml_ref import maxlog_float  # noqa: E402
-from models.bestfirst import bestfirst_float  # noqa: E402
+from models.bestfirst import MARGIN, bestfirst_float  # noqa: E402
 from models.llr import LLR_MAX, llr_float  # noqa: E402
 from models.qrd import qrd_float  # noqa: E402
 from plot_style import INK, MUTED, csv_path, new_axes, save_fig  # noqa: E402
@@ -37,21 +37,22 @@ SEED = 2026
 N_BATCH = 500           # vectors per batch, each with its own channel
 BATCHES = 20            # per SNR
 SNR = range(10, 21)
-SNR_WORK = 15           # with the true channel the whole system reaches FER = 1% near this SNR
+SNR_WORK = 14           # with the true channel the whole system reaches FER = 1% near this SNR
 INFO_WORK = 0.7         # information of the LLRs of the receiver at this point
 SCALES = np.geomspace(0.2, 2, 47)
 BINS = np.arange(0, 12.5, 0.5)
 CURVES = {
     "exact": dict(label="Exact max-log, all 65536 leaves", color=INK, marker="o", markerfacecolor="white",
                   markeredgewidth=1.6, markersize=7.5, lw=2.6, zorder=3),
-    "limit": dict(label=f"Flipped bits, limit ±{LLR_MAX:g}", color="#2A6FB0", marker="^", markersize=7, lw=2.2, zorder=5),
-    "no_limit": dict(label="Flipped bits, no limit", color="#D63830", marker="s", markeredgecolor=INK, markersize=6, lw=2.2,
-                     zorder=4),
+    "margin": dict(label=f"Visited leaves, margin {MARGIN} σ² (receiver)", color="#2A6FB0", marker="^",
+                   markersize=7, lw=2.2, zorder=5),
+    "no_margin": dict(label="Visited leaves, no margin", color="#D63830", marker="s", markeredgecolor=INK, markersize=6,
+                      lw=2.2, zorder=4),
 }
 
 
 def _job(args):
-    """-> x (n, 4, 4), exact LLRs and LLRs of the receiver without the limit. All SNRs see the same bits and channels."""
+    """-> x (n, 4, 4), LLRs of every curve and the laps of the receiver. All SNRs see the same bits and channels."""
     snr, b = args
     rng = np.random.default_rng([SEED, 50_000, b])
     sigma2 = channel.snr_to_sigma2(snr)
@@ -59,9 +60,13 @@ def _job(args):
     H = channel.gen_channel(N_BATCH, "flat", rng, n_sc=1)
     y = channel.apply_channel(psk16_map(bits), H, sigma2, rng)
     R, y_tilde, _ = qrd_float(H[:, 0], y[:, :, 0])
-    leaf_k, leaf_ped, _ = bestfirst_float(R, y_tilde)
-    llr = llr_float(R, y_tilde, leaf_k, leaf_ped, sigma2, llr_max=np.inf)
-    return 1.0 - 2.0 * bits.reshape(-1, 4, 4), maxlog_float(R, y_tilde, sigma2)[:, 0], llr[:, 0]
+    llr = [maxlog_float(R, y_tilde, sigma2)[:, 0]]
+    for margin in (MARGIN, 0):
+        *leaf, laps = bestfirst_float(R, y_tilde, margin=margin * sigma2)
+        llr.append(llr_float(*leaf, sigma2)[:, 0])
+        if margin:
+            receiver_laps = laps[:, 0]
+    return 1.0 - 2.0 * bits.reshape(-1, 4, 4), *llr, receiver_laps
 
 
 def information(x, llr):
@@ -75,13 +80,14 @@ def simulate():
         w.writerow(["snr_dB", "vectors", *CURVES])
         res = pool.map(_job, [(s, b) for s in SNR for b in range(BATCHES)])
         for s in SNR:
-            x, exact, llr = (np.concatenate(v) for v in zip(*[next(res) for _ in range(BATCHES)]))
-            info = [information(x, v) for v in (exact, np.clip(llr, -LLR_MAX, LLR_MAX), llr)]
+            x, *llr, laps = (np.concatenate(v) for v in zip(*[next(res) for _ in range(BATCHES)]))
+            info = [information(x, v) for v in llr]
             w.writerow([s, len(x)] + [f"{v:.4f}" for v in info])
             print(f"{s} dB  " + "  ".join(f"{c} {v:.4f}" for c, v in zip(CURVES, info))
-                  + f"  other sign {np.mean(exact * llr < 0):.2%}  ({time.perf_counter() - t0:.0f} s)", flush=True)
+                  + f"  other sign {np.mean(llr[0] * llr[1] < 0):.2%}  laps {laps.mean():.1f}"
+                  + f"  ({time.perf_counter() - t0:.0f} s)", flush=True)
             if s == SNR_WORK:
-                _write_magnitude(np.abs(exact), np.abs(llr))
+                _write_magnitude(np.abs(llr[0]), np.abs(llr[1]))
 
 
 def _write_magnitude(exact, llr):
@@ -101,16 +107,16 @@ def _read(name):
 
 def plot_magnitude():
     d = _read("llr_magnitude")
-    fig, ax = new_axes(f"LLR calculation only, 4x4 16-PSK, true channel, SNR = {SNR_WORK} dB, before the limit",
-                       "Size of the exact max-log LLR", "Size of the LLR from flipped bits")
+    fig, ax = new_axes(f"LLR calculation only, 4x4 16-PSK, true channel, SNR = {SNR_WORK} dB",
+                       "Size of the exact max-log LLR", "Size of the LLR of the receiver")
     ax.fill_between(d["exact"], d["p10"], d["p90"], color="#2A6FB0", alpha=0.18, lw=0, label="Middle 80% of the LLRs")
     ax.plot(d["exact"], d["median"], color="#2A6FB0", marker="^", markersize=6, lw=2.2, zorder=4, label="Median")
-    ax.plot([0, BINS[-1]], [0, BINS[-1]], color=INK, ls="--", lw=1.6, zorder=3, label="Equal to the exact LLR")
-    ax.axhline(LLR_MAX, color="#D63830", ls=":", lw=1.8, zorder=3, label=f"Limit of the receiver, ±{LLR_MAX:g}")
+    ax.plot([0, LLR_MAX, BINS[-1]], [0, LLR_MAX, LLR_MAX], color=INK, ls="--", lw=1.6, zorder=5,
+            label=f"Equal to the exact LLR, limit ±{LLR_MAX:g}")
     ax.set_xlim(0, BINS[-1])
-    ax.set_ylim(0, 1.08 * d["p90"].max())
+    ax.set_ylim(0, 1.25 * LLR_MAX)
     ax.set_xticks(range(0, int(BINS[-1]) + 1, 2))
-    save_fig(fig, ax, "llr_magnitude", "upper left")
+    save_fig(fig, ax, "llr_magnitude", "lower right")
 
 
 def plot_information():

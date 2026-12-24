@@ -14,7 +14,7 @@ from ml_ref import maxlog_float, ml_float  # noqa: E402
 from models.che import che_float, che_smooth_float  # noqa: E402
 from models.bestfirst import MAX_LAPS, bestfirst_float  # noqa: E402
 from models.ldpc import ldpc_float  # noqa: E402
-from models.llr import flip_leaves, llr_float  # noqa: E402
+from models.llr import LLR_MAX, llr_float  # noqa: E402
 from models.qrd import qrd_float, restore_order, sorted_qrd_float  # noqa: E402
 from psk16 import BITS, SYM, bits_to_idx  # noqa: E402
 
@@ -71,11 +71,11 @@ def test_bestfirst_leaf():
     H = channel.gen_channel(2000, "flat", RNG(16), n_sc=1)
     y = channel.apply_channel(tx.psk16_map(tx.gen_bits(2000, 2, 1, RNG(17))), H, channel.snr_to_sigma2(22), RNG(18))
     R, yt, _ = qrd_float(H[:, 0], y[:, :, 0])
-    k, ped, laps = bestfirst_float(R, yt)
+    k, ped, _, laps = bestfirst_float(R, yt)
     r = yt - np.einsum("nij,nsj->nsi", R, SYM[k])
     assert k.shape == (2000, 2, 4) and np.allclose(ped, np.sum(np.abs(r) ** 2, axis=-1))
     assert laps.min() == 1 and laps.max() <= MAX_LAPS
-    k1, ped1, laps1 = bestfirst_float(R, yt, max_laps=1)            # a shorter search always has a leaf, never a better one
+    k1, ped1, _, laps1 = bestfirst_float(R, yt, max_laps=1)            # a shorter search has a leaf, never a better one
     assert (laps1 == 1).all() and np.isfinite(ped1).all() and (ped1 >= ped).all()
     assert (k1[laps == 1] == k[laps == 1]).all()
     k_ml, ped_ml = ml_float(R, yt, k, ped)
@@ -88,54 +88,56 @@ def test_bestfirst_l1():
     y = channel.apply_channel(tx.psk16_map(tx.gen_bits(2000, 1, 1, RNG(17))), H, channel.snr_to_sigma2(22), RNG(18))
     R, yt, _ = qrd_float(H[:, 0], y[:, :, 0])
     l1 = lambda k: (lambda e: np.sum(np.abs(e.real) + np.abs(e.imag), axis=-1))(yt[:, 0] - np.einsum("nij,nj->ni", R, SYM[k]))
-    k, ped, _ = bestfirst_float(R, yt, norm="l1")
+    k, ped = bestfirst_float(R, yt, norm="l1")[:2]
     assert np.allclose(ped[:, 0], l1(k[:, 0]))
     k2 = bestfirst_float(R, yt)[0][:, 0]
     assert (ped[:, 0] <= l1(k2) + 1e-9).mean() > 0.995 and 0.9 < (k2 == k[:, 0]).all(axis=-1).mean() < 1
 
 
-def test_flip_leaves():
-    """Every flipped leaf has its bit inverted, the same symbols above, the nearest ones below, and its full distance."""
-    n = 300
-    H = channel.gen_channel(n, "flat", RNG(19), n_sc=1)
-    y = channel.apply_channel(tx.psk16_map(tx.gen_bits(n, 1, 1, RNG(20))), H, channel.snr_to_sigma2(11), RNG(21))
+def _full_search(n, snr, seed):
+    """n small cases: sigma2, R, yt, and for each one all 16^4 distances with the bits of the leaves."""
+    s2, r = channel.snr_to_sigma2(snr), RNG(seed)
+    H = channel.gen_channel(n, "flat", r, n_sc=1)
+    y = channel.apply_channel(tx.psk16_map(tx.gen_bits(n, 1, 1, r)), H, s2, r)
     R, yt, _ = qrd_float(H[:, 0], y[:, :, 0])
-    best = bestfirst_float(R, yt)[0][:, 0]
-    k, ped = flip_leaves(R, yt[:, 0], best)
-    r = yt[:, 0, None, None] - np.einsum("nij,nabj->nabi", R, SYM[k])
-    assert np.allclose(ped, np.sum(np.abs(r) ** 2, axis=-1))
-    for i in range(4):
-        assert (k[:, i, :, i + 1:] == best[:, None, i + 1:]).all()
-        for b in range(4):
-            assert (BITS[k[:, i, b, i], b] != BITS[best[:, i], b]).all()
-            for m in range(i + 1):                                      # no other allowed symbol is nearer
-                z = r[:, i, b, m] + R[:, m, m] * SYM[k[:, i, b, m]]
-                d = np.abs(z[:, None] - R[:, m, m, None] * SYM)
-                if m == i:
-                    d = np.where(BITS[:, b] != BITS[best[:, i], b][:, None], d, np.inf)
-                assert np.allclose(d.min(axis=1), np.abs(r[:, i, b, m]))
+    cand = np.stack(np.unravel_index(np.arange(16 ** 4), (16,) * 4), axis=1)
+    return s2, R, yt, [np.sum(np.abs(yt[a, 0] - SYM[cand] @ R[a].T) ** 2, axis=1) for a in range(n)], BITS[cand]
+
+
+def test_other_distance():
+    """The second distance of a bit belongs to a real leaf with the other bit value. The margin only adds such leaves."""
+    n = 40
+    s2, R, yt, dist, bits = _full_search(n, 14, 19)
+    k0, ped0, other0, laps0 = (v[:, 0] for v in bestfirst_float(R, yt, max_laps=10_000))        # no limit in practice
+    k, ped, other, laps = (v[:, 0] for v in bestfirst_float(R, yt, max_laps=10_000, margin=2 * s2))
+    assert laps.max() < 10_000 and (k == k0).all() and (ped == ped0).all() and laps.mean() > laps0.mean()
+    assert np.isfinite(other).mean() > np.isfinite(other0).mean() + 0.05 and (other >= ped[:, None, None]).all()
+    for a in range(n):
+        for i, b in np.argwhere(np.isfinite(other[a])):
+            d = dist[a][bits[:, i, b] != BITS[k[a, i], b]]
+            assert np.abs(d - other[a, i, b]).min() < 1e-9
 
 
 def test_llr_against_full_search():
     """
-    maxlog_float equals a plain search over all leaves. With the ML leaf, the LLR of the receiver has the sign of the exact
-    max-log LLR and is never smaller in magnitude.
+    maxlog_float equals a plain search over all leaves. If the best leaf is the ML one, the LLR of the receiver has the sign
+    of the exact max-log LLR and is never smaller in magnitude, up to the limit.
     """
-    n, s2 = 40, channel.snr_to_sigma2(11)
-    H = channel.gen_channel(n, "flat", RNG(22), n_sc=1)
-    y = channel.apply_channel(tx.psk16_map(tx.gen_bits(n, 1, 1, RNG(23))), H, s2, RNG(24))
-    R, yt, _ = qrd_float(H[:, 0], y[:, :, 0])
-    k, ped, _ = bestfirst_float(R, yt)
-    k_ml, ped_ml = ml_float(R, yt, k, ped)
-    llr = llr_float(R, yt, k_ml, ped_ml, s2, llr_max=np.inf)[:, 0]
+    n = 40
+    s2, R, yt, dist, bits = _full_search(n, 14, 22)
+    k, ped, other, _ = bestfirst_float(R, yt, margin=2 * s2)
+    llr = llr_float(k, ped, other, s2)[:, 0]
+    assert np.abs(llr).max() == LLR_MAX and np.isclose(np.abs(llr[np.isinf(other[:, 0])]), LLR_MAX).all()
     fast = maxlog_float(R, yt, s2)[:, 0]
-    cand = np.stack(np.unravel_index(np.arange(16 ** 4), (16,) * 4), axis=1)
-    one = BITS[cand] == 1
+    ml = np.array([np.isclose(d.min(), p) for d, p in zip(dist, ped[:, 0])])
+    assert ml.mean() > 0.9
     for a in range(n):
-        d = np.sum(np.abs(yt[a, 0] - SYM[cand] @ R[a].T) ** 2, axis=1)[:, None, None]
-        exact = (np.where(one, d, np.inf).min(axis=0) - np.where(one, np.inf, d).min(axis=0)) / s2
+        d = dist[a][:, None, None]
+        exact = (np.where(bits == 1, d, np.inf).min(axis=0) - np.where(bits == 1, np.inf, d).min(axis=0)) / s2
         assert np.allclose(fast[a], exact, atol=1e-3)
-        assert (np.sign(llr[a]) == np.sign(exact)).all() and (np.abs(llr[a]) >= np.abs(exact) - 1e-9).all()
+        if ml[a]:
+            assert (np.sign(llr[a]) == np.sign(exact)).all()
+            assert (np.abs(llr[a]) >= np.minimum(np.abs(exact), LLR_MAX) - 1e-9).all()
 
 
 def _pilots(H, sigma2, rng):
@@ -242,7 +244,7 @@ def test_ml_is_exhaustive():
     x = tx.psk16_map(tx.gen_bits(n, 2, 1, RNG(11)))
     y = channel.apply_channel(x, H, channel.snr_to_sigma2(8), RNG(12))
     R, yt, _ = qrd_float(H[:, 0], y[:, :, 0])
-    start, ped, _ = bestfirst_float(R, yt, max_laps=1)
+    start, ped = bestfirst_float(R, yt, max_laps=1)[:2]
     k_ml, ped_ml = ml_float(R, yt, start, ped)
     cand = np.stack(np.unravel_index(np.arange(16 ** 4), (16,) * 4), axis=1)
     for a in range(n):
@@ -267,7 +269,7 @@ def test_sorted_qrd():
         assert (left[:, :1] <= left * (1 + 1e-12)).all()
     k_ml = []
     for r, t, p in ((R, yt, perm), qrd_float(H, y)):
-        k, ped, _ = bestfirst_float(r, t)
+        k, ped = bestfirst_float(r, t)[:2]
         k_ml.append(restore_order(ml_float(r, t, k, ped)[0], p))
     assert (k_ml[0] == k_ml[1]).all()
 
