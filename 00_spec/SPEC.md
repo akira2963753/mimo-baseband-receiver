@@ -1,6 +1,6 @@
 # MIMO Baseband Receiver SPEC
 
-> v0.15 (2026-12-24), 第 1 到 3 章比較完整, 第 4 到 6 章是雛形。`CHE`、`QRD`、`QHY`、`MIMO_DET` 的 I/O 位寬和容許誤差已經確定。
+> v0.17 (2026-12-24), 第 1 到 3 章比較完整, 第 4 到 6 章是雛形。所有模組的位寬和容許誤差都已經確定。
 
 這份文件定義一個 4x4 MIMO-OFDM 接收機的硬體規格。每章講一個部分, 各放在一個檔案, 寫法固定: **Preliminary** 講需要的觀念, **Design Description** 講硬體要做什麼, **Specifications** 列出可以檢查的規則。標 **(待定)** 的項目還沒決定, 整理在每章最後的 Note。
 
@@ -14,7 +14,7 @@
 | [2](02_che.md) | `CHE` | 用 pilot 算出通道 **H** | 每個 frame |
 | [3](03_qrd.md) | `QRD` | 把 **H** 分解成 **Q** 和 **R** | 每個 frame |
 | [3](03_qrd.md) | `QHY` | 把 **y** 乘上 **Q** 的共軛轉置 | 每個資料 symbol |
-| [4](04_mimo_det.md) | `MIMO_DET` | 找出最可能的 **x** | 每個資料 symbol |
+| [4](04_mimo_det.md) | `MIMO_DET` | 找出最可能的 **x** 和算 LLR 要用的距離 | 每個資料 symbol |
 | [5](05_llr.md) | `LLR` | 算出每個 bit 有多可信 | 每個資料 symbol |
 | [5](05_llr.md) | `DEINTER` | 還原 bit 的順序 | 每個資料 symbol |
 | [6](06_ldpc.md) | `LDPC_DEC` | 更正錯誤, 輸出 information bits | 每個資料 symbol |

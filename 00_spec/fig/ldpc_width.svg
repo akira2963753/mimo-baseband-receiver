@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 352" width="920" height="352">
+ <style>polyline,rect,polygon,circle,path{stroke-width:1.8;stroke-linejoin:miter}polyline,path,.n{fill:none}text{font-family:CMS,'Segoe UI',Arial,sans-serif}.M{font-family:CMM,'Times New Roman',serif}.B{font-family:CMB,'Times New Roman',serif}.R{font-family:CMR,'Times New Roman',serif}.M,.B{font-size:1.1em}.k{stroke:#1f2328}.kt{fill:#1f2328}.g{stroke:#77818c}.gt{fill:#77818c}.w{stroke:#4d5661}.wt{fill:#4d5661}.s0{stroke:#1f6fc4}.s0t{fill:#1f6fc4}.s1{stroke:#d9660a}.s1t{fill:#d9660a}.s2{stroke:#2b8a3e}.s2t{fill:#2b8a3e}.s3{stroke:#9a3fa8}.s3t{fill:#9a3fa8}.fy{fill:#e3e6ea}.fo{fill:#fbd3a4}.fb{fill:#bcd6f2}.fg{fill:#c3e2b8}.c2{stroke:#2A6FB0}.c2t{fill:#2A6FB0}.gr{stroke:#ffffff}.grt{fill:#ffffff}.fgood{fill:#E1F1E4}.fbad{fill:#FBE2DF}.fw{fill:#ffffff}@media(prefers-color-scheme:dark){.k{stroke:#e6edf3}.kt{fill:#e6edf3}.g{stroke:#8b949e}.gt{fill:#8b949e}.w{stroke:#b4bdc7}.wt{fill:#b4bdc7}.s0{stroke:#6cb6ff}.s0t{fill:#6cb6ff}.s1{stroke:#f5a04c}.s1t{fill:#f5a04c}.s2{stroke:#6fd07f}.s2t{fill:#6fd07f}.s3{stroke:#d894e0}.s3t{fill:#d894e0}.fy{fill:#32383f}.fo{fill:#7d4a14}.fb{fill:#1d4c7c}.fg{fill:#2e5e2b}.c2{stroke:#6CA8F0}.c2t{fill:#6CA8F0}.gr{stroke:#0d1117}.grt{fill:#0d1117}.fgood{fill:#1c3826}.fbad{fill:#45231f}.fw{fill:#0d1117}}</style>
+ <style>@font-face{font-family:CMS;src:url(data:font/woff;base64,d09GRgABAAAAABnAAA4AAAAAJwgAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABvAAAAEcAAABgV0lb5GNtYXAAAAKMAAAAYwAAAHwCVAJwY3Z0IAAACnwAAAA6AAAAWgK/GZJmcGdtAAAC8AAABu4AAA4MYi79fGdhc3AAABm4AAAACAAAAAgAAAAQZ2x5ZgAACxAAAA2aAAASlL9dFd1oZWFkAAABRAAAADYAAAA2zXaDn2hoZWEAAAF8AAAAIAAAACQGJgIjaG10eAAAAgQAAACGAAAArE32CGJsb2NhAAAKuAAAAFgAAABYXbJiuW1heHAAAAGcAAAAIAAAACAA3A6EbmFtZQAAGKwAAAD2AAAB5ibPPrZwb3N0AAAZpAAAABMAAAAg/4YAMnByZXAAAAngAAAAmQAAALJlwgKGAAEAAAABAADvl3ROXw889QgPA+gAAAAAfCWdwAAAAADnUqMGAAv/BgLQAu4AAAAIAAIAAAAAAAB4nGNgZGBgevefjSGKWYqB+/91pgsMQBEUoA0AgJ0FTQABAAAAKwBeAAMAAAAAAAIAAAAYAI0AAAAgDgwAAAAAeJxjYGKczjiBgZWBgamLaQ8DA0MPhGZ8wGDIyMSAChiROQFprikMDgwKDFXMCv8tGKKY3jH8gqlh3MO0DUgpMDACAFzoDNUAeJxj+MVgxPCLgYGxlcELiM0ZxRgiGX0ZuIF0FOMXBgsgVgfiYCDWgmIZIFZE4muDaKbZDFFMRxgimNqAWIdBh/EhgxoTK4M34x4GJSCtCKRlGI0YpEH6gXxPhvcMzkDsxSzF4AniQ8W9GcOA7qgHqs1kEAKLn2XgY1rNwMe4mUEGAJ2kIo0AAHicY2BgYGJgYGAGYhEgyQimWRgygLQYgwBQhI1BgUGTwZLBicGPIZghk6GAoZyh6v9/oLwCgwaDDlg8iCGRIYehCCT+/+H/W/9v/L/w/+j/Q/+3/t/8f9P/DWBTsQAAOeQcsgB4nK1Xa1sbxxWe1Q2MAQNC2M267ihjUZcdySRxHGIrDtllURwlqcC43XVuu0i4TZNekt7oNb1flD9zVrRPnW/5aXnPzEoBB9ynz1M+6Lwz886c65xZSGhJ4n4UxlJ2H4n5nS5V7j2I6IZL1+LkoRzej6jQSD+bFtOi31f7br1OIiYRqK2RcESQ+E1yNMnkYZMKWtVVvUlFLQdHxeWa8AOqBjJJ/KywHPhZoxhQIdg7lDSrAIJ0QKXe4ahQKOAYqh9crvPsaL7m+JcloPJHVaeKNUWiFx3EoxWnYBSWNBU9qgUR66OVIMgJrhxI+rxHpdUHo2vOXBD2Q6qEUZ2KjXj3rQhkdxhJ6vUwtQk2bTDaiGOZWTYsuoapfCRpndfXmfl5L5KIxjCVNNOLEsxIXpthdJPRzcRN4jh2ES2aDfokdiMSXSbXMXa7dIXRlW76aEH0mfGoLPbjeJDG5HhxnHsQywH8UX7cpLKWsKDUSOHTVNCLaEr5NK18ZABbkiZVTLgRCTnIpvZ9yYvsrmvN518qJGGfymt1LAZyKIfQla2XG4jQTpT03HQ3jlRcjyVt3ouw5nJcclOaNKXpXOCNRMGmeRpD5SuUi/JTKuw/JKcPQ2hqrUnntGRr5+FWSexLPoE2k5gpyZaxdkaPzs2LIPTX6pPCOa9PFtKsPcXxYEIA1xMZDlXKSTXBFi4nhKQLI8dWIrUq3bIq5s7YTlexS7hfunZ807w2Dh3NzYpiCC2uqsdrKOILOisUQhqkW01a0KBKSReC1/gAAGSIFni0i9GCydciDlowQZGIQR+aaTFI5DCRtIiwNWlJd/eirDTYiq/S3IE6bFJVd3ei7j076dYxXzXzyzoTS8H9KFtaCshJfVr0+MqhtPzsAv8s4IecFeSi2OhFGYcP/vpDZBhqF9bqCtvG2LXrvAU3mWdieNKB/R3MnkzWGSnMhKgqxCsgcWfkOI7JVk2LTBTCvYiWlC9Dmkf5zeFiJ75M/nPpkiMWRVX4vs8RWMaak2bL0x596rlPI1wr8LHmNemizhyWlxBvll/TWZHlUzorsXR1VmZ5WWcVll/X2RTLKzqbZvkNnZ1j6Wk1jj9VEkRayRY57/BtaZI+trgyWfzILjaPLa5OFj+2i1ILuuCd6Sec+rd1lf087l8d/knY9TT8Y6ngH8ur8I9lA/6xXIV/LL8J/1heg38svwX/WK7BP5YtLdumYK9rqL2USDQ9JwlMSnEJW1yz65que3Qd9/EZXIWOPCObKt1Q3NifyHDZ+2fHKc7mKyFXHD2zlpWdWhihKbKXzx0Lz1mcG1o+byx/HqdZTvhVnbi2p9rC82LlX4L/tu6ojeyGU2NfbyIecOB0+3FZ0o0mvaBbF9tN2vhvVBR2H/QXkSKx0pAt2eGWgNDeHQ47qoMeEuHhQ9fFi7ThOLVlRPgWetcKXQSthHbaMLRsVvh0PvAOhi0lZXuIM2+fpMmWPY8qyh+zJSXcUzZ3oqOSLEv3qLRafir2udPOoGkrs0NtJ1QJHr+uCXc7+yqVgmSgqIxHFculIHWBE+50j+9JYRr6v9pGjhU0bPOLNRMYLTjvFCXK9tQKmgiSUUbBlb9yKk5kIxpsRBG/eSf9UhcKoT2OhcRseTWPhWojTC9NlmjGrG+rDivlLN6ZhJCdsZEmsRe1ZBsPOlufT0q2K08FVRoY3T3+7WKTeFq159lSXPIvH7MkGKcr4Q+cx10ep3gT/aPFUdymi0HUc/GmynbcytadZdzbV06s7rq9E6v+qXuftCPQdMt7ksItTbe9IWzjGoNTZ1KR0BatY0doXOb6XLWRT/GB5lvXuUAVrk8LN8+ev62zGbw14y3/Y0l3/l9VzD5xH2srtKpj9VKPczs7aMC3vHFUXsXotldXeVxybyYhuIsQ1Oy1x9cIbni1RTdxy187Y76L45zlKr0A/LqmFyHe4CiGCLfcxsM7jtabmgua3gD8th4JsQ3QA3AY7OiRY2Z2AczMPeZ0APaYw+A+cxh8hzkMvquP0AsDoAjIMSjWR46dewBk595insPobeYZ9A7zDHqXeQa9xzpDgIR1MkhZJ4N91smgz5xXAQbMYXDAHAYPmcPge8auLaDvG7sYvW/sYvQDYxejD4xdjD40djH6obGL0Y+MXYx+jBi3Jwn8iRnRJuBHFr4C+DEH3Yx8jH6Ktzbn/MxC5vzccJyc8wtsfmly6i/NyOw4tJB3/MpCpv8a5+SE31jIhN9ayITfgXtnct7vzcjQP7GQ6X+wkOl/xM6c8CcLmfBnC5nwF3Bfnpz3VzMy9L9ZyPS/W8j0f2BnTvinhUwYWsiET/XovPmypYo7KhWKIf5pQhuMfY+mD6h4tXc4fqybXwBjTAFHAAB4nGPw3sFwIihiIyNjX+QGxp0cDBwMyQUbGdidNmswMDFogVhbpTn4WZi4IGxVNlEmMJvTaTc7AwsDUBE3kMfttJvBAQhBvJ0MzAwMLhtVGDsCIzY4dESA+CkuGzVA/B0cDBABBpdI6Y3qIKFdHA0MjCwOHckhMAkQ2CrLIcjCxKe1g/F/6waW3o1MDC6bWVPYGFxcAKHCK5AAAAB4nGNgwAkkIJBpMwMDkygQn4HQDHFA6Mvgy7QNyN/GuIeB4b8dWP7g/1dMBxnP/P/23xjEBwBAIw5jAAAAAAASABIALQBIAGEAcAB+AKAA3wEDAUQBoQHRAhsCgQKnAwIDaQPIA+0EMgSQBOsFMAV8Bb8GCgY9BsUG7gcFBxQHVgeEB7wH9wgWCGYIlwjDCOYJKglKeJxtWAmMG9d5nv8NZ4Zz8BjOkMPlnrxmdsk9yBkeS+4t7mqXqz3kvbUrWfZKcuTGsp1GsdX4kOPWSmPXtnI7hhIVsb1tE6BwY1itYsWojQBxUadICxQGChgtmhYoEsAFGrco0CzV/w13tesgILEczvC99/3f///f994yhLEZhnmPhBmWERjGUR3VctSk/Y2ztk3Cu7+04S8YYGZv8zBPPmJkhn9DZMHORoLlsiPwQcNIWrM76px07Zo0p46Ti3+myju7n9+RVRxVxlHVT46yLMeIBAUhWf6QDtihQ+vkCv5+Z/fKjirjqBO3f5+5xWy7ozjAUU7RCfM4olQuJDe31S47EIDA9r2ZlZERIAyOkJkfQhhYjIB/AxgcUS7GwzJIP6zX8ekmxkfnu/OUzre5vb2NzwYR4Y8QYYAipGtByYlEBJ0R+GTCLBYY+Cbn8yrQeI3jJfw8Sf5NAkXgfj0lSbJXYn/EEMa6/Qt4n+wwKmMy3jfbNRGIndVKjm1Ewjqdx8KJELyZTAh8WDciRsSxy6VSsWCZn6vUh/ouzA8u3DdYYH3/xKvjbTFdywTDuuq0xwxyodI5/b//eNfgifXvjidezJDR6vNfGq3qXm/smUeer+YxgmUk4M9xdQ0jECjHWgkzozrheNEpFpK8wAtC8e4nqoLxWON7TwD4eqs+cpYv8buv1Osf/wo8fgDKUgbneYe8hjHwb3QolIkCAsbBloXY94PZe5Xp9HgbX3B6ujowonpiLVzfo/6Fwt3EVxczZt2Rr11rfGaqtzjUmof3hpeHx4PxhO9xf3z8yYD/yJSY6prKybC2ONlnFxNDNIsZ5PFvMJJRRFAxaRYjSBTSZFpWslhw3OXoV8qjgKSa9I5dchw7socuYrhXlHOrXO7arjjDdnZgAAJqdyiezWXsdEdrOELivuIU8XvYsTMqn1ZzPZ4ZGS5vPHRcFF6w8jPV4qQEpgmEeP0jPd3ZmNbX1UlISsp4YaKgRapONKGz+TnBv3bpuJTGCmhD+B+Qq4yPacEKCPgFWgHgZiEZThYpVZrqMod86g4E4IGtrbsbjd+7ZACIz3u8hF0hL5DG1tz163M/+/vGabjI8Wu/EgKcBygz8du/xNxcZXLITEqlzNjYC1aTCCypZFKN40q6U3arzqVgr/BKWA1GJPLPg+OkJvijoYTG9fTAagOkVL7YP6ELS8Pp3nNHI6BLoieyWFqYuBwlYrDHywI8tbi1yUe7+teTRv0zUf9MxAOJYJBL5RmMuZmt15gsU8OYK/1dDI3ZNigat3AwH2W7THO2jwnDp5iwG+hNNuHiP9QRZbcloK9UBBhwRtd9QAB4KNV5f9CfTdrl+FR+zO63P7URNxQiewJST7FTN70+Wcm2hIJR8pqWTulnVonHBxzY2Ife0rHzZ6cy6Yx1/ezlmwlf4+d4b2VwM59SCJHs1Ox00nYr778xlqtuD7kqoKF+CDzLhzF7zbIrCxm4Lr0SF854vN3XOZnskOraou+9xv9V+2SjPvCfb/A+AqgxWeTlPaziJNPPDDHSX5ZzPakwYXHOQumgUAVUmb1KdcUBl7CQmYjdrG9Kyt4HMoM/eHh57Lzm9WirAtgTInl8eelxIk7YhGPt6pfPVgcLTvVmp+2Ul0XtQfi4fv90JWYokdmUR6v3S+HNixc3w1J/XUNCw/OjpXyhUinkv9tZr95vkGfGD2WzlzniZlM+0LBDKobpbEoXfRebN02rmU8Xr8AjYJrN0p6+vZArj2RjofHzE8tHSyKEtHxvSMmO+MBDpLEVVclNe0m0I/J2S3u+IgBwqZZgNOqPdwsyeTrZEYqdev3m+Vo3R+LxNCsvjXqiPo84QuSLE3p75ajVljFqjniPaA5KPAiBxUJXcpLBHKDik21yg4kxPW4Ocr2d7ZgbVH7ViexHJBxUJX1rppUMNzWGAtdMM0vc73s3Nr/0FeNhu0VOPcRZD7RxavhEJZJ4+tPCwmx9uXWuUznSbiXsXHZ6bcvITXpJIkRugCc8a5nR6HRStlb1YDKRHZXR0MgFgH8BAcVBt7sCjR+r4q+BkwoJSehJhLAaNxD9pxF96I5fqeiZRshAa05aBYtYlrrxVdVb+vrYqa+qo38V9ZAbSe1C46d/RLZ3Z5PwFFwakXa/jVmlM93v8tCNWaUckAMOXJEQaLoMIYHTWkn1EAcY8cZzL4rl7tLI8oQiK45+d6EAG+tf+4FveWnpZMtKiBANQwRRj63mhk5HeV1fTV4HgJe/1fhb8gCBj4DXa7zJz1IF68X6+pi8z4xgTOUWqmBlWiZ3fBCryBUG/Io1ZyAy+t2tqKY+7COmJWeZvaGh0+3tiho08yV/mzNmODUp8rnF9XldBdaTPlos1GQCSj44Mt5Srj11tq1l47hg3zOkcbwy0j2WlERfQIluDXe1TixYEtwLLNvV1m/xIT+XM7yBoNJ638iJyx4lzyGL5u3/gW/C+6h0VWSx2O8/6A1aQCgRwr6uuZbouAG52obuibc1nfoYllGR2jG/NTGd4EtzImzKo6sRb48NvuLMIxpw2fZj46xACBB2wE6kSjInjxVSbfC9BMjzg+LLL1lChsgzTtDTE0twLW1cvLeHYEGFQt2exoet8a6Yr10niqhRfT6GmvavmPsW7AHvm+k2w3eAeq/om+1rhZNYilqk2dlothS6sLO41aL3VpTAeE+kZapCPEBObbKh7i6VLw46OcXvpEX4ui1FLs0PJu1ZvzcL6BgmuXG1cTwWA3nxqSWJpL009wnk7zvI3wB1L1dd94RQ0M19osJ60wPQq7AcD8C5nJ4bXaqUM7KfZROF/pjY72TMcFv9iB/dgRAiskfnWvnZbQVAgecmlKhA5vF+JER8S8PFhaBoesNhXScoOXHwPbDIx1q9S5ShOOK6iQzpbnckok3Xpk22l1DLLDTdy+gnyTu16DpVGU5vnpJGF8LiVLp9ON/atlDj/aG4LqaqwdAZXgt5rVYeXoKO3dleYYBoi9WXHon6eub9fl+6I1V+2gAip0SKog1RXIefun7hfdNMBSiK9OHw9x00HL9jlWVMIev2B62oMLw0u9QqzJ7zEaKcrQu+5Vyfp/EPctecR1mZ4Pkpf66PFclgu9yVAd+F+aCuBRceFmGkel7zxNrv8kEfe5TjAfockId0DnPWionbIu8wnZgzjWoQdXasjOaOA30RdzYqvuge00UIfE+vHG/3ZqMi4cjvfGqzVgPhripH3pGXPIohc5JeGKs3nofP1nMFfmhNpF7ZdtuGf4efMOPMLHMKdXr52EytLKJOl81CuewaC0Zu5nEJxzGMhOVGLFj7ezzTzYgRObS92OfMdVHad6ztCox1sNmILEV0nm/Znq5kuMBEDZuUZZNZj4/VOOg8V+u1OMJ3zKxElzsjJPjEwvHHgyRMdrM9ZiZj9sj2elDNhWbKXtUg8qLZvpAUpZ7++j0JHjyGZQG6mIf0FeunDZaIagq3Ex5/XzxlCM7YaMEbTKXYX5y0i2vFxlvJDj2oYbt74hGFi7Yi63Vk/S2sSANZjwhwx4FRYsw7uz3arq8Mrzyke+AUgP9YUu/k4dQmPDd8zviTV7/9Ha6qdw4Jf/AFnIfg3oxhvk/+1D3bed+k20mqAnj+YbHOa+fv3STj58/v/jXcakzSUx7++lUcxx5yHnV2k9zYnW2iIz/DbGXwqdysiYhR/q0IfwNuuAS5fFUThjZ+A/XB1foY/CSZ9o5/MoaDK3i3OrbPEGJopRg8zdOOewL4bSz9cXmS7vIfCn9izXX4w7IAn1wH3t3rxA9Qp1SmC7lq07Gb7CyjH97luOsU7hzkqBTAB0+ebvXWzviFz55QOvklf200n+4ebus2ghtQufVF4jt1pLXzxHMS+D+YXkl2Hz+b0biupkKPws8xljD2PrqzocJhhd6TwOSeOu85ZVObZ86ExcL4ao3XZipezD3bVVG5gfGjJccU4WsOG/zi4trTAcjw/0Ge1Bt/VwB5ZXj0ZMpVY2rH07gqPfHKe2qMzUwlV3DX+v6RZUEaXJEIbK7CM0eWPJNF8dKj8C6l3uXoPHLk4GiD1oBmG7ogHDraHpzAzGK5SVGz/6z9naLz9lJdEOZqto9vl/I5o6x51xfm6qGANDU9FmBjvlxBz+u+yRHOC+93QreVjilKe4CTRKW9EDEmZxJe9jjfY4re9oAkylKkt6WtMiW4J6UQ4psnQ0wH4lNpfaQNunltqjn6b5Ge/empzMXplKCqdVWHFL9ieT3zx1euXMHzgcH5stvTxB8WYpORZy/VL1+uP/Ko3CsSlq5QxxXeglvoq6iMzbOCEzb23LNYPOwe9VPAdyYWWzlMkTD5YFfIRI1VXn/99bBSUbof+1Zj0vL0idqYmxc//nkb51VxXtbtPWIVHDtMN36lULlgh9kfvAL9AyR0jwgnOzdfhZvU/QqNxlgcpDlCGkebs5BrOEs3zhJz8+Pg+DB1LMfNTLngXvMBkqQbScE9jCQty7/FrniBm/OvhmYEAt5ANbTRka45DruGO4x0RmEHBmpwS2p8tCZKU7f7xv6rIrGgpGZ+XD37+Q9Bgra6JJjPXrVk+JDWCUbzFcRBq0w6OFEJzf8cuKep+x68T1cee6zx7MUvXITfnc2/eCUWhHnn5R34f0QwPMUAAHiclZBLagJBFEVP+8UMsgIRhxFik44ZGB35IZAIGWgIIZMgSasNsVvaD7idrCQrcE3efjYOHCRIUbxTr27dW1VAkXeyOLkS8KN5YIeKVgfOcMlvylme2aWcw3XKKefpOk8pF6zfI2LBlpiAKTNWVLnik5rqLTca99SNPM0qfXyWpg21GkkZqBOq+lyr82jscvGvs8fd0bmp3kCasbl2pBrzJce5zg/EL+I3PpSXKJaqvvlOGIqmrPnWTsyDMkMlJTVW37cs127esoy/vOonbuepX20n+ZvIXuEp16MtWmlMpFmrRnplYHdMfmNjqqZmg9oeXW9GpQAAeJxjYGYAg//NDEYMWAAAKEQBuAAAAQAB//8ADw==)}</style>
+ <defs><pattern id="x" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="g" x1="0" y1="0" x2="0" y2="6" stroke-width="1.4" stroke-opacity="0.6"/></pattern></defs>
+ <rect class="fgood" style="stroke:none" x="78" y="127.6" width="238" height="120.4"/>
+ <rect class="fbad" style="stroke:none" x="78" y="34.0" width="238" height="93.6"/>
+ <polyline class="gr" points="78,212.8 316,212.8" style="stroke-width:1.2"/>
+ <text class="kt" x="71" y="217.3" font-size="13" text-anchor="end">-0.05</text>
+ <polyline class="gr" points="78,170.2 316,170.2" style="stroke-width:1.2"/>
+ <text class="kt" x="71" y="174.7" font-size="13" text-anchor="end">0.00</text>
+ <polyline class="gr" points="78,127.6 316,127.6" style="stroke-width:1.2"/>
+ <text class="kt" x="71" y="132.1" font-size="13" text-anchor="end">0.05</text>
+ <polyline class="gr" points="78,85.1 316,85.1" style="stroke-width:1.2"/>
+ <text class="kt" x="71" y="89.6" font-size="13" text-anchor="end">0.10</text>
+ <polyline class="gr" points="78,42.5 316,42.5" style="stroke-width:1.2"/>
+ <text class="kt" x="71" y="47" font-size="13" text-anchor="end">0.15</text>
+ <polyline class="gr" points="101.8,34 101.8,248" style="stroke-width:1.2"/>
+ <text class="kt" x="101.8" y="266" font-size="13" text-anchor="middle">4</text>
+ <text class="gt" x="101.8" y="282" font-size="12.5" text-anchor="middle">S2.1</text>
+ <polyline class="gr" points="149.4,34 149.4,248" style="stroke-width:1.2"/>
+ <text class="kt" x="149.4" y="266" font-size="13" text-anchor="middle">5</text>
+ <text class="gt" x="149.4" y="282" font-size="12.5" text-anchor="middle">S3.1</text>
+ <polyline class="gr" points="197,34 197,248" style="stroke-width:1.2"/>
+ <text class="kt" x="197" y="266" font-size="13" text-anchor="middle">6</text>
+ <text class="gt" x="197" y="282" font-size="12.5" text-anchor="middle">S4.1</text>
+ <polyline class="gr" points="244.6,34 244.6,248" style="stroke-width:1.2"/>
+ <text class="kt" x="244.6" y="266" font-size="13" text-anchor="middle">7</text>
+ <text class="gt" x="244.6" y="282" font-size="12.5" text-anchor="middle">S5.1</text>
+ <polyline class="gr" points="292.2,34 292.2,248" style="stroke-width:1.2"/>
+ <text class="kt" x="292.2" y="266" font-size="13" text-anchor="middle">8</text>
+ <text class="gt" x="292.2" y="282" font-size="12.5" text-anchor="middle">S6.1</text>
+ <polyline class="g" points="197,34 197,248" style="stroke-width:1.9" stroke-dasharray="7 5"/>
+ <polyline class="c2" points="101.8,57.5 149.4,57.5 197,235.1 244.6,239.8 292.2,239.8" style="stroke-width:2.8"/>
+ <circle class="c2 fw" cx="101.8" cy="57.5" r="4.8" style="stroke-width:2.2"/>
+ <text class="kt" x="89.8" y="47.5" font-size="12.5" text-anchor="start">1.8 </text>
+ <circle class="c2 fw" cx="149.4" cy="57.5" r="4.8" style="stroke-width:2.2"/>
+ <text class="kt" x="137.4" y="47.5" font-size="12.5" text-anchor="start">0.5 </text>
+ <circle class="k c2t" cx="197.0" cy="235.1" r="5" style="stroke-width:1.3"/>
+ <circle class="k c2t" cx="244.6" cy="239.8" r="5" style="stroke-width:1.3"/>
+ <circle class="k c2t" cx="292.2" cy="239.8" r="5" style="stroke-width:1.3"/>
+ <rect class="k n" x="78" y="34" width="238" height="214" style="stroke-width:1.7"/>
+ <text class="kt" x="197" y="23" font-size="15" text-anchor="middle">messages, step size 1/2</text>
+ <text class="kt" x="197" y="304" font-size="14" text-anchor="middle">bits per real value, format</text>
+ <rect class="fgood" style="stroke:none" x="374" y="127.6" width="238" height="120.4"/>
+ <rect class="fbad" style="stroke:none" x="374" y="34.0" width="238" height="93.6"/>
+ <polyline class="gr" points="374,212.8 612,212.8" style="stroke-width:1.2"/>
+ <text class="kt" x="367" y="217.3" font-size="13" text-anchor="end">-0.05</text>
+ <polyline class="gr" points="374,170.2 612,170.2" style="stroke-width:1.2"/>
+ <text class="kt" x="367" y="174.7" font-size="13" text-anchor="end">0.00</text>
+ <polyline class="gr" points="374,127.6 612,127.6" style="stroke-width:1.2"/>
+ <text class="kt" x="367" y="132.1" font-size="13" text-anchor="end">0.05</text>
+ <polyline class="gr" points="374,85.1 612,85.1" style="stroke-width:1.2"/>
+ <text class="kt" x="367" y="89.6" font-size="13" text-anchor="end">0.10</text>
+ <polyline class="gr" points="374,42.5 612,42.5" style="stroke-width:1.2"/>
+ <text class="kt" x="367" y="47" font-size="13" text-anchor="end">0.15</text>
+ <polyline class="gr" points="397.8,34 397.8,248" style="stroke-width:1.2"/>
+ <text class="kt" x="397.8" y="266" font-size="13" text-anchor="middle">6</text>
+ <text class="gt" x="397.8" y="282" font-size="12.5" text-anchor="middle">S4.1</text>
+ <polyline class="gr" points="445.4,34 445.4,248" style="stroke-width:1.2"/>
+ <text class="kt" x="445.4" y="266" font-size="13" text-anchor="middle">7</text>
+ <text class="gt" x="445.4" y="282" font-size="12.5" text-anchor="middle">S5.1</text>
+ <polyline class="gr" points="493,34 493,248" style="stroke-width:1.2"/>
+ <text class="kt" x="493" y="266" font-size="13" text-anchor="middle">8</text>
+ <text class="gt" x="493" y="282" font-size="12.5" text-anchor="middle">S6.1</text>
+ <polyline class="gr" points="540.6,34 540.6,248" style="stroke-width:1.2"/>
+ <text class="kt" x="540.6" y="266" font-size="13" text-anchor="middle">9</text>
+ <text class="gt" x="540.6" y="282" font-size="12.5" text-anchor="middle">S7.1</text>
+ <polyline class="gr" points="588.2,34 588.2,248" style="stroke-width:1.2"/>
+ <text class="kt" x="588.2" y="266" font-size="13" text-anchor="middle">10</text>
+ <text class="gt" x="588.2" y="282" font-size="12.5" text-anchor="middle">S8.1</text>
+ <polyline class="g" points="493,34 493,248" style="stroke-width:1.9" stroke-dasharray="7 5"/>
+ <polyline class="c2" points="397.8,57.5 445.4,90.5 493,235.1 540.6,235.1 588.2,235.1" style="stroke-width:2.8"/>
+ <circle class="c2 fw" cx="397.8" cy="57.5" r="4.8" style="stroke-width:2.2"/>
+ <text class="kt" x="385.8" y="47.5" font-size="12.5" text-anchor="start">1.9 </text>
+ <circle class="k c2t" cx="445.4" cy="90.5" r="5" style="stroke-width:1.3"/>
+ <circle class="k c2t" cx="493.0" cy="235.1" r="5" style="stroke-width:1.3"/>
+ <circle class="k c2t" cx="540.6" cy="235.1" r="5" style="stroke-width:1.3"/>
+ <circle class="k c2t" cx="588.2" cy="235.1" r="5" style="stroke-width:1.3"/>
+ <rect class="k n" x="374" y="34" width="238" height="214" style="stroke-width:1.7"/>
+ <text class="kt" x="493" y="23" font-size="15" text-anchor="middle">sums, step size 1/2</text>
+ <text class="kt" x="493" y="304" font-size="14" text-anchor="middle">bits per real value, format</text>
+ <rect class="fgood" style="stroke:none" x="670" y="127.6" width="238" height="120.4"/>
+ <rect class="fbad" style="stroke:none" x="670" y="34.0" width="238" height="93.6"/>
+ <polyline class="gr" points="670,212.8 908,212.8" style="stroke-width:1.2"/>
+ <text class="kt" x="663" y="217.3" font-size="13" text-anchor="end">-0.05</text>
+ <polyline class="gr" points="670,170.2 908,170.2" style="stroke-width:1.2"/>
+ <text class="kt" x="663" y="174.7" font-size="13" text-anchor="end">0.00</text>
+ <polyline class="gr" points="670,127.6 908,127.6" style="stroke-width:1.2"/>
+ <text class="kt" x="663" y="132.1" font-size="13" text-anchor="end">0.05</text>
+ <polyline class="gr" points="670,85.1 908,85.1" style="stroke-width:1.2"/>
+ <text class="kt" x="663" y="89.6" font-size="13" text-anchor="end">0.10</text>
+ <polyline class="gr" points="670,42.5 908,42.5" style="stroke-width:1.2"/>
+ <text class="kt" x="663" y="47" font-size="13" text-anchor="end">0.15</text>
+ <polyline class="gr" points="699.8,34 699.8,248" style="stroke-width:1.2"/>
+ <text class="kt" x="699.8" y="266" font-size="13" text-anchor="middle">5</text>
+ <text class="gt" x="699.8" y="282" font-size="12.5" text-anchor="middle">S4.0</text>
+ <polyline class="gr" points="759.2,34 759.2,248" style="stroke-width:1.2"/>
+ <text class="kt" x="759.2" y="266" font-size="13" text-anchor="middle">6</text>
+ <text class="gt" x="759.2" y="282" font-size="12.5" text-anchor="middle">S4.1</text>
+ <polyline class="gr" points="818.8,34 818.8,248" style="stroke-width:1.2"/>
+ <text class="kt" x="818.8" y="266" font-size="13" text-anchor="middle">7</text>
+ <text class="gt" x="818.8" y="282" font-size="12.5" text-anchor="middle">S4.2</text>
+ <polyline class="gr" points="878.2,34 878.2,248" style="stroke-width:1.2"/>
+ <text class="kt" x="878.2" y="266" font-size="13" text-anchor="middle">8</text>
+ <text class="gt" x="878.2" y="282" font-size="12.5" text-anchor="middle">S4.3</text>
+ <polyline class="g" points="759.2,34 759.2,248" style="stroke-width:1.9" stroke-dasharray="7 5"/>
+ <polyline class="c2" points="699.8,57.5 759.2,235.1 818.8,218.7 878.2,196.8" style="stroke-width:2.8"/>
+ <circle class="c2 fw" cx="699.8" cy="57.5" r="4.8" style="stroke-width:2.2"/>
+ <text class="kt" x="687.8" y="47.5" font-size="12.5" text-anchor="start">0.22 </text>
+ <circle class="k c2t" cx="759.2" cy="235.1" r="5" style="stroke-width:1.3"/>
+ <circle class="k c2t" cx="818.8" cy="218.7" r="5" style="stroke-width:1.3"/>
+ <circle class="k c2t" cx="878.2" cy="196.8" r="5" style="stroke-width:1.3"/>
+ <rect class="k n" x="670" y="34" width="238" height="214" style="stroke-width:1.7"/>
+ <text class="kt" x="789" y="23" font-size="15" text-anchor="middle">step size of both</text>
+ <text class="kt" x="789" y="304" font-size="14" text-anchor="middle">bits per real value, format</text>
+ <text class="kt" transform="translate(26 141) rotate(-90)" font-size="14.5" text-anchor="middle">increase of the needed SNR (dB)</text>
+ <rect class="g fgood" style="stroke-width:1" x="119.9" y="327" width="28" height="15"/>
+ <text class="kt" x="155.9" y="340" font-size="13.5" text-anchor="start">within the limit (0.05 dB)</text>
+ <rect class="g fbad" style="stroke-width:1" x="359.2" y="327" width="28" height="15"/>
+ <text class="kt" x="395.2" y="340" font-size="13.5" text-anchor="start">above the limit</text>
+ <polyline class="g" points="522.8,335 550.8,335" style="stroke-width:1.9" stroke-dasharray="7 5"/>
+ <text class="kt" x="558.8" y="340" font-size="13.5" text-anchor="start">chosen format</text>
+ <circle class="c2 fw" cx="690.5" cy="335" r="4.8" style="stroke-width:2.2"/>
+ <text class="kt" x="708.5" y="340" font-size="13.5" text-anchor="start">off the scale</text>
+</svg>

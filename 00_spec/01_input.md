@@ -289,6 +289,7 @@ RTL 的輸出不用和 Python 每個 bit 都相同, 只要誤差在規定以內,
 | `in_start` | 加 | 沒有它, 硬體不知道現在是 pilot 還是資料 |
 | 資料 symbol 數 | 16 | 越多速率越高, 但通道會隨時間改變, 太長 **H** 會過期 |
 | 測試資料的數量 | 至少 30000 個 subcarrier | 太少的話, 平均誤差會不穩定 |
+| 雜訊的能量 σ² | 加兩個 input: `in_margin` 和 `in_inv_n0` | [第 4 章](04_mimo_det.md#second-distance)和[第 5 章](05_llr.md#llr-calculation)要用, 先假設由外部提供 |
 | 輸入端的 clock | 375 MHz | Core clock 1.5 GHz 除以 4, 做時間預算時決定 |
 | Top module name | `MIMO_RX` | 寫 RTL 前決定 |
 
