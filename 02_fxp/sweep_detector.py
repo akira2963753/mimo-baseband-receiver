@@ -1,13 +1,14 @@
 """
-Word length of the detector: the distance (PED), which the search compares and which is an output, and a check of the allowed
-error of the RTL. The inputs R and Q^H y are rounded as in fixed.py. Everything is measured as loss of SNR against the golden
-search: the errors of the uncoded bits at SNR = 16 dB, converted with the slope of the bit error rate over the SNR. All steps
-together may cost LIMIT dB. The statistical error is about 0.002 dB.
+Word length of the distances of the detector (PED), which the search compares and which are outputs, and a check of the
+allowed error of the answers. The inputs R and Q^H y are rounded as in fixed.py, SNR = 16 dB. Everything is a loss of SNR
+against the golden search.
 
     detector_width  top: distance with a fixed range, over the step size, and with a fixed step size, over the range
-                    (results/csv/detector_width.csv); bottom: the word lengths inside the detector, simulated by
+                    (results/csv/detector_width.csv), measured with the information of the LLRs that are made from the
+                    outputs, statistical error 0.002 dB; bottom: the word lengths inside the detector, simulated by
                     sweep_detector_inner.py (results/fig/detector_width.png)
-    printed         gap between the golden search and exact ML, and the loss with the worst answers that X_TOL allows
+    printed         gap between the golden search and exact ML, and the loss with the worst answers that X_TOL allows, both
+                    measured with the errors of the uncoded bits
 
     python sweep_detector.py          simulate and draw, about 40 seconds
     python sweep_detector.py --plot   only draw again from the .csv file
@@ -18,42 +19,29 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-from fixed import PED, QH, R, X_TOL, Y, YT, Fmt, quantize       # comes first, it makes the modules of 01_sw known
+from fixed import PED, QH, R, SNR, X_TOL, Y, YT, Fmt, quantize       # comes first, it makes the modules of 01_sw known
+from channel import snr_to_sigma2
 from detector_fxp import DetCfg
+from information import loss_db, lost
 from ml_ref import ml_float
-from models import bestfirst
+from models.bestfirst import MARGIN, bestfirst_float
+from models.llr import llr_float
 from psk16 import SYM, idx_to_bits
+from rounded import L2, search
 from sweep_qrd import decompose, mul
 from widths import Row, around, plot_widths, save_widths
 
 SEED = 2026
 BATCHES = 60
 FRAMES = 100                # per batch
-SNR = 16
 LIMIT = 0.05                # dB
 RANGES = [Fmt(n + PED.frac, PED.frac, signed=False) for n in range(4)]
-L2 = bestfirst.DIST["l2"]
 
 
 def inputs(frames, snr, rng):
     """Sent symbols k (N, 4) and the rounded inputs of the detector, R (N, 4, 4) and Q^H y (N, 4), N = 127 x frames."""
     k, y, r, qh = decompose(frames, snr, rng)
     return k, quantize(r, R), quantize(mul(quantize(qh, QH), quantize(y, Y)), YT)
-
-
-def search(r, yt, f=None, max_laps=bestfirst.MAX_LAPS):
-    """
-    Best-First, r (N, 4, 4), yt (N, 4) -> phase indices (N, 4) and distance (N,). With a format f every layer adds a rounded
-    distance. If no answer is below the range of f, the one of the first lap stays.
-    """
-    if f:
-        bestfirst.DIST["l2"] = lambda e: np.floor(L2(e) / f.lsb + 0.5) * f.lsb
-    k, d, _ = bestfirst.bestfirst_float(r, yt[:, None], max_laps)
-    bestfirst.DIST["l2"] = L2
-    k, d = k[:, 0], d[:, 0]
-    if f and (out := d >= f.limit).any():
-        k[out] = search(r[out], yt[out], max_laps=1)[0]
-    return k, d
 
 
 def farthest(r, yt, d, tol):
@@ -71,38 +59,45 @@ def farthest(r, yt, d, tol):
 
 
 def _job(b):
-    """Bit errors of one batch."""
-    out = {}
+    """One batch: bit errors, and for every fourth one the lost information of the LLRs."""
+    errors, info = {}, {}
     for snr in (SNR - 0.5, SNR + 0.5, SNR):         # the same channels and noise, only the size of the noise changes
         k, r, yt = inputs(FRAMES, snr, np.random.default_rng([SEED, 80_000, b]))
-        errors = lambda x: np.sum(idx_to_bits(x) != idx_to_bits(k))
-        gold, d = search(r, yt)
-        out[snr] = errors(gold)
-    for f in {*around(PED), *RANGES}:
-        out[f] = errors(search(r, yt, f)[0])
+        yt, sigma2 = yt[:, None], snr_to_sigma2(snr)
+        count = lambda x: np.sum(idx_to_bits(x) != idx_to_bits(k))
+        gold, d = (v[:, 0] for v in bestfirst_float(r, yt)[:2])
+        errors[snr] = count(gold)
+        if b % 4 == 0:
+            info[snr] = lost(k, llr_float(*bestfirst_float(r, yt, margin=MARGIN * sigma2)[:3], sigma2))
     if b % 4 == 0:
-        out["ml"] = errors(ml_float(r, yt[:, None], gold[:, None], d[:, None])[0][:, 0])
-        out["ml_ref"] = out[SNR]
+        for f in {*around(PED), *RANGES}:
+            info[f] = lost(k, llr_float(*search(r, yt, MARGIN * sigma2, f), sigma2))
+        errors["ml"] = count(ml_float(r, yt, gold[:, None], d[:, None])[0][:, 0])
+        errors["ml_ref"] = errors[SNR]
 
     # Worst case within X_TOL: always the farthest answer that is allowed, for as many vectors as the mean allows
-    bad, d_bad = farthest(r, yt, d, X_TOL.max * PED.lsb)
+    bad, d_bad = farthest(r, yt[:, 0], d, X_TOL.max * PED.lsb)
     share = X_TOL.mean * PED.lsb / np.mean(d_bad - d)
     pick = np.random.default_rng([SEED, 90_000, b]).random(len(d)) < share
-    first = search(r, yt, max_laps=1)[0]
-    out["worst"] = errors(np.where((d >= PED.limit)[:, None], first, np.where(pick[:, None], bad, gold)))
-    return out
+    first = bestfirst_float(r, yt, max_laps=1)[0][:, 0]
+    errors["worst"] = count(np.where((d >= PED.limit)[:, None], first, np.where(pick[:, None], bad, gold)))
+    return errors, info
 
 
 def simulate():
     with ProcessPoolExecutor(max(1, os.cpu_count() - 2)) as pool:
-        res = list(pool.map(_job, range(BATCHES)))
-    e = {name: sum(int(r[name]) for r in res if name in r) for name in res[0]}
+        errors, info = zip(*pool.map(_job, range(BATCHES)))
+    e = {name: sum(int(r[name]) for r in errors if name in r) for name in errors[0]}
     slope = np.log(e[SNR - 0.5] / e[SNR + 0.5])     # per dB
     loss = lambda name, ref=SNR: np.log(e[name] / e[ref]) / slope
+    info = {name: [r[name] for r in info if r] for name in info[0]}
+    best = lambda name: np.mean(info[name], axis=0).min()
+    print(f"Information of the LLRs {1 - best(SNR):.3f}, SLOPE of information.py: {best(SNR - 0.5) - best(SNR + 0.5):.4f}")
 
-    save_widths("detector_width", {"PED": {f: loss(f) for f in around(PED)}, "PED_range": {f: loss(f) for f in RANGES}})
+    ped = {f: loss_db(info[f], info[SNR]) for f in info if isinstance(f, Fmt)}
+    save_widths("detector_width", {"PED": {f: ped[f][0] for f in around(PED)}, "PED_range": {f: ped[f][0] for f in RANGES}})
+    print(f"Distances in {PED}: {ped[PED][0]:+.3f} +- {ped[PED][1]:.3f} dB")
     print(f"Golden search against exact ML: +{-loss('ml', 'ml_ref'):.3f} dB")
-    print(f"Distance in {PED}: +{loss(PED):.3f} dB")
     print(f"RTL answer farther than the golden one by max {X_TOL.max} LSB, mean {X_TOL.mean} LSB (LSB = 1/{1 / PED.lsb:g}), "
           f"worst case: +{loss('worst'):.3f} dB, limit {LIMIT} dB, {'ok' if loss('worst') <= LIMIT else 'TOO MUCH'}")
 
@@ -110,10 +105,11 @@ def simulate():
 def plot():
     f = DetCfg().formats()
     plot_widths("detector_width",
-                Row("detector_width", {"PED": (f"Output distance, range 0 to {PED.limit:g}", PED),
-                                       "PED_range": (f"Output distance, step size 1/{1 / PED.lsb:g}", PED)},
-                    "Loss of SNR (dB)", LIMIT, 0.12),
-                Row("detector_inner", {"sub": ("Inside: subtraction (y, rs, z)", f["sub"]), "res": ("Inside: residual", f["res"]),
+                Row("detector_width", {"PED": (f"Output distances, range 0 to {PED.limit:g}", PED),
+                                       "PED_range": (f"Output distances, step size 1/{1 / PED.lsb:g}", PED)},
+                    "Loss of SNR (dB)", LIMIT, 0.16),
+                Row("detector_inner", {"sub": ("Inside: subtraction (y, rs, z)", f["sub"]),
+                                       "res": ("Inside: residual", f["res"]),
                                        "const": ("Inside: constants (cos, sin)", f["const"])},
                     "Farther than the golden answer (LSB)", X_TOL.mean, 0.2, "LSB"))
 

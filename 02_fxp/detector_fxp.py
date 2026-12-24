@@ -3,7 +3,8 @@ Bit-true Best-First detector: the search of 01_sw/models/bestfirst.py with the i
 choose the word lengths inside MIMO_DET and to compare the RTL step by step. The golden model is still bestfirst.py.
 
 Reduced from bf_fxp.py (v17n) of the MIMO-detector project: the same laps and the same arithmetic, but squares instead of
-tables, no margin for open nodes, one word length for all layers, a limit for the laps and the full distance as an output.
+tables, a margin for the LLRs, one word length for all layers, a limit for the laps, and as outputs the full distance and for
+every bit the second distance, of a leaf where the bit has the other value.
 
 Words are cut, not rounded, and a word w stands for the middle w + 1/2. So -x is the word -w-1 (bitwise not), |x| is w or
 -w-1, and cutting makes no bias.
@@ -11,7 +12,7 @@ Words are cut, not rounded, and a word w stands for the middle w + 1/2. So -x is
     z = y - sum(P)   sub fraction bits, modulo +-2^SUB_INT
     e = z - r_ii s   res fraction bits, modulo +-2^RES_INT. From |e| = 2^ABS_INT on the distance is saturated
     T = T + |e|^2    in the format PED of fixed.py, saturated. The largest value also means "no node". The cuts in the 4 layers
-                     make the distance 2 LSB too small on average, so 2 LSB are added at the output
+                     make the distance 2 LSB too small on average, so 2 LSB are added at the outputs
 """
 import math
 from dataclasses import dataclass
@@ -20,8 +21,9 @@ import numpy as np
 
 from fixed import PED, R, YT, Fmt       # comes first, it makes the modules of 01_sw known
 from models.bestfirst import MAX_LAPS, N2, N3, ZZ
+from psk16 import GRAY
 
-SUB_INT, RES_INT, ABS_INT = 3, 2, 0         # integer bits. One less costs 0.02 dB, one more makes no difference
+SUB_INT, RES_INT, ABS_INT = 3, 2, 0         # integer bits. One less costs 0.03 dB, one more makes no difference
 MAX = (1 << PED.bits) - 1
 HALF = (0, 0, 1, 2)                         # half LSBs of 0..3 products that z collects
 PAIR, LAYER3, LAYER2 = 0, 1, 2              # kinds of a lap
@@ -90,8 +92,8 @@ def turn(p, q):
 class Search:
     """Search of one vector."""
 
-    def __init__(self, ch, y, cfg):
-        self.ch, self.y, self.cfg = ch, y, cfg
+    def __init__(self, ch, y, cfg, margin):
+        self.ch, self.y, self.cfg, self.margin = ch, y, cfg, margin
 
     def subtract(self, i, k):
         """z of layer i + 1; k = symbols of all layers, those above i are used."""
@@ -133,7 +135,7 @@ class Search:
         return k, side, self.branch(z, i, k), self.branch(z, i, (k + side) % 16)
 
     def run(self):
-        """Best leaf (k1..k4), its distance word and the laps."""
+        """Best leaf (k1..k4), its distance word, the second distance words of its 16 bits and the laps."""
         first4, side4, _, _ = self.nearest(self.y[3], 3)
         list4 = [(first4 + side4 * d) % 16 for d in ZZ]
         add = lambda t, step: min(MAX, t + step)
@@ -148,7 +150,8 @@ class Search:
             return add(t4, e), (list4[p], t4, z, k3, side, add(t4, e2))
 
         p, b_done, wait, after = 0, False, MAX, MAX
-        leaf, best = MAX, None
+        leaf, best, label, second_d = MAX, None, 0, [MAX] * 16
+        limit = MAX                                 # nodes below it are worth a lap
         lap, laps = PAIR, 0
         while True:
             first = laps == 0
@@ -161,8 +164,8 @@ class Search:
                 t3, other = (tb, ta) if second else (ta, tb)
                 k4, t4, z3, first3, side3, t3_next = b if second else a
                 n3 = 0
-                down = first or t3 < leaf
-                wait = other if other < leaf else MAX
+                down = first or t3 < limit
+                wait = other if other < limit else MAX
                 p, b_done = (p + 2, False) if wait == MAX else (p, True) if second else (p + 1, False)
             else:
                 if lap == LAYER3:
@@ -186,23 +189,32 @@ class Search:
                 k2 = (first2 + side2 * ZZ[n2]) % 16
                 k1, _, e, _ = self.nearest(self.subtract(0, (0, k2, k3, k4)), 0)
                 t1 = add(t2, e)
-                counts = first or t2 < leaf
+                counts = first or t2 < limit
+                new = sum(int(GRAY[k]) << 4 * i for i, k in enumerate((k1, k2, k3, k4)))
+                if not first:                       # bits that differ from the best leaf: the farther one of the two
+                    differ, far = new ^ label, max(t1, leaf)
+                    second_d = [min(d, far) if differ >> b & 1 else d for b, d in enumerate(second_d)]
                 if first or t1 < leaf:
-                    leaf, best = t1, (k1, k2, k3, k4)
-                more2, more3 = counts and t2_next < leaf, t3_next < leaf
-            if laps == MAX_LAPS or not (more2 or more3 or wait < leaf or after < leaf):
-                return best, min(MAX, leaf + 2), laps
+                    leaf, best, label = t1, (k1, k2, k3, k4), new
+                    limit = min(MAX, leaf + self.margin)
+                more2, more3 = counts and t2_next < limit, t3_next < limit
+            if laps == MAX_LAPS or not (more2 or more3 or wait < limit or after < limit):
+                return best, min(MAX, leaf + 2), [min(MAX, d + 2) for d in second_d], laps
             lap = LAYER2 if more2 else LAYER3 if more3 else PAIR
 
 
-def bestfirst_fxp(r, yt, cfg=DetCfg()):
-    """r (N, 4, 4) and yt (N, 4) in the formats R and YT -> phase indices k (N, 4), distance (N,), laps (N,)."""
+def bestfirst_fxp(r, yt, cfg=DetCfg(), margin=0.0):
+    """
+    r (N, 4, 4) and yt (N, 4) in the formats R and YT, margin as a distance -> phase indices k (N, 4), distance (N,), second
+    distances (N, 4, 4) as in bestfirst.py, the largest value if none was found, and laps (N,).
+    """
     k, ped, laps = np.empty((len(yt), 4), dtype=int), np.empty(len(yt)), np.empty(len(yt), dtype=int)
+    second, margin = np.empty((len(yt), 16)), int(round(margin / PED.lsb))
     w = 1 + SUB_INT + cfg.sub
     for n in range(len(yt)):
         y = [tuple(wrap(move_exact(int(round(v / YT.lsb)), cfg.sub - YT.frac), w) for v in (x.real, x.imag)) for x in yt[n]]
-        k[n], ped[n], laps[n] = Search(Channel(r[n], cfg), y, cfg).run()
-    return k, ped * PED.lsb, laps
+        k[n], ped[n], second[n], laps[n] = Search(Channel(r[n], cfg), y, cfg, margin).run()
+    return k, ped * PED.lsb, second.reshape(-1, 4, 4)[..., ::-1] * PED.lsb, laps        # bits: MSB first
 
 
 def move_exact(w, k):

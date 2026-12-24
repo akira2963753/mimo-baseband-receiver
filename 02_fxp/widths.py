@@ -44,9 +44,11 @@ def plot_widths(name, *rows):
     grid = GridSpec(len(rows), 2 * cols)
     fig, pinned = None, False
     for (i, row), (n, (signal, (title, chosen))) in ((r, p) for r in enumerate(rows) for p in enumerate(r[1].panels.items())):
-        limit, top, unit, low = row.limit, row.top, row.unit, -0.06 * row.top
+        limit, top, unit = row.limit, row.top, row.unit
         with open(csv_path(row.csv), newline="") as f:
-            d = [(int(r["bits"]), r["format"], float(r[f"loss_{unit}"])) for r in csv.DictReader(f) if r["signal"] == signal]
+            rs = [(r["signal"], int(r["bits"]), r["format"], float(r[f"loss_{unit}"])) for r in csv.DictReader(f)]
+        d = [r[1:] for r in rs if r[0] == signal]
+        low = min(0, *(r[3] for r in rs if r[0] in row.panels)) - 0.06 * top
         assert str(chosen) in [r[1] for r in d], f"The chosen format of {signal} changed: simulate again"
         c = cols - len(row.panels) + 2 * n
         fig, ax = new_axes(title, "Bits per real value, and format", "" if n else row.ylabel, fig, (grid[i, c:c + 2],))
@@ -54,13 +56,13 @@ def plot_widths(name, *rows):
         ax.axhspan(limit, top, color=BAD, lw=0, zorder=0)
         ax.grid(True, color="white", lw=1.2)
         ax.axvline(chosen.bits, color=CHOSEN, ls=(0, (4, 3)), lw=1.8, zorder=2)
-        y = [v if v <= top else 0.9 * top for _, _, v in d]
+        y = [v if v <= top else top - 0.1 * (top - low) for _, _, v in d]
         ax.plot([r[0] for r in d], y, color=LINE, lw=2.8, marker="o", ms=8, mec=INK, mew=1.3, zorder=3)
         for (b, _, v), p in zip(d, y):
             if p != v:
                 pinned = True
                 ax.plot(b, p, marker="o", ms=8, mfc="white", mec=LINE, mew=2, zorder=4)
-                ax.text(b - 0.4, p + 0.035 * top, f"{v:.2g} {unit}", fontsize=11, color=LINE, zorder=5)
+                ax.text(b - 0.4, p + 0.035 * (top - low), f"{v:.2g} {unit}", fontsize=11, color=LINE, zorder=5)
         ax.set_xticks([r[0] for r in d], [f"{r[0]}\n{r[1]}" for r in d])
         ax.set_xlim(d[0][0] - 0.5, d[-1][0] + 0.5)
         ax.set_ylim(low, top)

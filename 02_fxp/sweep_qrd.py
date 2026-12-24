@@ -15,8 +15,8 @@ import argparse
 
 import numpy as np
 
-from fixed import H, QH, QH_TOL, R, R_TOL, Y, YT, YT_TOL, clip, quantize    # comes first, it makes the modules of 01_sw known
-from channel import N_SC, N_TX, apply_channel, gen_channel, snr_to_sigma2
+from fixed import H, QH, QH_TOL, R, R_TOL, SNR, Y, YT, YT_TOL, clip, quantize       # comes first, it makes the modules of
+from channel import N_SC, N_TX, apply_channel, gen_channel, snr_to_sigma2           # 01_sw known
 from frame import pilot_symbols
 from models.che import che_smooth_float
 from models.qrd import qrd_float
@@ -25,7 +25,6 @@ from widths import Row, around, plot_widths, save_widths
 
 SEED = 2026
 FRAMES = 1000
-SNR = 16
 LIMIT = 0.05                # dB
 
 

@@ -1,0 +1,18 @@
+signal,bits,format,loss_dB
+inv,2,step 8,0.2307
+inv,3,step 4,0.0709
+inv,4,step 2,0.0266
+inv,5,U5.0,0.0118
+inv,6,U5.1,0.0063
+inv,7,U5.2,0.0030
+LLR,2,step 4,0.8433
+LLR,3,step 2,0.1284
+LLR,4,S3.0,0.0192
+LLR,5,S3.1,-0.0021
+LLR,6,S3.2,-0.0018
+LLR,7,S3.3,-0.0011
+LLR_range,3,S1.1,1.1886
+LLR_range,4,S2.1,0.2865
+LLR_range,5,S3.1,-0.0021
+LLR_range,6,S4.1,0.3316
+LLR_range,7,S5.1,0.4029
