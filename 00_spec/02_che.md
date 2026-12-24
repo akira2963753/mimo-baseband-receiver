@@ -10,15 +10,15 @@
 
 先看最簡單的情況, 只有 1 根 TX 天線和 1 根 RX 天線。收到的值是:
 
-$$
+```math
 Y = hX + n
-$$
+```
 
 如果 X 是 pilot, RX 事先知道它的值, 就可以把 Y 除以 X, 得到通道的估計值:
 
-$$
+```math
 \hat{h} = \frac{Y}{X} = h + \frac{n}{X}
-$$
+```
 
 雜訊 n 是未知的, 沒辦法扣掉, 所以估計值會有 n/X 的誤差。Pilot 的能量越大, 誤差越小。訊號和雜訊的能量比叫做 **SNR** (Signal-to-Noise Ratio), 用 dB 表示, 越高代表雜訊越小。
 
@@ -104,15 +104,15 @@ X(k) = \begin{cases} \sqrt{0.8}\,(1 - 3j), & k \bmod 4 = 0 \\ \sqrt{0.8}\,(3 - j
 
 在偶數 subcarrier, 把收到的值除以 pilot:
 
-$$
+```math
 g(k) = \frac{Y(k)}{X(k)} = \frac{Y(k)\,X^{\ast}(k)}{8}, \qquad k = 0, 2, \dots, 126
-$$
+```
 
 這裡不需要除法器, 也不需要複數乘法器。Pilot 的實部和虛部只有 1 和 3 兩種大小, 所以乘法可以用移位和加法完成 (3a = 2a + a)。例如 k mod 4 = 0 時:
 
-$$
+```math
 Y\,(1 + 3j) = (Y_r - 3Y_i) + j\,(3Y_r + Y_i)
-$$
+```
 
 最後再乘上固定的常數 0.1118 (= √0.8 / 8)。
 
@@ -120,9 +120,9 @@ $$
 
 用左右相鄰的 pilot 做加權平均, 權重是 1、2、1:
 
-$$
+```math
 s(k) = \frac{g(k-2) + 2g(k) + g(k+2)}{4}, \qquad k = 2, 4, \dots, 124
-$$
+```
 
 最左和最右的 pilot 少了一個鄰居, 所以不做平滑: s(0) = g(0), s(126) = g(126)。
 
@@ -130,9 +130,9 @@ $$
 
 偶數 subcarrier 直接輸出, 奇數 subcarrier 取左右平均:
 
-$$
+```math
 h(k) = s(k) \quad (k\ \text{even}), \qquad h(k) = \frac{s(k-1) + s(k+1)}{2} \quad (k\ \text{odd})
-$$
+```
 
 Fig. 2-4 是一個模擬的例子。橘點是步驟 1 的結果, 因為雜訊而上下跳動。經過平滑和內插後, 藍線比較接近真正的通道。
 
@@ -148,9 +148,9 @@ Fig. 2-4 是一個模擬的例子。橘點是步驟 1 的結果, 因為雜訊而
 
 `CHE` 的好壞用 **H 的誤差**來看, 也就是估計值和真正的 **H** 差多少, 只和 `CHE` 有關, 不受後面模組的影響:
 
-$$
+```math
 \text{error} = 10\log_{10} \frac{\text{average of } |\hat{h} - h|^2}{\text{average of } |h|^2}\ \text{dB}
-$$
+```
 
 數字越低越準。-20 dB 代表誤差的能量是 **H** 的 1%。結果如 Fig. 2-5 所示。
 
@@ -205,9 +205,9 @@ Fig. 2-7 是硬體架構。`CHE` 裡有 4 條相同的 lane, 各處理一根 RX 
 
 一個 pilot symbol 只能得到 **H** 的一個 column, 所以要先存進 **H memory**, 等 4 個 column 都到齊。H memory 分成 4 個 bank, 每個 bank 存一個 column。讀的時候 4 個 bank 用同一個位址 k, 一次就能讀出整個 **H**(k)。一個 column 有 4 個複數, 每個 18 bits, 共 72 bits, 所以總容量是:
 
-$$
+```math
 4\ \text{banks} \times 127\ \text{subcarriers} \times 72\ \text{bits} = 36576\ \text{bits}
-$$
+```
 
 ### Input
 

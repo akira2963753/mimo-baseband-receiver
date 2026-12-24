@@ -22,15 +22,15 @@ MIMO (Multiple-Input Multiple-Output) 用多根天線同時送出不同的資料
 
 以 y0 為例, h 是每條路徑的增益 (複數), n 是雜訊:
 
-$$
+```math
 y_0 = h_{00}x_0 + h_{01}x_1 + h_{02}x_2 + h_{03}x_3 + n_0
-$$
+```
 
 4 根 RX 天線各有一條這樣的式子, 合起來寫成矩陣:
 
-$$
+```math
 \mathbf{y} = \mathbf{H}\mathbf{x} + \mathbf{n}
-$$
+```
 
 接收機的工作就是從 **y** 反推出 **x**。未知數有 4 個, 所以一定要湊齊 4 根天線的值才能解。
 
@@ -48,17 +48,17 @@ $$
 
 無線訊號會經過不同長度的路徑, 先後到達接收端, 造成回音。OFDM (Orthogonal Frequency-Division Multiplexing) 把 40 MHz 的頻寬切成 128 個很窄的小頻道來處理這個問題, 每個小頻道叫做一個 **subcarrier**, 寬度是 40 MHz / 128 = 312.5 kHz。在每個 subcarrier 裡, 通道只是一個 4x4 矩陣, 所以上面的式子對每個 subcarrier k 都成立:
 
-$$
+```math
 \mathbf{y}(k) = \mathbf{H}(k)\,\mathbf{x}(k) + \mathbf{n}(k), \qquad k = 0, 1, \dots, 126
-$$
+```
 
 k 只到 126, 因為最後的 subcarrier 127 不使用, 下面的 Pilot 會說明。
 
 TX 一次送出 128 個 sample, 前面再加 32 個 sample 的 CP (Cyclic Prefix), 用來擋掉前一次傳送的回音。這 160 個 sample 合起來是一個 **OFDM symbol**, 長度是:
 
-$$
+```math
 T_{sym} = \frac{128 + 32}{40\ \text{MHz}} = 4\ \mu s
-$$
+```
 
 這些參數整理如下:
 
@@ -150,15 +150,15 @@ Fig. 1-3 是整個系統。虛線框內的 `MIMO_RX` 是我們要做的硬體, �
 
 16-PSK 有 16 種相位, 所以一個符號帶 4 bits (2 的 4 次方 = 16)。每個 subcarrier 上, 4 根 TX 天線各送一個符號, 所以一個資料 symbol 最多可以放:
 
-$$
+```math
 127\ \text{subcarriers} \times 4\ \text{antennas} \times 4\ \text{bits} = 2032\ \text{bits}
-$$
+```
 
 LDPC 的一個 codeword 是 648 bits, 所以一個資料 symbol 放 **3 個 codeword** (1944 bits), 剩下的 88 bits 補 0。Code rate 是 1/2, 每個 codeword 有 324 個 information bits, 整個 frame 的資料速率是:
 
-$$
+```math
 R = \frac{16 \times 3 \times 324}{80\ \mu s} = 194.4\ \text{Mbps}
-$$
+```
 
 ### Number Format
 

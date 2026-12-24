@@ -22,15 +22,15 @@
 
 左下角都是 0 的矩陣叫做**上三角矩陣**。把 **H** 拆成 **Q** 和上三角矩陣 **R** 相乘, 就叫做 **QR decomposition (QRD)**:
 
-$$
+```math
 \mathbf{H} = \mathbf{Q}\mathbf{R}, \qquad \mathbf{Q}^{H}\mathbf{Q} = \mathbf{I}
-$$
+```
 
 把 **y** 乘上 **Q** 的共軛轉置, **Q** 就會消掉, 只剩下 **R**:
 
-$$
+```math
 \tilde{\mathbf{y}} = \mathbf{Q}^{H}\mathbf{y} = \mathbf{R}\mathbf{x} + \mathbf{Q}^{H}\mathbf{n}
-$$
+```
 
 後面把第 i 列稱為 **layer i**。解的順序是 layer 3、2、1、0。
 
@@ -91,9 +91,9 @@ QRD 從左到右, 一次處理一個 column, 共 4 個 round。如 Fig. 3-2 所�
 
 位寬會影響 QR memory 的大小, 也會影響 detector 看到的雜訊。把正確的 **x** 代入 3.1 最後的式子, 兩邊的差就是雜訊加上捨入的誤差:
 
-$$
+```math
 \text{noise} = \text{average of } \left| \tilde{\mathbf{y}} - \mathbf{R}\mathbf{x} \right|^2
-$$
+```
 
 這個值增加多少 dB, 需要的 SNR 就增加多少 dB, 所以用它來比較位寬。作法和[第 2 章](02_che.md#word-length)相同: 整數 bits 固定, 一次只捨入一個訊號, SNR 是 16 dB。上限訂為 0.05 dB, 輸入的 **H** 用已經選定的 S2.6。結果如 Fig. 3-4 所示。
 
@@ -129,9 +129,9 @@ Fig. 3-5 是硬體架構。`QRD` 從 H memory 讀出一個 **H**(k), 和 **I** �
 
 **時間**: 最後一個 pilot symbol 結束後, 資料 symbol 會馬上進來。我們給 `QRD` 一個 symbol 的時間, 也就是 4 µs, 算完 127 個矩陣。在 1.5 GHz 下是 6000 cycles, 分配如下 **(待定)**:
 
-$$
+```math
 126 \times 45 + 300 = 5970\ \text{cycles} \le 6000\ \text{cycles}
-$$
+```
 
 意思是每 45 cycles 開始算一個新的矩陣, 每個矩陣最多 300 cycles 算完。
 
@@ -159,9 +159,9 @@ $$
 
 總容量是:
 
-$$
+```math
 127\ \text{subcarriers} \times 432\ \text{bits} = 54864\ \text{bits}
-$$
+```
 
 **QHY**: 一個 **y** 要做 4x4 的矩陣乘向量, 也就是 16 次複數乘法。每 45 cycles 才需要處理一個 **y**, 所以一個複數乘法器就夠了 **(待定)**。
 

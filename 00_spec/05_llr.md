@@ -14,9 +14,9 @@ Detector 找到的 4 個符號各帶 4 bits, 可以直接轉成 16 個 0 或 1�
 
 **LLR** (Log-Likelihood Ratio) 就是用來表示可信程度的數值。正負號代表這個 bit 是 0 或 1, 絕對值越大代表越確定。算法是比較兩個距離:
 
-$$
+```math
 LLR(b) = \frac{d_1 - d_0}{\sigma^2}
-$$
+```
 
 d0 是這個 bit 為 0 的所有答案中最小的距離, d1 是這個 bit 為 1 的最小距離, σ² 是雜訊的能量。LLR 大於等於 0 時, 這個 bit 判斷為 0。
 
@@ -42,9 +42,9 @@ Detector 只給一組最佳答案, 所以每個 bit 只知道 d0 和 d1 其中�
 
 一個資料 symbol 有 3 個 codeword, 共 1944 bits。第 i 個 bit (i = 0 到 1943) 放在位置 p:
 
-$$
+```math
 p = (1201 \times i) \bmod 1944
-$$
+```
 
 位置 p 對應到 subcarrier p / 16 (取整數)、TX 天線 (p mod 16) / 4 (取整數)、該符號的第 (p mod 4) 個 bit, 第 0 個是 MSB。`DEINTER` 先把一個 symbol 的 LLR 存進 memory, 再照 i 的順序讀出來。
 
