@@ -8,23 +8,26 @@ same distances, with a limit of +-8. The statistical error is about 0.002 dB. Al
                 (results/fig/llr_width.png, the numbers behind it in results/csv/llr_width.csv)
     printed     both in the formats of fixed.py, the largest errors that LLR_TOL allows, and a wrong sigma2
 
-    python sweep_llr.py          simulate and draw, about 15 seconds
-    python sweep_llr.py --plot   only draw again from the .csv file
+    python run/sweep_llr.py          simulate and draw, about 15 seconds
+    python run/sweep_llr.py --plot   only draw again from the .csv file
 """
 import argparse
 import os
+import sys
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 
 import numpy as np
 
-from fixed import INV_N0, LLR, LLR_TOL, SNR, Fmt        # comes first, it makes the modules of 01_sw known
-from channel import snr_to_sigma2
-from information import loss_db, lost
-from models.bestfirst import MARGIN
-from models.llr import llr_float
-from rounded import llr, search
-from sweep_detector import inputs
-from widths import Row, around, plot_widths, save_widths
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from fixed import INV_N0, LLR, LLR_TOL, SNR, Fmt  # noqa: E402  (first: finds 01_sw)
+from channel import snr_to_sigma2  # noqa: E402
+from fxp_models.rounded import llr, search  # noqa: E402
+from information import loss_db, lost  # noqa: E402
+from inputs import detector_inputs  # noqa: E402
+from models.bestfirst import MARGIN  # noqa: E402
+from models.llr import llr_float  # noqa: E402
+from widths import Row, around, plot_widths, save_widths  # noqa: E402
 
 SEED = 2026
 BATCHES = 28
@@ -38,7 +41,7 @@ FINE = Fmt(20, 14, signed=False)
 def _job(b):
     """Lost information of one batch for every setting."""
     rng, sigma2 = np.random.default_rng([SEED, 110_000, b]), snr_to_sigma2(SNR)
-    k, r, yt = inputs(FRAMES, SNR, rng)
+    k, r, yt = detector_inputs(FRAMES, SNR, rng)
     out = search(r, yt[:, None], MARGIN * sigma2)
     v = {"exact": llr_float(*out, sigma2), "rounded": llr(*out, sigma2)}
     for f in {*around(LLR), *RANGES}:

@@ -7,18 +7,21 @@ Everything is measured as the increase of the MSE of H, mean(|estimated H - true
                 (results/fig/che_width.png, the numbers behind it in results/csv/che_width.csv)
     printed     Y and H in the formats of fixed.py, and the largest error that H_TOL allows on top of the golden H
 
-    python sweep_che.py          simulate and draw, about 10 seconds
-    python sweep_che.py --plot   only draw again from the .csv file
+    python run/sweep_che.py          simulate and draw, about 10 seconds
+    python run/sweep_che.py --plot   only draw again from the .csv file
 """
 import argparse
+import sys
+from pathlib import Path
 
 import numpy as np
 
-from fixed import H, H_TOL, SNR, Y, clip, quantize       # comes first, it makes the modules of 01_sw known
-from channel import N_SC, N_TX, apply_channel, gen_channel, snr_to_sigma2
-from frame import pilot_symbols
-from models.che import che_smooth_float
-from widths import Row, around, plot_widths, save_widths
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from fixed import H, H_TOL, SNR, Y, clip, quantize  # noqa: E402  (first: finds 01_sw)
+from channel import N_SC, N_TX, apply_channel, gen_channel, snr_to_sigma2  # noqa: E402
+from frame import pilot_symbols  # noqa: E402
+from models.che import che_smooth_float  # noqa: E402
+from widths import Row, around, plot_widths, save_widths  # noqa: E402
 
 SEED = 2026
 FRAMES = 1000

@@ -124,7 +124,7 @@ RTL 還要注意兩點:
 - **整數 bits**: z 要 3 個, e 要 2 個。兩個都少 1 個時, 需要的 SNR 會多約 0.03 dB。
 - **切掉小數**: 內部減少小數 bits 時直接切掉, 不做捨入, 可以省下加法器。切掉之後的 z 和 e 要視為多半個 LSB, 才不會一直偏小。距離每加一個 layer 平均少 0.5 LSB, 4 個 layer 共少 2 LSB, 所以輸出 `out_ped` 和 `out_other` 時要加回 2 LSB, 最大值 127 不變。
 
-照這個作法寫成的 bit-true 模型是 `02_fxp/detector_fxp.py`, 寫 RTL 時可以拿來逐步比對。
+照這個作法寫成的 bit-true 模型是 `02_fxp/fxp_models/detector_fxp.py`, 寫 RTL 時可以拿來逐步比對。
 
 ### Hardware Architecture
 

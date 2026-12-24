@@ -6,7 +6,7 @@ can use them as version "rounded". Only the LDPC decoder has the integer arithme
 import numpy as np
 
 from fixed import H, INV_N0, LLR, PED, QH, R, Y, YT, quantize       # comes first, it makes the modules of 01_sw known
-from ldpc_fxp import ldpc_fxp
+from fxp_models.ldpc_fxp import ldpc_fxp
 from models import bestfirst
 from models.che import che_smooth_float
 from models.llr import llr_float

@@ -11,28 +11,31 @@ data than an error rate.
             statistical error, without a residual finer than z (results/csv/detector_inner_joint.csv)
     check   the default of detector_fxp.py with more data and all rules for the outputs, also the laps
 
-    python sweep_detector_inner.py one | joint | check      simulate, about 1 minute each
-    python sweep_detector.py --plot                         only draw again from the .csv files
+    python run/sweep_detector_inner.py one | joint | check      simulate, about 1 minute each
+    python run/sweep_detector.py --plot                         only draw again from the .csv files
 """
 import argparse
 import csv
 import itertools
 import os
+import sys
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 
 import numpy as np
 
-from fixed import DET_OVER, INFO_TOL, OTHER_MAX, OTHER_OVER, PED, PED_TOL, SNR, X_TOL      # comes first, it makes the
-from channel import snr_to_sigma2                                                         # modules of 01_sw known
-from detector_fxp import DetCfg, bestfirst_fxp
-from information import loss_db, lost
-from models.bestfirst import MARGIN, MAX_LAPS, bestfirst_float
-from models.llr import llr_float
-from plot_style import csv_path
-from psk16 import SYM
-from sweep_detector import inputs, plot
-from sweep_qrd import mul
-from widths import save_widths
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from fixed import DET_OVER, INFO_TOL, OTHER_MAX, OTHER_OVER, PED, PED_TOL, SNR, X_TOL  # noqa: E402  (first: finds 01_sw)
+from channel import snr_to_sigma2  # noqa: E402
+from fxp_models.detector_fxp import DetCfg, bestfirst_fxp  # noqa: E402
+from information import loss_db, lost  # noqa: E402
+from inputs import detector_inputs, mul  # noqa: E402
+from models.bestfirst import MARGIN, MAX_LAPS, bestfirst_float  # noqa: E402
+from models.llr import llr_float  # noqa: E402
+from plot_style import csv_path  # noqa: E402
+from psk16 import SYM  # noqa: E402
+from sweep_detector import plot  # noqa: E402
+from widths import save_widths  # noqa: E402
 
 SEED = 2026
 TOP = PED.limit - PED.lsb
@@ -50,7 +53,7 @@ def _job(args):
     """
     cfgs, b = args
     sigma2 = snr_to_sigma2(SNR)
-    k, r, yt = inputs(FRAMES, SNR, np.random.default_rng([SEED, 100_000, b]))
+    k, r, yt = detector_inputs(FRAMES, SNR, np.random.default_rng([SEED, 100_000, b]))
     dist = lambda x: np.minimum(np.sum(np.abs(yt - mul(r, SYM[x])) ** 2, axis=1), PED.limit)
     gold, d, other, _ = bestfirst_float(r, yt[:, None], margin=MARGIN * sigma2)
     golden = lost(k, llr_float(gold, d, other, sigma2))

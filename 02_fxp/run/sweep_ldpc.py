@@ -1,6 +1,6 @@
 """
 Word lengths inside the LDPC decoder, with the integer model ldpc_fxp.py: the messages, the sums and the step size of both.
-They are not part of the SPEC, only a start for the RTL. The LLRs come from the receiver with rounded interfaces (rounded.py) at
+The SPEC only recommends them, the RTL may use others. The LLRs come from the receiver with rounded interfaces (rounded.py) at
 SNR_LDPC, near FER = 1%, because the decoder hardly ever fails at 16 dB. The FER is compared with the floating-point decoder on
 the same LLRs and converted to a loss of SNR. The statistical error is about 0.03 dB near the limit.
 
@@ -9,22 +9,25 @@ the same LLRs and converted to a loss of SNR. The statistical error is about 0.0
                 results/csv/ldpc_width.csv)
     printed     the chosen settings with all three ways to round 0.875 x
 
-    python sweep_ldpc.py          simulate and draw, about 1.5 minutes
-    python sweep_ldpc.py --plot   only draw again from the .csv file
+    python run/sweep_ldpc.py          simulate and draw, about 1.5 minutes
+    python run/sweep_ldpc.py --plot   only draw again from the .csv file
 """
 import argparse
 import os
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
+from pathlib import Path
 
 import numpy as np
 
-from fixed import FER_TOL       # comes first, it makes the modules of 01_sw known
-import rounded  # noqa: F401    adds the versions "rounded"
-from ldpc_fxp import SCALE, LdpcFxpCfg, ldpc_fxp
-from models.ldpc import ldpc_float
-from system import SystemCfg, coded_llrs
-from widths import Row, plot_widths, save_widths
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from fixed import FER_TOL  # noqa: E402  (first: finds 01_sw)
+import fxp_models.rounded  # noqa: E402, F401     adds the versions "rounded"
+from fxp_models.ldpc_fxp import SCALE, LdpcFxpCfg, ldpc_fxp  # noqa: E402
+from models.ldpc import ldpc_float  # noqa: E402
+from system import SystemCfg, coded_llrs  # noqa: E402
+from widths import Row, plot_widths, save_widths  # noqa: E402
 
 SEED = 2026
 SNR_LDPC = 15.5             # dB

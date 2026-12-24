@@ -19,7 +19,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from fixed import PED, R, YT, Fmt       # comes first, it makes the modules of 01_sw known
+from fixed import PED, YT, Fmt       # comes first, it makes the modules of 01_sw known
 from models.bestfirst import MAX_LAPS, N2, N3, ZZ
 from psk16 import GRAY
 

@@ -8,44 +8,24 @@ loss of SNR. All steps together may cost LIMIT dB. H always comes from the chann
                 (results/fig/qrd_width.png, the numbers behind it in results/csv/qrd_width.csv)
     printed     all signals in the formats of fixed.py, and the largest errors that the tolerances allow
 
-    python sweep_qrd.py          simulate and draw, about 15 seconds
-    python sweep_qrd.py --plot   only draw again from the .csv file
+    python run/sweep_qrd.py          simulate and draw, about 15 seconds
+    python run/sweep_qrd.py --plot   only draw again from the .csv file
 """
 import argparse
+import sys
+from pathlib import Path
 
 import numpy as np
 
-from fixed import H, QH, QH_TOL, R, R_TOL, SNR, Y, YT, YT_TOL, clip, quantize       # comes first, it makes the modules of
-from channel import N_SC, N_TX, apply_channel, gen_channel, snr_to_sigma2           # 01_sw known
-from frame import pilot_symbols
-from models.che import che_smooth_float
-from models.qrd import qrd_float
-from psk16 import SYM
-from widths import Row, around, plot_widths, save_widths
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from fixed import QH, QH_TOL, R, R_TOL, SNR, Y, YT, YT_TOL, clip, quantize  # noqa: E402  (first: finds 01_sw)
+from inputs import decompose, mul  # noqa: E402
+from psk16 import SYM  # noqa: E402
+from widths import Row, around, plot_widths, save_widths  # noqa: E402
 
 SEED = 2026
 FRAMES = 1000
 LIMIT = 0.05                # dB
-
-
-def mul(a, x):
-    """Matrix a (N, 4, 4) times vector x (N, 4)."""
-    return (a @ x[..., None])[..., 0]
-
-
-def decompose(frames, snr, rng):
-    """
-    One data symbol per frame, N = 127 x frames vectors: sent symbols k (N, 4) as phase indices, received y (N, 4), and the
-    golden R and Q^H (N, 4, 4) of the rounded channel estimate.
-    """
-    ch, sigma2 = gen_channel(frames, "tdl8", rng), snr_to_sigma2(snr)
-    pilots = apply_channel(np.broadcast_to(pilot_symbols(), (frames, N_TX, N_SC, N_TX)), ch, sigma2, rng)
-    h = quantize(che_smooth_float(quantize(pilots, Y)), H).reshape(-1, 4, 4)
-    k = rng.integers(0, 16, (frames, 1, N_SC, N_TX))
-    y = apply_channel(SYM[k], ch, sigma2, rng)
-    # The decomposition of the unit vectors gives the columns of Q^H
-    r, qh, _ = qrd_float(h, np.broadcast_to(np.eye(4), h.shape))
-    return k.reshape(-1, 4), y.reshape(-1, 4), r, qh.swapaxes(1, 2)
 
 
 def simulate():

@@ -4,11 +4,11 @@ that makes up for it. The LLRs are compared on the same data, so this needs much
 """
 import numpy as np
 
-from fixed import SNR       # comes first, it makes the modules of 01_sw known
+import fixed  # noqa: F401      comes first, it makes the modules of 01_sw known
 from psk16 import idx_to_bits
 
 SCALES = np.geomspace(0.2, 2, 47)       # common factors on all LLRs, the best one counts
-SLOPE = 0.0488                          # information per dB at SNR, printed by sweep_detector.py
+SLOPE = 0.0488                          # information per dB at 16 dB, printed by sweep_detector.py
 
 
 def lost(k, llr):

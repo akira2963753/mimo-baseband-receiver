@@ -3,21 +3,24 @@ Whole receiver with the inputs and outputs of the modules rounded to the formats
 receiver in floating point (01_sw/run/run_system.py). Both see the same bits, channels and noise. The LDPC decoder is the
 integer one. The figure goes to results/fig/system_fer.png, the numbers behind it to results/csv/system_fer.csv.
 
-    python check_system.py          simulate and draw, about half a minute
-    python check_system.py --plot   only draw again from the .csv files
+    python run/check_system.py          simulate and draw, about half a minute
+    python run/check_system.py --plot   only draw again from the .csv files
 """
 import argparse
 import csv
 import os
+import sys
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 
 import numpy as np
 
-import rounded  # noqa: F401            comes first, it makes the modules of 01_sw known and adds the versions "rounded"
-import run_system as ref
-from fixed import HERE
-from plot_style import INK, MUTED, csv_path, fer_axes, save_fig, snr_at
-from system import SystemCfg, run_coded_batch
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from fixed import HERE  # noqa: E402  (first: finds 01_sw)
+import run_system as ref  # noqa: E402
+import fxp_models.rounded  # noqa: E402, F401     adds the versions "rounded"
+from plot_style import INK, MUTED, csv_path, fer_axes, save_fig, snr_at  # noqa: E402
+from system import SystemCfg, run_coded_batch  # noqa: E402
 
 CFG = SystemCfg(mode={m: "rounded" for m in ("che", "qrd", "det", "llr", "ldpc")})
 BATCHES = ref.BATCHES["estimated_H"]
