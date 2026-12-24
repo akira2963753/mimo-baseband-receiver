@@ -32,7 +32,30 @@ Y = hX + n
 
 </div>
 
-以 P0 為例, 只有 TX0 在送, 所以 4 根 RX 天線收到的值分別只和 h00、h10、h20、h30 有關, 剛好是 **H** 的第 0 個 column。4 個 pilot symbol 就能得到 4 個 column, 所以 pilot symbol 的數量等於 TX 天線的數量。
+以 P0 為例, 只有 TX0 送出 pilot X, 其他 3 根都送 0。代入[第 1 章](01_input.md#mimo)的 4x4 矩陣式子:
+
+```math
+\begin{bmatrix} Y_0 \\ Y_1 \\ Y_2 \\ Y_3 \end{bmatrix}
+=
+\begin{bmatrix}
+h_{00} & h_{01} & h_{02} & h_{03} \\
+h_{10} & h_{11} & h_{12} & h_{13} \\
+h_{20} & h_{21} & h_{22} & h_{23} \\
+h_{30} & h_{31} & h_{32} & h_{33}
+\end{bmatrix}
+\begin{bmatrix} X \\ 0 \\ 0 \\ 0 \end{bmatrix}
++
+\begin{bmatrix} n_0 \\ n_1 \\ n_2 \\ n_3 \end{bmatrix}
+=
+\begin{bmatrix}
+h_{00}X + n_0 \\
+h_{10}X + n_1 \\
+h_{20}X + n_2 \\
+h_{30}X + n_3
+\end{bmatrix}
+```
+
+乘開之後, 第 1 到 3 個 column 都被 0 消掉了, 4 根 RX 天線收到的值分別只和 h00、h10、h20、h30 有關, 剛好是 **H** 的第 0 個 column。把 Y0 到 Y3 各自除以 X, 就能算出這 4 個值。同理, P1、P2、P3 分別得到第 1、2、3 個 column, 所以 4 個 pilot symbol 就能湊齊整個 **H**, pilot symbol 的數量等於 TX 天線的數量。
 
 每個 pilot symbol 只在偶數的 subcarrier 放 pilot。回音的延遲很短時, 相鄰 subcarrier 的通道會很接近, 所以奇數 subcarrier 用左右兩個值平均就好, 這個動作叫做**內插** (interpolation)。奇數 subcarrier 省下來的能量可以集中到偶數, 每個 pilot 的能量變成 2 倍, 誤差的能量就減半。
 
