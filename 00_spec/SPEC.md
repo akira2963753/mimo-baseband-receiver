@@ -31,6 +31,7 @@
 |---|---|
 | 整個系統在做什麼 | [1.2 System Flow](01_input.md#system-flow) |
 | 255、122、1944 這些數字怎麼來的 | [1.2 Frame Format](01_input.md#frame-format) |
+| 每個模組一次處理多少資料 | [1.2 Processing Units](01_input.md#processing-units) |
 | 為什麼要平滑和內插 | [2.1 Interpolation and Smoothing](02_che.md#interpolation-and-smoothing) |
 | QR decomposition 怎麼幫忙解出 **x** | [3.1 A Small Example](03_qrd.md#a-small-example) |
 | Best-First 怎麼搜尋 | [4.1 A Small Example](04_mimo_det.md#a-small-example) |

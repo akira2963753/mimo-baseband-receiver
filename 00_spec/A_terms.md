@@ -29,7 +29,7 @@
 | Baseband | | 還沒有搬到高頻的訊號。這個專案只處理 baseband | |
 | Subcarrier | | 把頻寬切成很多份之後的一個小頻道 | [1.1](01_input.md#ofdm) |
 | OFDM | Orthogonal Frequency-Division Multiplexing | 用很多個 subcarrier 同時傳送, 避免回音的影響 | [1.1](01_input.md#ofdm) |
-| CP | Cyclic Prefix | 每個 OFDM symbol 前面多送的一段, 用來擋掉回音 | [1.1](01_input.md#cyclic-prefix) |
+| CP | Cyclic Prefix | 每個 OFDM symbol 前面多送的一段, 用來擋掉前一個 symbol 的回音, 並讓自己的回音保持完整 | [1.1](01_input.md#cyclic-prefix) |
 | ISI | Inter-Symbol Interference | 前一個符號的回音蓋到下一個符號 | [1.1](01_input.md#cyclic-prefix) |
 | ICI | Inter-Carrier Interference | 一個 subcarrier 的能量漏到別的 subcarrier | [1.1](01_input.md#cyclic-prefix) |
 | One-tap equalizer | | 每個 subcarrier 只用一個係數就能消除通道的影響 | [1.1](01_input.md#conditions-for-one-tap-equalization) |

@@ -36,7 +36,7 @@ x = \cos(22.5^{\circ} \times s) + j\,\sin(22.5^{\circ} \times s), \qquad s = 0, 
 
 MIMO (Multiple-Input Multiple-Output) 用多根天線同時送出不同的資料, 讓同樣的頻寬傳更多 bit。我們的系統是 4x4, 也就是 4 根 TX 天線和 4 根 RX 天線。
 
-4 根 TX 天線同時送出 x0 到 x3, 訊號在空中會混在一起。如 Fig. 1-2 所示, 每根 RX 天線收到的都是 4 個符號的混合。圖中用 y0 當例子, 4 種顏色各代表一根 TX 天線送到 RX 天線 0 的訊號。
+4 根 TX 天線同時送出 x0 到 x3, 每個是一個 16-PSK 符號, 所以一次送出 4 x 4 = **16 bits**。這 4 個訊號在空中會混在一起。如 Fig. 1-2 所示, 每根 RX 天線收到的都是 4 個符號的混合。圖中用 y0 當例子, 4 種顏色各代表一根 TX 天線送到 RX 天線 0 的訊號。
 
 <div align="center">
 
@@ -84,17 +84,24 @@ y_0 = h_{00}x_0 + h_{01}x_1 + h_{02}x_2 + h_{03}x_3 + n_0
 
 無線訊號會經過不同長度的路徑, 先後到達接收端, 造成回音。80 MHz 的一個 sample 只有 12.5 ns, 而回音可以晚到 188 ns, 也就是 15 個 sample。如果直接一個接一個送出符號, 每個符號都會和前面 15 個符號的回音疊在一起, 很難分開。
 
-OFDM (Orthogonal Frequency-Division Multiplexing) 的作法是**放慢速度, 但是同時送很多個**。它把 80 MHz 的頻寬切成 256 個很窄的小頻道, 每個小頻道叫做一個 **subcarrier**, 寬度是 80 MHz / 256 = 312.5 kHz。每個 subcarrier 各送一個符號, 而且這個符號維持 3.2 µs, 比回音長很多。
+OFDM (Orthogonal Frequency-Division Multiplexing) 的作法是**放慢速度, 但是同時送很多個**。它把 80 MHz 的頻寬切成 256 個很窄的小頻道, 每個小頻道叫做一個 **subcarrier**, 寬度是 80 MHz / 256 = 312.5 kHz。每根 TX 天線在每個 subcarrier 各送一個符號, 而且這個符號維持 3.2 µs, 比回音長很多。
 
-但是只把符號拉長還不夠, 前一個符號的回音還是會蓋到下一個符號的開頭。所以每個符號前面還要多送一段 **CP** (Cyclic Prefix), 用來擋掉回音, 後面會詳細說明。這裡先假設回音已經被 CP 擋掉。
+拉長之後, RX 收到一個符號時, 會碰到兩種回音:
 
-為什麼這樣就不怕回音? 一個 subcarrier 就是一個固定頻率的弦波。弦波加上它自己的回音 (晚一點到、弱一點的同一個弦波), 結果**還是同樣頻率的弦波**, 只有振幅和相位改變。振幅和相位的改變, 就是乘上一個複數 h。所以不管有幾條回音, 在一個 subcarrier 裡, 每一對天線之間的通道都只是一個複數, 4 x 4 對天線合起來就是一個 4x4 矩陣。上面的式子對每個 subcarrier k 都成立:
+- **前一個符號的回音**: 它帶的是別的資料, 蓋到這個符號的開頭就是干擾, 必須擋掉。作法是在每個符號前面多送一段 **CP** (Cyclic Prefix), 讓這種回音落在 CP 裡, RX 再把 CP 丟掉。
+- **這個符號自己的回音**: 它帶的是同一個資料, CP 不會擋掉它, 也不需要擋掉。它會留在收到的訊號裡, 變成通道 h 的一部分。
+
+CP 的作法在下面的 [Cyclic Prefix](#cyclic-prefix) 說明, 這裡先看第二種回音為什麼沒有關係。一個 subcarrier 就是一個固定頻率的弦波。弦波加上它自己的回音 (晚一點到、弱一點的同一個弦波), 結果**還是同樣頻率的弦波**, 只有振幅和相位改變。振幅和相位的改變, 就是乘上一個複數 h。所以不管有幾條回音, 在一個 subcarrier 裡, 每一對天線之間的通道都只是一個複數, 4 x 4 對天線合起來就是一個 4x4 矩陣。上面的式子對每個 subcarrier k 都成立:
 
 ```math
 \mathbf{y}(k) = \mathbf{H}(k)\,\mathbf{x}(k) + \mathbf{n}(k), \qquad k = 0, 1, \dots, 254
 ```
 
-這也表示 256 個 subcarrier 互不影響, 可以**一個一個分開解**。除了 `CHE` 會參考左右的鄰居, 第 3、4 章的模組都是一次只處理一個 k。
+**每個 subcarrier 在一個資料 symbol 裡帶 16 bits**: **x**(k) 是 4 根 TX 天線的 4 個符號, 每個符號 4 bits。後面算資料量的時候都會用到這個數字。它包含更正錯誤用的檢查 bits, 真正的資料只有一半 (見 [Frame Format](#frame-format))。
+
+不要和 **y**(k) 的 72 bits 弄混。72 bits 是硬體記錄收到的波形用的: 4 根天線, 每根有實部和虛部, 各 9 bits。接收機的工作, 就是從這 72 bits 找出 TX 送的是哪 16 bits。
+
+式子也表示 256 個 subcarrier 互不影響, 可以**一個一個分開解**。除了 `CHE` 會參考左右的鄰居, 第 3、4 章的模組都是一次只處理一個 k。
 
 k 只到 254, 因為最後的 subcarrier 255 不使用, 下面的 Pilot 會說明。
 
@@ -108,7 +115,7 @@ TX 一次送出 256 個 sample。如果一組接一組直接送, 中間沒有 CP
 所以 TX 在每一組前面再加 64 個 sample 的 CP。CP 是把這 256 個 sample 的最後 64 個複製一份放在最前面, 剛好解決這兩個問題:
 
 - **擋掉前一組的回音**: 前一組的回音只會落在 CP 裡, 而 RX 會把 CP 丟掉, 所以沒有 ISI。
-- **讓弦波保持完整**: 因為 CP 和結尾相同, 晚到的回音在 256 個 sample 裡看起來還是完整的弦波, 上面「弦波加回音還是弦波」才會成立, 所以沒有 ICI。
+- **讓這一組自己的回音保持完整**: 這種回音還在, 但因為 CP 和結尾相同, 晚到的回音在 256 個 sample 裡看起來還是完整的弦波, 上面「弦波加回音還是弦波」才會成立, 所以沒有 ICI。
 
 用數學來說, 通道對訊號做的是 linear convolution。CP 夠長的時候, 在留下來的 256 個 sample 裡, 它的結果和 **circular convolution** 相同。Circular convolution 經過 FFT 會變成每個 subcarrier 各自相乘, 就是上面的 **y**(k) = **H**(k) **x**(k) + **n**(k)。
 
@@ -118,7 +125,7 @@ TX 一次送出 256 個 sample。如果一組接一組直接送, 中間沒有 CP
 T_{sym} = \frac{256 + 64}{80\ \text{MHz}} = 4\ \mu s
 ```
 
-這也是符號要拉長的原因。真正擋掉回音的是 CP, 而 CP 要多長由回音決定, 所以符號越長, CP 佔的時間比例就越小。
+這也是符號要拉長的原因。真正處理回音的是 CP, 而 CP 要多長由回音決定, 所以符號越長, CP 佔的時間比例就越小。
 
 #### Conditions for One-Tap Equalization
 
@@ -268,7 +275,11 @@ FIFO 的一筆是 `QHY` 的輸出 (80 bits) 和 subcarrier 編號 (7 bits)。**R
 
 ### Frame Format
 
-資料以 **frame** 為單位傳送。如 Fig. 1-5 所示, 一個 frame 有 4 個 pilot symbol 和 16 個資料 symbol **(待定)**, 共 80 µs。我們假設通道在一個 frame 內不變, 所以前面 4 個 pilot symbol 算出的 **H**, 可以用在後面 16 個資料 symbol。
+**Frame** 是固定的一組 OFDM symbol。如 Fig. 1-5 所示, 一個 frame 有 4 個 pilot symbol 和 16 個資料 symbol, 一個接一個送, 共 80 µs。送完之後馬上接下一個 frame, 中間沒有空檔。
+
+Frame 決定的是**多久量一次 H**。我們假設通道在一個 frame 內不變, 所以前面 4 個 pilot symbol 算出的 **H**, 可以用在後面 16 個資料 symbol。下一個 frame 會重新送 pilot, 因為時間久了通道會改變, 舊的 **H** 就不準了。
+
+長度是一種取捨。如果每個資料 symbol 都自己帶 4 個 pilot symbol, 5 個 symbol 只有 1 個是資料, 速率會少很多。如果一個 frame 放很多資料 symbol, 速率變高, 但是後面的 symbol 用到的 **H** 可能已經過期。
 
 <div align="center">
 
@@ -283,7 +294,7 @@ FIFO 的一筆是 `QHY` 的輸出 (80 bits) 和 subcarrier 編號 (7 bits)。**R
 | 步驟 | 計算 | 結果 |
 |:---:|---|---:|
 | 1 | 256 個 subcarrier, 扣掉不使用的 255 | 255 個 |
-| 2 | 每個 subcarrier 有 4 根天線, 每根一個符號, 每個符號 4 bits | 16 bits |
+| 2 | 每個 subcarrier 有 4 根 TX 天線, 每根一個符號, 每個符號 4 bits | 16 bits |
 | 3 | 一個 symbol 最多可以放 255 x 16 | 4080 bits |
 | 4 | 4080 / 648 = 6.3, 只能放整數個 codeword | **6 個** |
 | 5 | 兩條 lane 平分 | 每條 3 個 |
@@ -300,6 +311,41 @@ R = \frac{16 \times 6 \times 324}{80\ \mu s} = 388.8\ \text{Mbps}
 ```
 
 分母是整個 frame 的 80 µs, 包含 4 個 pilot symbol。Pilot 佔了 4 / 20 = 20% 的時間, 如果全部都是資料 symbol, 速率會是 486 Mbps。這就是量測通道的代價。
+
+### Processing Units
+
+前面出現了 frame、symbol、subcarrier 和 codeword 四種單位。它們的關係是:
+
+```
+frame (80 µs)         = 4 pilot symbols + 16 data symbols
+data symbol (4 µs)    = 2 lanes x 122 subcarriers = 2 lanes x 3 codewords
+subcarrier, 1 symbol  = 4 antennas x 4 bits = 16 bits
+codeword              = 648 bits -> 324 information bits
+```
+
+Subcarrier 和 codeword 是**同一批 bits 的兩種分法**, 不是一個包含另一個。TX 把一條 lane 的 3 個 codeword 打散, 再放到 122 個 subcarrier 上, 所以一個 subcarrier 的 16 bits 會來自不同的 codeword ([5.1](05_llr.md#interleaving))。
+
+硬體不會一個 cycle 收一個 codeword, 每個模組的輸入都只是一小塊。下表的「一次」是 `in_valid` 或 `out_valid` 為 high 的一個 cycle:
+
+| 模組 | 一次輸入 | 一次輸出 | 做完一個單位 |
+|---|---|---|---|
+| `CHE` | 一個 pilot 的 **y**(k), 72 bits | **H**(k) 的一個 column, 72 bits | 一個 pilot symbol, 得到 255 個 column |
+| `QRD` | **H**(k) 的一個 column, 72 bits | **R**(k) 或 **Q**<sup>H</sup>(k) 的一個 column, 72 bits | 一個 k, 輸入 4 次、輸出 8 次, 每 16 cycles 一個 |
+| `QHY` | **Q**<sup>H</sup>(k) 的一個 column 和 **y**(k), 144 bits | 一個 k 的 **Q**<sup>H</sup>**y**, 80 bits | 一個 k, 輸入 4 次、輸出 1 次, 每 16 cycles 一個 |
+| `MIMO_DET` | 一個 k 的 **Q**<sup>H</sup>**y** 和 **R**, 224 bits | 一個 k 的答案和 17 個距離, 135 bits | 一個 k, 時間不固定, SNR = 16 dB 時平均 22.4 cycles |
+| `LLR` | `MIMO_DET` 的一次輸出, 135 bits | 一個 k 的 16 個 LLR, 80 bits | 一個 k, 每個 cycle 都可以收一個 |
+| `DEINTER` | 一個 k 的 16 個 LLR, 80 bits | 一個 codeword 的 27 個 LLR, 135 bits | 一個 symbol, 輸入 122 次、輸出 3 x 24 次 |
+| `LDPC_DEC` | 27 個 LLR, 135 bits | 27 個 information bits | 一個 codeword, 輸入 24 次、輸出 12 次, 最久 1651 cycles |
+
+表中的 bits 只算資料, 不算 k 這類編號和控制訊號。Cycle 用各模組自己的 clock 計算, 見 [Clock Domains](07_integration.md#clock-domains)。從 `QHY` 開始, 都是指一條 lane 裡的模組。
+
+把表從上往下看, 依照處理的單位可以分成三段:
+
+1. **`CHE` 和 `QRD` 看 frame**: 一個 frame 只算一次 **H**、**Q** 和 **R**, 給 16 個資料 symbol 重複使用。
+2. **`QHY`、`MIMO_DET` 和 `LLR` 看 subcarrier**: 每個 k 可以單獨解, 來一筆做一筆, 不用等別的 k。
+3. **`DEINTER` 看 symbol, `LDPC_DEC` 看 codeword**: 一個 codeword 的 bits 分散在很多個 subcarrier, 所以 `DEINTER` 要等整個 symbol 到齊, 才能把 codeword 排回來。
+
+所以從 `QHY` 開始, 模組的運算不需要知道 frame。硬體需要知道 frame 從哪裡開始 (`in_start`), 是為了分辨哪些 symbol 是 pilot、哪些是資料, 以及什麼時候換成新的 **H** 和雜訊大小。
 
 ### Number Format
 
