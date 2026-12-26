@@ -39,6 +39,7 @@ module LDPC_DEC (
     localparam [4:0] NONE = 5'd31; // no block at this place of the base matrix
 
     genvar c, j, n, r;
+    integer m;
 
     // FIFO
     wire fifo_empty;
@@ -96,12 +97,14 @@ module LDPC_DEC (
     wire [215:0] limit_sums;
 
     // Message memory, one word per layer
+    reg [566:0] messages [0:11];
     wire [4:0] fetch_entry;
     reg fetch_valid, fetch_done;
     reg [3:0] fetch_layer;
+    reg [11:0] fetch_select; // one-hot fetch_layer
     wire message_write;
     wire [566:0] new_messages;
-    wire [575:0] message_rdata;
+    reg [566:0] message_rdata;
     reg [566:0] old_messages;
 
     // Parity check
@@ -338,6 +341,7 @@ module LDPC_DEC (
     //=============================================================
     //                        Message Memory
     //=============================================================
+    // These are registers: the SRAM macro of this size can not run at 1.6 GHz, and it is larger for only 12 words.
     // One read and one write per layer, never in the same cycle. In the first iteration the lanes take 0 instead.
     LDPC_FETCH_TABLE u_fetch_table (
         .step(step),
@@ -351,34 +355,27 @@ module LDPC_DEC (
             fetch_valid <= 1'b0;
             fetch_layer <= 4'd0;
             fetch_done <= 1'b0;
+            fetch_select <= 12'd0;
         end
         else begin
             fetch_valid <= decoding & ~finish & fetch_entry[4];
             fetch_layer <= fetch_entry[3:0];
             fetch_done <= fetch_valid;
+            fetch_select <= (12'd1 << fetch_layer);
         end
     end
 
-    generate
-        for(n = 0; n < 6; n = n + 1) begin: message_memory
-            wire [95:0] wdata;
+    always @(posedge clk) begin
+        if(message_write) messages[add_layer] <= new_messages;
+    end
 
-            if(n < 5) assign wdata = new_messages[96*n +: 96];
-            else assign wdata = {9'd0, new_messages[566:480]};
-
-            SRAM_16X96 u_sram (
-                .clk(clk),
-                .enable(message_write | fetch_valid),
-                .write(message_write),
-                .addr((message_write)? add_layer : fetch_layer),
-                .wdata(wdata),
-                .rdata(message_rdata[96*n +: 96])
-            );
-        end
-    endgenerate
+    always @(*) begin
+        message_rdata = 567'd0;
+        for(m = 0; m < 12; m = m + 1) message_rdata = message_rdata | (messages[m] & {567{fetch_select[m]}});
+    end
 
     always @(posedge clk) begin
-        if(fetch_done) old_messages <= message_rdata[566:0];
+        if(fetch_done) old_messages <= message_rdata;
     end
 
     //=============================================================

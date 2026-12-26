@@ -31,7 +31,7 @@ module PATTERN (
     localparam CLK_SLOW_PERIOD = 2.496;  // 400 MHz
     localparam TIMEOUT = 100000000;
     localparam MAX_ITERATION = 12;
-    localparam CYCLE_MAX = 2100; // of clk for one codeword, SPEC 6.4
+    localparam CYCLE_MAX = 2100; // of clk for one codeword, SPEC 7.4
     localparam FER_NUM = 30000; // codewords, with fewer the number of wrong ones says nothing
     localparam real FER_RATIO = 1.14;
     localparam WRONG_MARGIN = 10; // more wrong codewords than this can not be chance, whatever the number of codewords is
