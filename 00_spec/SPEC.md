@@ -1,40 +1,37 @@
 # MIMO Baseband Receiver SPEC
 
-> v0.29 (2026-12-26), 每章補上觀念的說明和例子, 新增第 7 章系統整合和附錄 A 名詞表。規格沒有改變。各個模組和 `MIMO_RX` 的 RTL 都已完成並通過模擬, 還沒有合成。
+> v0.30 (2026-12-26), 重新安排章節的順序, 全文改為規格的論述方式。規格的數值和規則沒有改變。各模組和 `MIMO_RX` 的 RTL 都已完成並通過模擬, 尚未合成。
 
-這份文件定義一個 4x4 MIMO-OFDM 接收機的硬體規格, 同時也是一份教學文件: 每個設計都從需要的觀念開始講, 說明為什麼這樣做, 並附上可以自己驗算的例子。
+本文件定義一個 4x4 MIMO-OFDM 接收機的硬體規格, 並說明各項設計所需的觀念、選擇的依據和計算的例子。
 
-每章講一個部分, 各放在一個檔案, 寫法大致固定: **Preliminary** 講需要的觀念, **Design Description** 講硬體要做什麼, **Specifications** 列出可以檢查的規則。標 **(待定)** 的項目還沒決定, 整理在每章最後的 Note。
+## 章節
 
-所有模組共用的規則寫在第 1 章: 數字的格式和 port 的寫法見 [Number Format](01_input.md#number-format), 測試時誤差怎麼算見 [Allowed Error](01_input.md#allowed-error)。
+各章依照資料的處理順序安排, 只使用先前章節已定義的觀念。第 3 章起, 每章開頭列出該章的輸入和輸出。
 
-整個接收機由下面的模組組成, 點章號可以打開那一章。`QHY` 到 `LDPC_DEC` 有兩份, 原因見 [Two Lanes](01_input.md#two-lanes):
+| 章 | 內容 | 讀完之後可以得知 |
+|:---:|---|---|
+| [1. System Model](01_system_model.md) | 16-PSK、MIMO、OFDM、pilot、更正碼、frame 格式 | 傳送的訊號、接收的訊號 **y**(k), 以及資料速率的來源 |
+| [2. System Architecture](02_architecture.md) | 處理流程、時間限制、處理單位、數字格式、`MIMO_RX` 的介面 | 模組的劃分, 以及所有模組共用的規則 |
+| [3. Channel Estimation](03_che.md) | `CHE` | 由 pilot 估計通道 **H** 的方法 |
+| [4. QR Decomposition](04_qrd.md) | `QRD`、`QHY` | 將 **H** 分解為 **Q** 和 **R**, 使符號可以逐一求解的方法 |
+| [5. MIMO Detector](05_mimo_det.md) | `MIMO_DET` | 搜尋最可能的 **x** 的方法, 以及 LLR 所需的距離 |
+| [6. LLR and Deinterleaver](06_llr.md) | `LLR`、`DEINTER` | 由距離計算每個 bit 的可信程度, 並還原順序的方法 |
+| [7. LDPC Decoder](07_ldpc.md) | `LDPC_DEC` | 更正錯誤並輸出 information bits 的方法 |
+| [8. System Integration](08_integration.md) | 整個 `MIMO_RX` | 模組的時間安排和連接、系統的目標、結果和驗證 |
 
-| 章 | 模組 | 工作 | 多久做一次 |
-|:---:|---|---|---|
-| [1](01_input.md) | `MIMO_RX` | Top module, 定義輸入介面 | |
-| [2](02_che.md) | `CHE` | 用 pilot 算出通道 **H** | 每個 frame |
-| [3](03_qrd.md) | `QRD` | 把 **H** 分解成 **Q** 和 **R** | 每個 frame |
-| [3](03_qrd.md) | `QHY` | 把 **y** 乘上 **Q** 的共軛轉置 | 每個資料 symbol |
-| [4](04_mimo_det.md) | `MIMO_DET` | 找出最可能的 **x** 和算 LLR 要用的距離 | 每個資料 symbol |
-| [5](05_llr.md) | `LLR` | 算出每個 bit 有多可信 | 每個資料 symbol |
-| [5](05_llr.md) | `DEINTER` | 還原 bit 的順序 | 每個資料 symbol |
-| [6](06_ldpc.md) | `LDPC_DEC` | 更正錯誤, 輸出 information bits | 每個資料 symbol |
-| [7](07_integration.md) | `MIMO_RX` | 把所有模組接起來, 處理三個 clock 和 flow control | |
-| [A](A_terms.md) | | 名詞和符號的整理 | |
+第 3 到 7 章的結構相同: **Preliminary** 說明所需的觀念, **Design** 說明算法、位寬和硬體架構, 其後是 **I/O Specification**、**Specifications**、**Sample Waveform** 和 **Note**。Specifications 列出可以檢查的規則。標示 **(待定)** 的項目尚未決定, 整理於各章的 Note。
 
-## 怎麼讀
+## 模組
 
-第一次讀時, 建議照章節的順序, 先看每章的 Preliminary 和 Algorithm, 位寬和硬體架構可以之後再回來看。想找特定的主題時:
+`QHY` 到 `LDPC_DEC` 各有兩份, 原因見 [Two Lanes](02_architecture.md#23-two-lanes)。
 
-| 想知道 | 看這裡 |
-|---|---|
-| 整個系統在做什麼 | [1.2 System Flow](01_input.md#system-flow) |
-| 255、122、1944 這些數字怎麼來的 | [1.2 Frame Format](01_input.md#frame-format) |
-| 每個模組一次處理多少資料 | [1.2 Processing Units](01_input.md#processing-units) |
-| 為什麼要平滑和內插 | [2.1 Interpolation and Smoothing](02_che.md#interpolation-and-smoothing) |
-| QR decomposition 怎麼幫忙解出 **x** | [3.1 A Small Example](03_qrd.md#a-small-example) |
-| Best-First 怎麼搜尋 | [4.1 A Small Example](04_mimo_det.md#a-small-example) |
-| LLR 是什麼, 為什麼要打散 bit | [5.1](05_llr.md#51-preliminary) |
-| LDPC 怎麼更正錯誤 | [6.1 Min-Sum Decoding](06_ldpc.md#min-sum-decoding) |
-| 三個 clock 怎麼接, 一個 frame 的時間怎麼分配 | [7.2](07_integration.md#72-design-description) |
+| 模組 | 功能 | 運算的週期 | 規則 |
+|---|---|---|:---:|
+| `MIMO_RX` | Top module | | [2.10](02_architecture.md#210-specifications) |
+| `CHE` | 以 pilot 估計通道 **H** | 每個 frame | [3.4](03_che.md#34-specifications) |
+| `QRD` | 將 **H** 分解為 **Q** 和 **R** | 每個 frame | [4.6](04_qrd.md#46-specifications) |
+| `QHY` | 計算 **Q**<sup>H</sup>**y** | 每個資料 symbol | [4.6](04_qrd.md#46-specifications) |
+| `MIMO_DET` | 搜尋最可能的 **x**, 並計算 LLR 所需的距離 | 每個資料 symbol | [5.4](05_mimo_det.md#54-specifications) |
+| `LLR` | 計算每個 bit 的可信程度 | 每個資料 symbol | [6.5](06_llr.md#65-specifications) |
+| `DEINTER` | 還原 bit 的順序 | 每個資料 symbol | [6.5](06_llr.md#65-specifications) |
+| `LDPC_DEC` | 更正錯誤, 輸出 information bits | 每個資料 symbol | [7.4](07_ldpc.md#74-specifications) |
