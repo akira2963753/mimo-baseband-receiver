@@ -86,6 +86,8 @@ y_0 = h_{00}x_0 + h_{01}x_1 + h_{02}x_2 + h_{03}x_3 + n_0
 
 OFDM (Orthogonal Frequency-Division Multiplexing) 的作法是**放慢速度, 但是同時送很多個**。它把 80 MHz 的頻寬切成 256 個很窄的小頻道, 每個小頻道叫做一個 **subcarrier**, 寬度是 80 MHz / 256 = 312.5 kHz。每個 subcarrier 各送一個符號, 而且這個符號維持 3.2 µs, 比回音長很多。
 
+但是只把符號拉長還不夠, 前一個符號的回音還是會蓋到下一個符號的開頭。所以每個符號前面還要多送一段 **CP** (Cyclic Prefix), 用來擋掉回音, 後面會詳細說明。這裡先假設回音已經被 CP 擋掉。
+
 為什麼這樣就不怕回音? 一個 subcarrier 就是一個固定頻率的弦波。弦波加上它自己的回音 (晚一點到、弱一點的同一個弦波), 結果**還是同樣頻率的弦波**, 只有振幅和相位改變。振幅和相位的改變, 就是乘上一個複數 h。所以不管有幾條回音, 在一個 subcarrier 裡, 每一對天線之間的通道都只是一個複數, 4 x 4 對天線合起來就是一個 4x4 矩陣。上面的式子對每個 subcarrier k 都成立:
 
 ```math
@@ -96,16 +98,40 @@ OFDM (Orthogonal Frequency-Division Multiplexing) 的作法是**放慢速度, �
 
 k 只到 254, 因為最後的 subcarrier 255 不使用, 下面的 Pilot 會說明。
 
-TX 一次送出 256 個 sample, 前面再加 64 個 sample 的 **CP** (Cyclic Prefix)。CP 是把這 256 個 sample 的最後 64 個複製一份放在最前面, 有兩個作用:
+#### Cyclic Prefix
 
-- **擋掉前一次的回音**: 前一個 OFDM symbol 的回音只會落在 CP 裡, 而 RX 會把 CP 丟掉。
-- **讓弦波保持完整**: 因為 CP 和結尾相同, 晚到的回音在 256 個 sample 裡看起來還是完整的弦波, 上面「弦波加回音還是弦波」才會成立。
+TX 一次送出 256 個 sample。如果一組接一組直接送, 中間沒有 CP, 回音會造成兩種干擾:
+
+- **ISI** (Inter-Symbol Interference): 前一組的回音晚到, 蓋在這一組的開頭上。
+- **ICI** (Inter-Carrier Interference): 這一組自己的回音也晚到, 所以在 256 個 sample 的範圍裡, 回音的弦波開頭缺了一段, 不是完整的弦波。FFT 分不開不完整的弦波, 它的能量會漏到別的 subcarrier。
+
+所以 TX 在每一組前面再加 64 個 sample 的 CP。CP 是把這 256 個 sample 的最後 64 個複製一份放在最前面, 剛好解決這兩個問題:
+
+- **擋掉前一組的回音**: 前一組的回音只會落在 CP 裡, 而 RX 會把 CP 丟掉, 所以沒有 ISI。
+- **讓弦波保持完整**: 因為 CP 和結尾相同, 晚到的回音在 256 個 sample 裡看起來還是完整的弦波, 上面「弦波加回音還是弦波」才會成立, 所以沒有 ICI。
+
+用數學來說, 通道對訊號做的是 linear convolution。CP 夠長的時候, 在留下來的 256 個 sample 裡, 它的結果和 **circular convolution** 相同。Circular convolution 經過 FFT 會變成每個 subcarrier 各自相乘, 就是上面的 **y**(k) = **H**(k) **x**(k) + **n**(k)。
 
 代價是 CP 不帶新的資料, 佔了 64 / 320 = 20% 的時間。CP 的長度是 0.8 µs, 比最長的回音 188 ns 長, 所以夠用。這 320 個 sample 合起來是一個 **OFDM symbol**, 長度是:
 
 ```math
 T_{sym} = \frac{256 + 64}{80\ \text{MHz}} = 4\ \mu s
 ```
+
+這也是符號要拉長的原因。真正擋掉回音的是 CP, 而 CP 要多長由回音決定, 所以符號越長, CP 佔的時間比例就越小。
+
+#### Conditions for One-Tap Equalization
+
+只有一根天線時, y(k) = h(k) x(k) + n(k), 所以除以一個複數 h(k) 就能解出 x(k)。每個 subcarrier 只需要一個係數, 這種作法叫做 **one-tap equalizer**。它要成立, 必須符合下面的條件:
+
+| 條件 | 不成立時 | 我們的系統 |
+|---|---|---|
+| CP 不短於最長的回音 | ISI 和 ICI | CP 是 800 ns, 最長的回音是 188 ns, 成立 |
+| 通道在一個 OFDM symbol 內不變 | ICI | 通道模型在整個 frame 內不變, 成立 |
+| TX 和 RX 的載波頻率相同 | ICI | 假設前面的同步電路已經處理好 |
+| FFT 從正確的位置開始取 | 開始得太晚會取到下一組, 造成 ISI 和 ICI | 假設前面的同步電路已經處理好 |
+
+我們有 4 根天線, 條件完全相同, 但是 h(k) 變成 4x4 的矩陣 **H**(k)。這些條件只保證 **subcarrier 之間**互不干擾, 同一個 subcarrier 裡 4 根 TX 天線的資料還是混在一起, 不能只除以一個數。把它們分開就是 `QRD`、`QHY` 和 `MIMO_DET` 的工作。
 
 這些參數整理如下:
 
