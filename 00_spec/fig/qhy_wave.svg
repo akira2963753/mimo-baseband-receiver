@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 943 414" width="943" height="414">
+ <style>polyline,rect,polygon,circle,path{stroke-width:1.8;stroke-linejoin:miter}polyline,path,.n{fill:none}text{font-family:CMS,'Segoe UI',Arial,sans-serif}.M{font-family:CMM,'Times New Roman',serif}.B{font-family:CMB,'Times New Roman',serif}.R{font-family:CMR,'Times New Roman',serif}.M,.B{font-size:1.1em}.k{stroke:#1f2328}.kt{fill:#1f2328}.g{stroke:#77818c}.gt{fill:#77818c}.w{stroke:#4d5661}.wt{fill:#4d5661}.s0{stroke:#1f6fc4}.s0t{fill:#1f6fc4}.s1{stroke:#d9660a}.s1t{fill:#d9660a}.s2{stroke:#2b8a3e}.s2t{fill:#2b8a3e}.s3{stroke:#9a3fa8}.s3t{fill:#9a3fa8}.fy{fill:#e3e6ea}.fo{fill:#fbd3a4}.fb{fill:#bcd6f2}.fg{fill:#c3e2b8}@media(prefers-color-scheme:dark){.k{stroke:#e6edf3}.kt{fill:#e6edf3}.g{stroke:#8b949e}.gt{fill:#8b949e}.w{stroke:#b4bdc7}.wt{fill:#b4bdc7}.s0{stroke:#6cb6ff}.s0t{fill:#6cb6ff}.s1{stroke:#f5a04c}.s1t{fill:#f5a04c}.s2{stroke:#6fd07f}.s2t{fill:#6fd07f}.s3{stroke:#d894e0}.s3t{fill:#d894e0}.fy{fill:#32383f}.fo{fill:#7d4a14}.fb{fill:#1d4c7c}.fg{fill:#2e5e2b}}</style>
+ <style>@font-face{font-family:CMS;src:url(data:font/woff;base64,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)}</style>
+ <defs><pattern id="x" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="g" x1="0" y1="0" x2="0" y2="6" stroke-width="1.4" stroke-opacity="0.6"/></pattern></defs>
+ <text class="kt" x="114" y="41" font-size="15" text-anchor="end">clk</text>
+ <text class="kt" x="114" y="82" font-size="15" text-anchor="end">in_valid</text>
+ <text class="kt" x="114" y="123" font-size="15" text-anchor="end">in_col</text>
+ <text class="kt" x="114" y="164" font-size="15" text-anchor="end">in_k</text>
+ <text class="kt" x="114" y="205" font-size="15" text-anchor="end">in_qh</text>
+ <text class="kt" x="114" y="246" font-size="15" text-anchor="end">in_y</text>
+ <text class="kt" x="114" y="287" font-size="15" text-anchor="end">out_valid</text>
+ <text class="kt" x="114" y="328" font-size="15" text-anchor="end">out_k</text>
+ <text class="kt" x="114" y="369" font-size="15" text-anchor="end">out_y</text>
+ <polyline class="w" points="128,48 128,24 145.5,24 145.5,48 163,48 163,24 180.5,24 180.5,48 198,48 198,24 215.5,24 215.5,48 233,48 233,24 250.5,24 250.5,48 268,48 268,24 285.5,24 285.5,48 303,48 303,24 320.5,24 320.5,48 338,48 338,24 355.5,24 355.5,48 373,48 373,24 390.5,24 390.5,48 408,48 408,24 425.5,24 425.5,48 443,48 443,24 460.5,24 460.5,48 478,48 478,24 495.5,24 495.5,48 513,48 513,24 530.5,24 530.5,48 548,48 548,24 565.5,24 565.5,48 583,48 583,24 600.5,24 600.5,48 618,48 618,24 635.5,24 635.5,48 653,48 653,24 670.5,24 670.5,48 688,48 688,24 705.5,24 705.5,48 723,48 723,24 740.5,24 740.5,48 758,48 758,24 775.5,24 775.5,48 793,48 793,24 810.5,24 810.5,48 828,48 828,24 845.5,24 845.5,48 863,48 863,24 880.5,24 880.5,48 898,48 898,24 915.5,24 915.5,48 933,48"/>
+ <polyline class="w" points="128,89 159.5,89 166.5,65 194.5,65 201.5,89 299.5,89 306.5,65 334.5,65 341.5,89 439.5,89 446.5,65 474.5,65 481.5,89 579.5,89 586.5,65 614.5,65 621.5,89 719.5,89 726.5,65 754.5,65 761.5,89 933,89" style="stroke-width:2"/>
+ <polygon points="128,130 128,106 159.5,106 163,118 159.5,130" style="fill:url(#x)"/>
+ <polyline class="w" points="128,106 159.5,106 163,118"/>
+ <polyline class="w" points="128,130 159.5,130 163,118"/>
+ <polygon points="166.5,130 163,118 166.5,106 194.5,106 198,118 194.5,130" class="fy"/>
+ <polyline class="w" points="163,118 166.5,106 194.5,106 198,118"/>
+ <polyline class="w" points="163,118 166.5,130 194.5,130 198,118"/>
+ <text class="kt" x="180.5" y="123" font-size="14" text-anchor="middle">0</text>
+ <polygon points="201.5,130 198,118 201.5,106 299.5,106 303,118 299.5,130" style="fill:url(#x)"/>
+ <polyline class="w" points="198,118 201.5,106 299.5,106 303,118"/>
+ <polyline class="w" points="198,118 201.5,130 299.5,130 303,118"/>
+ <polygon points="306.5,130 303,118 306.5,106 334.5,106 338,118 334.5,130" class="fy"/>
+ <polyline class="w" points="303,118 306.5,106 334.5,106 338,118"/>
+ <polyline class="w" points="303,118 306.5,130 334.5,130 338,118"/>
+ <text class="kt" x="320.5" y="123" font-size="14" text-anchor="middle">1</text>
+ <polygon points="341.5,130 338,118 341.5,106 439.5,106 443,118 439.5,130" style="fill:url(#x)"/>
+ <polyline class="w" points="338,118 341.5,106 439.5,106 443,118"/>
+ <polyline class="w" points="338,118 341.5,130 439.5,130 443,118"/>
+ <polygon points="446.5,130 443,118 446.5,106 474.5,106 478,118 474.5,130" class="fy"/>
+ <polyline class="w" points="443,118 446.5,106 474.5,106 478,118"/>
+ <polyline class="w" points="443,118 446.5,130 474.5,130 478,118"/>
+ <text class="kt" x="460.5" y="123" font-size="14" text-anchor="middle">2</text>
+ <polygon points="481.5,130 478,118 481.5,106 579.5,106 583,118 579.5,130" style="fill:url(#x)"/>
+ <polyline class="w" points="478,118 481.5,106 579.5,106 583,118"/>
+ <polyline class="w" points="478,118 481.5,130 579.5,130 583,118"/>
+ <polygon points="586.5,130 583,118 586.5,106 614.5,106 618,118 614.5,130" class="fy"/>
+ <polyline class="w" points="583,118 586.5,106 614.5,106 618,118"/>
+ <polyline class="w" points="583,118 586.5,130 614.5,130 618,118"/>
+ <text class="kt" x="600.5" y="123" font-size="14" text-anchor="middle">3</text>
+ <polygon points="621.5,130 618,118 621.5,106 719.5,106 723,118 719.5,130" style="fill:url(#x)"/>
+ <polyline class="w" points="618,118 621.5,106 719.5,106 723,118"/>
+ <polyline class="w" points="618,118 621.5,130 719.5,130 723,118"/>
+ <polygon points="726.5,130 723,118 726.5,106 754.5,106 758,118 754.5,130" class="fy"/>
+ <polyline class="w" points="723,118 726.5,106 754.5,106 758,118"/>
+ <polyline class="w" points="723,118 726.5,130 754.5,130 758,118"/>
+ <text class="kt" x="740.5" y="123" font-size="14" text-anchor="middle">0</text>
+ <polygon points="761.5,130 758,118 761.5,106 933,106 933,130" style="fill:url(#x)"/>
+ <polyline class="w" points="758,118 761.5,106 933,106"/>
+ <polyline class="w" points="758,118 761.5,130 933,130"/>
+ <polygon points="128,171 128,147 159.5,147 163,159 159.5,171" style="fill:url(#x)"/>
+ <polyline class="w" points="128,147 159.5,147 163,159"/>
+ <polyline class="w" points="128,171 159.5,171 163,159"/>
+ <polygon points="166.5,171 163,159 166.5,147 194.5,147 198,159 194.5,171" class="fy"/>
+ <polyline class="w" points="163,159 166.5,147 194.5,147 198,159"/>
+ <polyline class="w" points="163,159 166.5,171 194.5,171 198,159"/>
+ <text class="kt" x="180.5" y="164" font-size="14" text-anchor="middle">0</text>
+ <polygon points="201.5,171 198,159 201.5,147 299.5,147 303,159 299.5,171" style="fill:url(#x)"/>
+ <polyline class="w" points="198,159 201.5,147 299.5,147 303,159"/>
+ <polyline class="w" points="198,159 201.5,171 299.5,171 303,159"/>
+ <polygon points="306.5,171 303,159 306.5,147 334.5,147 338,159 334.5,171" class="fy"/>
+ <polyline class="w" points="303,159 306.5,147 334.5,147 338,159"/>
+ <polyline class="w" points="303,159 306.5,171 334.5,171 338,159"/>
+ <text class="kt" x="320.5" y="164" font-size="14" text-anchor="middle">0</text>
+ <polygon points="341.5,171 338,159 341.5,147 439.5,147 443,159 439.5,171" style="fill:url(#x)"/>
+ <polyline class="w" points="338,159 341.5,147 439.5,147 443,159"/>
+ <polyline class="w" points="338,159 341.5,171 439.5,171 443,159"/>
+ <polygon points="446.5,171 443,159 446.5,147 474.5,147 478,159 474.5,171" class="fy"/>
+ <polyline class="w" points="443,159 446.5,147 474.5,147 478,159"/>
+ <polyline class="w" points="443,159 446.5,171 474.5,171 478,159"/>
+ <text class="kt" x="460.5" y="164" font-size="14" text-anchor="middle">0</text>
+ <polygon points="481.5,171 478,159 481.5,147 579.5,147 583,159 579.5,171" style="fill:url(#x)"/>
+ <polyline class="w" points="478,159 481.5,147 579.5,147 583,159"/>
+ <polyline class="w" points="478,159 481.5,171 579.5,171 583,159"/>
+ <polygon points="586.5,171 583,159 586.5,147 614.5,147 618,159 614.5,171" class="fy"/>
+ <polyline class="w" points="583,159 586.5,147 614.5,147 618,159"/>
+ <polyline class="w" points="583,159 586.5,171 614.5,171 618,159"/>
+ <text class="kt" x="600.5" y="164" font-size="14" text-anchor="middle">0</text>
+ <polygon points="621.5,171 618,159 621.5,147 719.5,147 723,159 719.5,171" style="fill:url(#x)"/>
+ <polyline class="w" points="618,159 621.5,147 719.5,147 723,159"/>
+ <polyline class="w" points="618,159 621.5,171 719.5,171 723,159"/>
+ <polygon points="726.5,171 723,159 726.5,147 754.5,147 758,159 754.5,171" class="fy"/>
+ <polyline class="w" points="723,159 726.5,147 754.5,147 758,159"/>
+ <polyline class="w" points="723,159 726.5,171 754.5,171 758,159"/>
+ <text class="kt" x="740.5" y="164" font-size="14" text-anchor="middle">1</text>
+ <polygon points="761.5,171 758,159 761.5,147 933,147 933,171" style="fill:url(#x)"/>
+ <polyline class="w" points="758,159 761.5,147 933,147"/>
+ <polyline class="w" points="758,159 761.5,171 933,171"/>
+ <polygon points="128,212 128,188 159.5,188 163,200 159.5,212" style="fill:url(#x)"/>
+ <polyline class="w" points="128,188 159.5,188 163,200"/>
+ <polyline class="w" points="128,212 159.5,212 163,200"/>
+ <polygon points="166.5,212 163,200 166.5,188 194.5,188 198,200 194.5,212" class="fy"/>
+ <polyline class="w" points="163,200 166.5,188 194.5,188 198,200"/>
+ <polyline class="w" points="163,200 166.5,212 194.5,212 198,200"/>
+ <text class="kt" x="180.5" y="205" font-size="14" text-anchor="middle">q0</text>
+ <polygon points="201.5,212 198,200 201.5,188 299.5,188 303,200 299.5,212" style="fill:url(#x)"/>
+ <polyline class="w" points="198,200 201.5,188 299.5,188 303,200"/>
+ <polyline class="w" points="198,200 201.5,212 299.5,212 303,200"/>
+ <polygon points="306.5,212 303,200 306.5,188 334.5,188 338,200 334.5,212" class="fy"/>
+ <polyline class="w" points="303,200 306.5,188 334.5,188 338,200"/>
+ <polyline class="w" points="303,200 306.5,212 334.5,212 338,200"/>
+ <text class="kt" x="320.5" y="205" font-size="14" text-anchor="middle">q1</text>
+ <polygon points="341.5,212 338,200 341.5,188 439.5,188 443,200 439.5,212" style="fill:url(#x)"/>
+ <polyline class="w" points="338,200 341.5,188 439.5,188 443,200"/>
+ <polyline class="w" points="338,200 341.5,212 439.5,212 443,200"/>
+ <polygon points="446.5,212 443,200 446.5,188 474.5,188 478,200 474.5,212" class="fy"/>
+ <polyline class="w" points="443,200 446.5,188 474.5,188 478,200"/>
+ <polyline class="w" points="443,200 446.5,212 474.5,212 478,200"/>
+ <text class="kt" x="460.5" y="205" font-size="14" text-anchor="middle">q2</text>
+ <polygon points="481.5,212 478,200 481.5,188 579.5,188 583,200 579.5,212" style="fill:url(#x)"/>
+ <polyline class="w" points="478,200 481.5,188 579.5,188 583,200"/>
+ <polyline class="w" points="478,200 481.5,212 579.5,212 583,200"/>
+ <polygon points="586.5,212 583,200 586.5,188 614.5,188 618,200 614.5,212" class="fy"/>
+ <polyline class="w" points="583,200 586.5,188 614.5,188 618,200"/>
+ <polyline class="w" points="583,200 586.5,212 614.5,212 618,200"/>
+ <text class="kt" x="600.5" y="205" font-size="14" text-anchor="middle">q3</text>
+ <polygon points="621.5,212 618,200 621.5,188 719.5,188 723,200 719.5,212" style="fill:url(#x)"/>
+ <polyline class="w" points="618,200 621.5,188 719.5,188 723,200"/>
+ <polyline class="w" points="618,200 621.5,212 719.5,212 723,200"/>
+ <polygon points="726.5,212 723,200 726.5,188 754.5,188 758,200 754.5,212" class="fy"/>
+ <polyline class="w" points="723,200 726.5,188 754.5,188 758,200"/>
+ <polyline class="w" points="723,200 726.5,212 754.5,212 758,200"/>
+ <text class="kt" x="740.5" y="205" font-size="14" text-anchor="middle">q0</text>
+ <polygon points="761.5,212 758,200 761.5,188 933,188 933,212" style="fill:url(#x)"/>
+ <polyline class="w" points="758,200 761.5,188 933,188"/>
+ <polyline class="w" points="758,200 761.5,212 933,212"/>
+ <polygon points="128,253 128,229 159.5,229 163,241 159.5,253" style="fill:url(#x)"/>
+ <polyline class="w" points="128,229 159.5,229 163,241"/>
+ <polyline class="w" points="128,253 159.5,253 163,241"/>
+ <polygon points="166.5,253 163,241 166.5,229 194.5,229 198,241 194.5,253" class="fy"/>
+ <polyline class="w" points="163,241 166.5,229 194.5,229 198,241"/>
+ <polyline class="w" points="163,241 166.5,253 194.5,253 198,241"/>
+ <text class="kt" x="180.5" y="246" font-size="14" text-anchor="middle">v0</text>
+ <polygon points="201.5,253 198,241 201.5,229 299.5,229 303,241 299.5,253" style="fill:url(#x)"/>
+ <polyline class="w" points="198,241 201.5,229 299.5,229 303,241"/>
+ <polyline class="w" points="198,241 201.5,253 299.5,253 303,241"/>
+ <polygon points="306.5,253 303,241 306.5,229 334.5,229 338,241 334.5,253" class="fy"/>
+ <polyline class="w" points="303,241 306.5,229 334.5,229 338,241"/>
+ <polyline class="w" points="303,241 306.5,253 334.5,253 338,241"/>
+ <text class="kt" x="320.5" y="246" font-size="14" text-anchor="middle">v0</text>
+ <polygon points="341.5,253 338,241 341.5,229 439.5,229 443,241 439.5,253" style="fill:url(#x)"/>
+ <polyline class="w" points="338,241 341.5,229 439.5,229 443,241"/>
+ <polyline class="w" points="338,241 341.5,253 439.5,253 443,241"/>
+ <polygon points="446.5,253 443,241 446.5,229 474.5,229 478,241 474.5,253" class="fy"/>
+ <polyline class="w" points="443,241 446.5,229 474.5,229 478,241"/>
+ <polyline class="w" points="443,241 446.5,253 474.5,253 478,241"/>
+ <text class="kt" x="460.5" y="246" font-size="14" text-anchor="middle">v0</text>
+ <polygon points="481.5,253 478,241 481.5,229 579.5,229 583,241 579.5,253" style="fill:url(#x)"/>
+ <polyline class="w" points="478,241 481.5,229 579.5,229 583,241"/>
+ <polyline class="w" points="478,241 481.5,253 579.5,253 583,241"/>
+ <polygon points="586.5,253 583,241 586.5,229 614.5,229 618,241 614.5,253" class="fy"/>
+ <polyline class="w" points="583,241 586.5,229 614.5,229 618,241"/>
+ <polyline class="w" points="583,241 586.5,253 614.5,253 618,241"/>
+ <text class="kt" x="600.5" y="246" font-size="14" text-anchor="middle">v0</text>
+ <polygon points="621.5,253 618,241 621.5,229 719.5,229 723,241 719.5,253" style="fill:url(#x)"/>
+ <polyline class="w" points="618,241 621.5,229 719.5,229 723,241"/>
+ <polyline class="w" points="618,241 621.5,253 719.5,253 723,241"/>
+ <polygon points="726.5,253 723,241 726.5,229 754.5,229 758,241 754.5,253" class="fy"/>
+ <polyline class="w" points="723,241 726.5,229 754.5,229 758,241"/>
+ <polyline class="w" points="723,241 726.5,253 754.5,253 758,241"/>
+ <text class="kt" x="740.5" y="246" font-size="14" text-anchor="middle">v1</text>
+ <polygon points="761.5,253 758,241 761.5,229 933,229 933,253" style="fill:url(#x)"/>
+ <polyline class="w" points="758,241 761.5,229 933,229"/>
+ <polyline class="w" points="758,241 761.5,253 933,253"/>
+ <polyline class="w" points="128,294 859.5,294 866.5,270 894.5,270 901.5,294 933,294" style="stroke-width:2"/>
+ <polygon points="128,335 128,311 933,311 933,335" class="fy"/>
+ <polyline class="w" points="128,311 933,311"/>
+ <polyline class="w" points="128,335 933,335"/>
+ <text class="kt" x="530.5" y="328" font-size="14" text-anchor="middle">0</text>
+ <polygon points="128,376 128,352 859.5,352 863,364 859.5,376" class="fy"/>
+ <polyline class="w" points="128,352 859.5,352 863,364"/>
+ <polyline class="w" points="128,376 859.5,376 863,364"/>
+ <text class="kt" x="495.5" y="369" font-size="14" text-anchor="middle">0</text>
+ <polygon points="866.5,376 863,364 866.5,352 894.5,352 898,364 894.5,376" class="fy"/>
+ <polyline class="w" points="863,364 866.5,352 894.5,352 898,364"/>
+ <polyline class="w" points="863,364 866.5,376 894.5,376 898,364"/>
+ <text class="kt" x="880.5" y="369" font-size="14" text-anchor="middle">a0</text>
+ <polygon points="901.5,376 898,364 901.5,352 933,352 933,376" class="fy"/>
+ <polyline class="w" points="898,364 901.5,352 933,352"/>
+ <polyline class="w" points="898,364 901.5,376 933,376"/>
+ <text class="kt" x="915.5" y="369" font-size="14" text-anchor="middle">0</text>
+ <polyline class="g" points="163,381 163,410" style="stroke-width:1.4" stroke-dasharray="4 3"/>
+ <polyline class="g" points="303,381 303,410" style="stroke-width:1.4" stroke-dasharray="4 3"/>
+ <polyline class="w" points="163,400 163,400" style="stroke-width:1.4"/>
+ <polyline class="w" points="303,400 303,400" style="stroke-width:1.4"/>
+ <polyline class="w" points="165,400 169,400" style="stroke-width:1.4"/>
+ <polygon class="wt" points="163,400 173.0,396.0 173.0,404.0"/>
+ <polyline class="w" points="301,400 297,400" style="stroke-width:1.4"/>
+ <polygon class="wt" points="303,400 293.0,404.0 293.0,396.0"/>
+ <text class="wt" x="233" y="405" font-size="14.5" text-anchor="middle">at least 4 cycles</text>
+ <polyline class="g" points="583,381 583,410" style="stroke-width:1.4" stroke-dasharray="4 3"/>
+ <polyline class="g" points="863,381 863,410" style="stroke-width:1.4" stroke-dasharray="4 3"/>
+ <polyline class="w" points="583,400 583,400" style="stroke-width:1.4"/>
+ <polyline class="w" points="863,400 863,400" style="stroke-width:1.4"/>
+ <polyline class="w" points="685,400 589,400" style="stroke-width:1.4"/>
+ <polygon class="wt" points="583,400 593.0,396.0 593.0,404.0"/>
+ <polyline class="w" points="761,400 857,400" style="stroke-width:1.4"/>
+ <polygon class="wt" points="863,400 853.0,404.0 853.0,396.0"/>
+ <text class="wt" x="723" y="405" font-size="14.5" text-anchor="middle">8 cycles</text>
+</svg>

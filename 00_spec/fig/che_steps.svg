@@ -13,7 +13,7 @@
  <text class="kt" x="626" y="26" font-size="14.5" text-anchor="middle">7</text>
  <text class="kt" x="686" y="26" font-size="14.5" text-anchor="middle">8</text>
  <text class="kt" x="746" y="26" font-size="14.5" text-anchor="middle"><tspan class="R">&#8943;</tspan></text>
- <text class="kt" x="806" y="26" font-size="14.5" text-anchor="middle">126</text>
+ <text class="kt" x="806" y="26" font-size="14.5" text-anchor="middle">254</text>
  <text class="kt" x="162" y="60" font-size="14.5" text-anchor="end">Received pilot</text>
  <text class="kt" x="162" y="79" font-size="15.5" text-anchor="end"><tspan class="M">Y</tspan><tspan class="R">(</tspan><tspan class="M">k</tspan><tspan class="R">)</tspan></text>
  <text class="kt" x="162" y="150" font-size="14.5" text-anchor="end">1. Divide</text>
@@ -119,13 +119,13 @@
  <polyline class="g" points="806,260 806,330" style="stroke-width:1.3"/>
  <polygon class="gt" points="806,336 802.0,326.0 810.0,326.0"/>
  <rect class="k fo" x="781" y="46" width="50" height="34" style="stroke-width:1.5"/>
- <text class="kt" x="806" y="68" font-size="14.5" text-anchor="middle"><tspan class="M">Y</tspan><tspan class="R">(126)</tspan></text>
+ <text class="kt" x="806" y="68" font-size="14.5" text-anchor="middle"><tspan class="M">Y</tspan><tspan class="R">(254)</tspan></text>
  <rect class="k fo" x="781" y="136" width="50" height="34" style="stroke-width:1.5"/>
- <text class="kt" x="806" y="158" font-size="14.5" text-anchor="middle"><tspan class="M">g</tspan><tspan class="R">(126)</tspan></text>
+ <text class="kt" x="806" y="158" font-size="14.5" text-anchor="middle"><tspan class="M">g</tspan><tspan class="R">(254)</tspan></text>
  <rect class="k fo" x="781" y="226" width="50" height="34" style="stroke-width:1.5"/>
- <text class="kt" x="806" y="248" font-size="14.5" text-anchor="middle"><tspan class="M">s</tspan><tspan class="R">(126)</tspan></text>
+ <text class="kt" x="806" y="248" font-size="14.5" text-anchor="middle"><tspan class="M">s</tspan><tspan class="R">(254)</tspan></text>
  <rect class="k fb" x="781" y="336" width="50" height="34" style="stroke-width:1.5"/>
- <text class="kt" x="806" y="358" font-size="14.5" text-anchor="middle"><tspan class="M">h</tspan><tspan class="R">(126)</tspan></text>
+ <text class="kt" x="806" y="358" font-size="14.5" text-anchor="middle"><tspan class="M">h</tspan><tspan class="R">(254)</tspan></text>
  <polyline class="s1" points="326,170 422.741,223.112" style="stroke-width:2.4"/>
  <polygon class="s1t" points="428,226 417.3,224.7 421.2,217.7"/>
  <text class="s1t" x="369" y="216" font-size="13.5" text-anchor="middle">1/4</text>

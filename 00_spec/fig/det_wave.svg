@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 866 414" width="866" height="414">
+ <style>polyline,rect,polygon,circle,path{stroke-width:1.8;stroke-linejoin:miter}polyline,path,.n{fill:none}text{font-family:CMS,'Segoe UI',Arial,sans-serif}.M{font-family:CMM,'Times New Roman',serif}.B{font-family:CMB,'Times New Roman',serif}.R{font-family:CMR,'Times New Roman',serif}.M,.B{font-size:1.1em}.k{stroke:#1f2328}.kt{fill:#1f2328}.g{stroke:#77818c}.gt{fill:#77818c}.w{stroke:#4d5661}.wt{fill:#4d5661}.s0{stroke:#1f6fc4}.s0t{fill:#1f6fc4}.s1{stroke:#d9660a}.s1t{fill:#d9660a}.s2{stroke:#2b8a3e}.s2t{fill:#2b8a3e}.s3{stroke:#9a3fa8}.s3t{fill:#9a3fa8}.fy{fill:#e3e6ea}.fo{fill:#fbd3a4}.fb{fill:#bcd6f2}.fg{fill:#c3e2b8}@media(prefers-color-scheme:dark){.k{stroke:#e6edf3}.kt{fill:#e6edf3}.g{stroke:#8b949e}.gt{fill:#8b949e}.w{stroke:#b4bdc7}.wt{fill:#b4bdc7}.s0{stroke:#6cb6ff}.s0t{fill:#6cb6ff}.s1{stroke:#f5a04c}.s1t{fill:#f5a04c}.s2{stroke:#6fd07f}.s2t{fill:#6fd07f}.s3{stroke:#d894e0}.s3t{fill:#d894e0}.fy{fill:#32383f}.fo{fill:#7d4a14}.fb{fill:#1d4c7c}.fg{fill:#2e5e2b}}</style>
+ <style>@font-face{font-family:CMS;src:url(data:font/woff;base64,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)}</style>
+ <defs><pattern id="x" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="g" x1="0" y1="0" x2="0" y2="6" stroke-width="1.4" stroke-opacity="0.6"/></pattern></defs>
+ <text class="kt" x="114" y="41" font-size="15" text-anchor="end">clk</text>
+ <text class="kt" x="114" y="82" font-size="15" text-anchor="end">in_valid</text>
+ <text class="kt" x="114" y="123" font-size="15" text-anchor="end">in_ready</text>
+ <text class="kt" x="114" y="164" font-size="15" text-anchor="end">in_k</text>
+ <text class="kt" x="114" y="205" font-size="15" text-anchor="end">in_y / in_r</text>
+ <text class="kt" x="114" y="246" font-size="15" text-anchor="end">out_valid</text>
+ <text class="kt" x="114" y="287" font-size="15" text-anchor="end">out_k</text>
+ <text class="kt" x="114" y="328" font-size="15" text-anchor="end">out_x, out_ped</text>
+ <text class="kt" x="114" y="369" font-size="15" text-anchor="end">out_other</text>
+ <polyline class="w" points="128,48 128,24 156,24 156,48 184,48 184,24 212,24 212,48 240,48 240,24 268,24 268,48 296,48 296,24 324,24 324,48 352,48 352,24 380,24 380,48 408,48 408,24 436,24 436,48 464,48 464,24 492,24 492,48 520,48 520,24 548,24 548,48 576,48 576,24 604,24 604,48 632,48 632,24 660,24 660,48 688,48 688,24 716,24 716,48 744,48 744,24 772,24 772,48 800,48 800,24 828,24 828,48 856,48"/>
+ <polyline class="w" points="128,89 180.5,89 187.5,65 856,65" style="stroke-width:2"/>
+ <polyline class="w" points="128,106 236.5,106 243.5,130 292.5,130 299.5,106 348.5,106 355.5,130 572.5,130 579.5,106 628.5,106 635.5,130 856,130" style="stroke-width:2"/>
+ <polygon points="128,171 128,147 180.5,147 184,159 180.5,171" style="fill:url(#x)"/>
+ <polyline class="w" points="128,147 180.5,147 184,159"/>
+ <polyline class="w" points="128,171 180.5,171 184,159"/>
+ <polygon points="187.5,171 184,159 187.5,147 236.5,147 240,159 236.5,171" class="fy"/>
+ <polyline class="w" points="184,159 187.5,147 236.5,147 240,159"/>
+ <polyline class="w" points="184,159 187.5,171 236.5,171 240,159"/>
+ <text class="kt" x="212" y="164" font-size="14" text-anchor="middle">0</text>
+ <polygon points="243.5,171 240,159 243.5,147 348.5,147 352,159 348.5,171" class="fy"/>
+ <polyline class="w" points="240,159 243.5,147 348.5,147 352,159"/>
+ <polyline class="w" points="240,159 243.5,171 348.5,171 352,159"/>
+ <text class="kt" x="296" y="164" font-size="14" text-anchor="middle">1</text>
+ <polygon points="355.5,171 352,159 355.5,147 628.5,147 632,159 628.5,171" class="fy"/>
+ <polyline class="w" points="352,159 355.5,147 628.5,147 632,159"/>
+ <polyline class="w" points="352,159 355.5,171 628.5,171 632,159"/>
+ <text class="kt" x="492" y="164" font-size="14" text-anchor="middle">2</text>
+ <polygon points="635.5,171 632,159 635.5,147 856,147 856,171" class="fy"/>
+ <polyline class="w" points="632,159 635.5,147 856,147"/>
+ <polyline class="w" points="632,159 635.5,171 856,171"/>
+ <text class="kt" x="744" y="164" font-size="14" text-anchor="middle">3</text>
+ <polygon points="128,212 128,188 180.5,188 184,200 180.5,212" style="fill:url(#x)"/>
+ <polyline class="w" points="128,188 180.5,188 184,200"/>
+ <polyline class="w" points="128,212 180.5,212 184,200"/>
+ <polygon points="187.5,212 184,200 187.5,188 236.5,188 240,200 236.5,212" class="fy"/>
+ <polyline class="w" points="184,200 187.5,188 236.5,188 240,200"/>
+ <polyline class="w" points="184,200 187.5,212 236.5,212 240,200"/>
+ <text class="kt" x="212" y="205" font-size="14" text-anchor="middle">v0</text>
+ <polygon points="243.5,212 240,200 243.5,188 348.5,188 352,200 348.5,212" class="fy"/>
+ <polyline class="w" points="240,200 243.5,188 348.5,188 352,200"/>
+ <polyline class="w" points="240,200 243.5,212 348.5,212 352,200"/>
+ <text class="kt" x="296" y="205" font-size="14" text-anchor="middle">v1</text>
+ <polygon points="355.5,212 352,200 355.5,188 628.5,188 632,200 628.5,212" class="fy"/>
+ <polyline class="w" points="352,200 355.5,188 628.5,188 632,200"/>
+ <polyline class="w" points="352,200 355.5,212 628.5,212 632,200"/>
+ <text class="kt" x="492" y="205" font-size="14" text-anchor="middle">v2</text>
+ <polygon points="635.5,212 632,200 635.5,188 856,188 856,212" class="fy"/>
+ <polyline class="w" points="632,200 635.5,188 856,188"/>
+ <polyline class="w" points="632,200 635.5,212 856,212"/>
+ <text class="kt" x="744" y="205" font-size="14" text-anchor="middle">v3</text>
+ <polyline class="w" points="128,253 740.5,253 747.5,229 796.5,229 803.5,253 856,253" style="stroke-width:2"/>
+ <polygon points="128,294 128,270 740.5,270 744,282 740.5,294" style="fill:url(#x)"/>
+ <polyline class="w" points="128,270 740.5,270 744,282"/>
+ <polyline class="w" points="128,294 740.5,294 744,282"/>
+ <polygon points="747.5,294 744,282 747.5,270 796.5,270 800,282 796.5,294" class="fy"/>
+ <polyline class="w" points="744,282 747.5,270 796.5,270 800,282"/>
+ <polyline class="w" points="744,282 747.5,294 796.5,294 800,282"/>
+ <text class="kt" x="772" y="287" font-size="14" text-anchor="middle">0</text>
+ <polygon points="803.5,294 800,282 803.5,270 856,270 856,294" style="fill:url(#x)"/>
+ <polyline class="w" points="800,282 803.5,270 856,270"/>
+ <polyline class="w" points="800,282 803.5,294 856,294"/>
+ <polygon points="128,335 128,311 740.5,311 744,323 740.5,335" style="fill:url(#x)"/>
+ <polyline class="w" points="128,311 740.5,311 744,323"/>
+ <polyline class="w" points="128,335 740.5,335 744,323"/>
+ <polygon points="747.5,335 744,323 747.5,311 796.5,311 800,323 796.5,335" class="fy"/>
+ <polyline class="w" points="744,323 747.5,311 796.5,311 800,323"/>
+ <polyline class="w" points="744,323 747.5,335 796.5,335 800,323"/>
+ <text class="kt" x="772" y="328" font-size="14" text-anchor="middle">a0</text>
+ <polygon points="803.5,335 800,323 803.5,311 856,311 856,335" style="fill:url(#x)"/>
+ <polyline class="w" points="800,323 803.5,311 856,311"/>
+ <polyline class="w" points="800,323 803.5,335 856,335"/>
+ <polygon points="128,376 128,352 740.5,352 744,364 740.5,376" style="fill:url(#x)"/>
+ <polyline class="w" points="128,352 740.5,352 744,364"/>
+ <polyline class="w" points="128,376 740.5,376 744,364"/>
+ <polygon points="747.5,376 744,364 747.5,352 796.5,352 800,364 796.5,376" class="fy"/>
+ <polyline class="w" points="744,364 747.5,352 796.5,352 800,364"/>
+ <polyline class="w" points="744,364 747.5,376 796.5,376 800,364"/>
+ <text class="kt" x="772" y="369" font-size="14" text-anchor="middle">a0</text>
+ <polygon points="803.5,376 800,364 803.5,352 856,352 856,376" style="fill:url(#x)"/>
+ <polyline class="w" points="800,364 803.5,352 856,352"/>
+ <polyline class="w" points="800,364 803.5,376 856,376"/>
+ <polyline class="g" points="184,381 184,410" style="stroke-width:1.4" stroke-dasharray="4 3"/>
+ <polyline class="g" points="744,381 744,410" style="stroke-width:1.4" stroke-dasharray="4 3"/>
+ <polyline class="w" points="184,400 184,400" style="stroke-width:1.4"/>
+ <polyline class="w" points="744,400 744,400" style="stroke-width:1.4"/>
+ <polyline class="w" points="364,400 190,400" style="stroke-width:1.4"/>
+ <polygon class="wt" points="184,400 194.0,396.0 194.0,404.0"/>
+ <polyline class="w" points="564,400 738,400" style="stroke-width:1.4"/>
+ <polygon class="wt" points="744,400 734.0,404.0 734.0,396.0"/>
+ <text class="wt" x="464" y="405" font-size="14.5" text-anchor="middle">4 x 1 lap + 6 = 10 cycles</text>
+</svg>

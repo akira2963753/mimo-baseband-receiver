@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QRD Systolic Array</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#dfe2e6;overflow:hidden}
+body{font-family:"Segoe UI",Arial,sans-serif;color:#1c2430;color-scheme:light}
+#stage{position:absolute;left:0;top:0;width:1018px;height:912px;background:#fdfdfc;transform-origin:0 0;box-shadow:0 2px 24px rgba(28,36,48,.16)}
+#array{position:absolute;left:14px;top:62px;width:990px;height:782px}
+h1{position:absolute;left:22px;top:13px;margin:0;font:700 27px Garamond,"EB Garamond",Georgia,serif;white-space:nowrap}
+h1 small{margin-left:12px;font:400 15px "Segoe UI",Arial,sans-serif;color:#596473}
+#array text{font-family:Garamond,"EB Garamond",Georgia,serif;font-weight:700;fill:#1c2430}
+#array .chip text,#array .cell,#array .note{font-family:"Segoe UI",Arial,sans-serif;font-weight:600}
+#array .wire{fill:none;stroke:#465162;stroke-width:2}
+#follow{position:absolute;right:22px;top:16px;display:flex;align-items:center;gap:5px;font-size:15px}
+#follow span{margin-right:3px;color:#596473}
+button{font:inherit;color:inherit;background:#fff;border:1px solid #a4adb8;border-radius:6px;cursor:pointer}
+button:hover{background:#f0f2f5}
+button:focus-visible{outline:3px solid #8fa6cf;outline-offset:1px}
+#follow button{min-width:32px;height:30px;padding:0 8px;font-weight:600}
+#follow button:hover{filter:brightness(.95)}
+#follow button[aria-pressed=true]{border-color:#1c2430;box-shadow:0 0 0 2px #1c2430}
+#bar{position:absolute;left:22px;right:22px;bottom:12px;height:44px;display:flex;align-items:center;gap:8px;font-size:16px}
+#bar button{height:38px;padding:0 15px}
+#play{min-width:90px;background:#26324a;color:#fff;border-color:#26324a;font-weight:600}
+#play:hover{background:#3a4a6b}
+#seek{flex:1;accent-color:#26324a;height:30px;margin:0 8px}
+#speed{min-width:56px}
+#count{min-width:92px;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div id="stage">
+<h1>QRD Systolic Array<small>4x4 complex matrix, 16 CORDIC PEs</small></h1>
+<svg id="array" viewBox="0 0 990 782" role="img" aria-label="Systolic array of 16 CORDIC PEs that turns [ H | I ] into [ R | Q^H ]"></svg>
+<div id="follow" role="group" aria-label="Follow one column"><span>Follow</span></div>
+<div id="bar">
+<button id="first" title="Home">Restart</button><button id="prev" title="Left arrow">Back</button><button id="play" title="Space">Play</button><button id="next" title="Right arrow">Next</button>
+<input id="seek" type="range" min="0" max="17" step="0.01" value="0" aria-label="Progress">
+<button id="speed" title="Playback speed">1x</button><span id="count"></span>
+</div>
+</div>
+<script>
+"use strict";
+//=============================================================
+// Example matrix. A..D are the columns of H, W..Z of the identity
+//=============================================================
+const NAME = "ABCDWXYZ", STEPS = 17;
+const COLOR = ["#f2a3a8", "#f3d06a", "#9fd3a6", "#93c5ec", "#d7dce2", "#d7dce2", "#d7dce2", "#d7dce2"];
+const H = [
+    [[3, 4], [1, -2], [2, 1], [4, 0]],
+    [[5, 12], [3, 1], [-2, 4], [1, 3]],
+    [[8, -6], [2, 5], [4, -1], [-3, 2]],
+    [[4, 3], [1, -4], [5, 2], [2, -2]]
+];
+const M = H.map((row, r) => [...row, ...[0, 1, 2, 3].map(c => [r === c ? 1 : 0, 0])]);
+const rot = (x, y, a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
+
+//=============================================================
+// Geometry, same arrangement as 08_drawio/QRD.drawio
+//=============================================================
+const X = c => 40 + 208 * c, W = 162, CW = 122, CH = 22;
+const YP = [134, 324, 514, 704], YG = [216, 406, 596], RIDE = 34; // RIDE: horizontal wires run at this offset, so the upper number stays on the wire
+const node = {}, wires = [];
+const rideY = i => i === 3 ? YP[3] + 34 : YG[i] + RIDE;
+for(let c = 0; c < 4; c++) {
+    for(let i = 0; i <= c; i++) {
+        if(i < c) {
+            node[`P${i}${c}`] = {kind: "P", i, r: c, x: X(c), y: YP[i], h: 68, chip: [[X(c) + W / 2, YP[i] + 34]]};
+            node[`G${i}${c}`] = {kind: "G", i, r: c, x: X(c), y: YG[i], h: 92, chip: [[X(c) + W / 2, YG[i] + RIDE], [X(c) + W / 2, YG[i] + RIDE + 25]]};
+        }
+        else node[`P${i}${c}`] = {kind: "P", i, r: c, x: X(c), y: rideY(i) - 34, h: 68, chip: [[X(c) + W / 2, rideY(i)]]};
+    }
+}
+const delay = (id, c, y, n) => node[id] = {kind: "D", x: X(c) + 8, y, h: 20 + 25 * n, w: W - 16, n, r: c, chip: Array.from({length: n}, (_, k) => [X(c) + W / 2, y + 29 + 25 * k])};
+delay("Din2", 2, 62, 1); delay("Din3", 3, 50, 2); delay("D1", 1, 334, 1); delay("D2", 2, 524, 1);
+const OUTX = 914, outY = rideY;
+
+//=============================================================
+// Simulation: every number visits one node per step
+//=============================================================
+const theta = {}, token = [];
+for(let n = 0; n < 8; n++) {
+    const v = M.map(row => [...row[n]]), path = [0, 1, 2, 3].map(() => []);
+    const at = [n, n, n, n]; // next free step of each row
+    const visit = (r, id, slot, out, extra) => {
+        path[r].push({s: at[r]++, id, slot, a: v[r], b: out, ...extra});
+        v[r] = out;
+    };
+    visit(2, "Din2", 0, v[2]);
+    visit(3, "Din3", 0, v[3]); visit(3, "Din3", 1, v[3]);
+    for(let i = 0; i < 4; i++) {
+        if(i === 1 || i === 2) visit(i, `D${i}`, 0, v[i]);
+        const real = r => {
+            const id = `P${i}${r}`, mode = n < i ? "zero" : n === i ? "find" : "reuse";
+            if(mode === "find") theta[id] = -Math.atan2(v[r][1], v[r][0]);
+            let out = [0, 0];
+            if(mode === "find") out = [Math.hypot(...v[r]), 0];
+            if(mode === "reuse") out = rot(...v[r], theta[id]);
+            visit(r, id, 0, out, {mode});
+        };
+        for(let r = i; r < 4; r++) real(r);
+        for(let r = i + 1; r < 4; r++) {
+            const id = `G${i}${r}`, mode = n < i ? "zero" : n === i ? "find" : "reuse", u = v[i], l = v[r];
+            if(at[i] !== at[r]) throw Error(`rows ${i} and ${r} do not meet in ${id}`);
+            if(mode === "find") theta[id] = -Math.atan2(l[0], u[0]);
+            let re = [0, 0], im = [0, 0];
+            if(mode === "find") re = [Math.hypot(u[0], l[0]), 0];
+            if(mode === "reuse") { re = rot(u[0], l[0], theta[id]); im = rot(u[1], l[1], theta[id]); }
+            visit(i, id, 0, [re[0], im[0]], {mode});
+            visit(r, id, 1, [re[1], im[1]], {mode});
+        }
+    }
+    for(let r = 0; r < 4; r++) token.push({n, r, path: path[r], in: M[r][n], out: v[r], exit: at[r]});
+}
+
+//=============================================================
+// Drawing helpers
+//=============================================================
+const NS = "http://www.w3.org/2000/svg", $ = q => document.querySelector(q);
+const el = (tag, attr, parent, text) => {
+    const e = document.createElementNS(NS, tag);
+    for(const k in attr) e.setAttribute(k, attr[k]);
+    if(text !== undefined) e.textContent = text;
+    if(parent) parent.append(e);
+    return e;
+};
+const clean = (x, d) => { const s = x.toFixed(d); return Number(s) === 0 ? (0).toFixed(d) : s; };
+const num = (x, d) => { const s = clean(x, d); return s.includes(".") ? s.replace(/\.?0+$/, "") : s; };
+const cplx = ([re, im], d) => {
+    const a = num(re, d), b = num(im, d);
+    if(b === "0") return a;
+    if(a === "0") return b + "j";
+    return a + (im < 0 ? "" : "+") + b + "j";
+};
+const deg = a => clean(a * 180 / Math.PI, 1) + "°";
+const ease = p => p < 0 ? 0 : p > 1 ? 1 : p * p * (3 - 2 * p);
+const lerp = (a, b, p) => a + (b - a) * p;
+const LOOK = { // [idle, working]
+    P: {body: ["#fdfaf6", "#fbe9d5"], head: ["#ecd3ba", "#b9651f"], ink: ["#6b4320", "#ffffff"]},
+    G: {body: ["#f9f9fc", "#e4e2f3"], head: ["#d0cee4", "#4d4a8f"], ink: ["#413e75", "#ffffff"]},
+    D: {body: ["#f5f6f8", "#dde2e8"], head: ["#a4adb8", "#5f6b7a"], ink: ["#596473", "#1c2430"]}
+};
+
+//=============================================================
+// Static picture
+//=============================================================
+const svg = $("#array"), defs = el("defs", {}, svg);
+el("path", {d: "M0 0L9 4.5L0 9z", fill: "#465162"}, el("marker", {id: "tip", viewBox: "0 0 9 9", refX: 8.5, refY: 4.5, markerWidth: 5, markerHeight: 5, orient: "auto"}, defs));
+const soft = el("filter", {id: "soft", x: "-10%", y: "-10%", width: "120%", height: "130%"}, defs);
+el("feDropShadow", {dx: 0, dy: 1.5, stdDeviation: 1.8, "flood-color": "#1c2430", "flood-opacity": .2}, soft);
+const wire = (x1, y1, x2, y2) => el("path", {class: "wire", d: `M${x1} ${y1}L${x2} ${y2}`, "marker-end": "url(#tip)"}, svg);
+const bottom = id => node[id].y + node[id].h;
+for(let c = 0; c < 4; c++) {
+    const xc = X(c) + W / 2, col = [];
+    el("text", {x: xc, y: 13, "text-anchor": "middle", "font-size": 16}, svg, `Row ${c}`);
+    if(c > 1) col.push(`Din${c}`);
+    for(let i = 0; i <= c; i++) {
+        if(i === c && (i === 1 || i === 2)) col.push(`D${i}`);
+        col.push(`P${i}${c}`);
+        if(i < c) col.push(`G${i}${c}`);
+    }
+    let y = 40;
+    for(const id of col) { wire(xc, y, xc, node[id].y - 1); y = bottom(id); }
+}
+for(let i = 0; i < 4; i++) {
+    for(let c = i; c < 4; c++) wire(X(c) + W, rideY(i), c < 3 ? X(c + 1) - 1 : 851, rideY(i));
+    el("rect", {x: 852, y: outY(i) - 16, width: 124, height: 32, rx: 6, fill: "#eaf3ee", stroke: "#5b8f73", "stroke-width": 1.6}, svg);
+    el("text", {x: OUTX, y: outY(i) - 22, "text-anchor": "middle", "font-size": 16}, svg, `Row ${i}`);
+}
+for(const [y, s] of [[146, "Output"], [168, "[ R | Q\u1d34 ]"]]) el("text", {x: OUTX, y, "text-anchor": "middle", "font-size": 18}, svg, s);
+for(const id in node) {
+    const d = node[id], g = el("g", {}, svg);
+    d.box = el("rect", {x: d.x, y: d.y, width: d.w || W, height: d.h, rx: 6, "stroke-width": 1.6, filter: "url(#soft)"}, g);
+    if(d.kind === "D") d.ink = [el("text", {x: X(d.r) + W / 2, y: d.y + 14, "text-anchor": "middle", "font-size": 14}, g, d.n === 2 ? "Delay x2" : "Delay")];
+    else {
+        d.head = el("path", {d: `M${d.x} ${d.y + 20}v-14q0-6 6-6h${W - 12}q6 0 6 6v14z`}, g);
+        d.ink = [el("text", {x: d.x + 9, y: d.y + 14.5, "font-size": 14}, g, "CORDIC PE"), el("text", {x: d.x + W - 9, y: d.y + 14.5, "text-anchor": "end", "font-size": 14}, g, d.kind === "P" ? "make real" : "make zero")];
+    }
+    if(d.kind !== "D") d.angle = el("text", {class: "note", x: X(d.r) + W / 2, y: d.y + d.h - 6, "text-anchor": "middle", "font-size": 12.5}, g);
+}
+for(let i = 0; i < 4; i++) {
+    const d = node[`P${i}${i}`];
+    el("circle", {cx: d.x - 6, cy: d.y - 5, r: 12, fill: "#1c2430", stroke: "#fdfdfc", "stroke-width": 2}, svg);
+    el("text", {x: d.x - 6, y: d.y, "text-anchor": "middle", "font-size": 15, style: "fill:#fff"}, svg, i);
+}
+el("circle", {cx: 24, cy: 86, r: 12, fill: "#1c2430", stroke: "#fdfdfc", "stroke-width": 2}, svg);
+el("text", {x: 44, y: 91, "font-size": 16}, svg, "Round");
+
+// Matrices in the empty corner of the triangle
+const table = (x, y, w, title, first, data) => {
+    const cells = [];
+    el("text", {x, y: y - 24, "font-size": 17}, svg, title);
+    for(let c = 0; c < 4; c++) el("text", {x: x + w * (c + .5), y: y - 5, "text-anchor": "middle", "font-size": 14}, svg, NAME[first + c]);
+    for(let r = 0; r < 4; r++) for(let c = 0; c < 4; c++) {
+        const box = el("rect", {x: x + w * c, y: y + 21 * r, width: w, height: 21, fill: "#fff", stroke: "#a4adb8", "stroke-width": 1}, svg);
+        cells.push({n: first + c, r, box, text: el("text", {class: "cell", x: x + w * (c + .5), y: y + 21 * r + 15, "text-anchor": "middle", "font-size": 12.5}, svg, data ? cplx(data[r][first + c], 2) : "")});
+    }
+    el("rect", {x, y, width: 4 * w, height: 84, fill: "none", stroke: "#465162", "stroke-width": 1.6}, svg);
+    return cells;
+};
+const inCells = table(8, 374, 54, "Input H", 0, M);
+const outCells = [...table(8, 546, 104, "R", 0), ...table(8, 688, 104, "Q\u1d34", 4)];
+
+const mini = token.map(t => {
+    const x = X(t.r) + W / 2 - 74 + 18.5 * t.n, g = el("g", {class: "chip"}, svg);
+    t.start = [x + 9.2, 29];
+    el("rect", {x, y: 20, width: 18.4, height: 18, rx: 3, fill: COLOR[t.n], stroke: "#fdfdfc", "stroke-width": 1}, g);
+    el("text", {x: x + 9.2, y: 33, "text-anchor": "middle", "font-size": 11}, g, NAME[t.n] + t.r);
+    return g;
+});
+for(const t of [...token].sort((a, b) => a.r - b.r)) {
+    t.g = el("g", {class: "chip", "pointer-events": "none"}, svg);
+    el("rect", {x: -CW / 2, y: -CH / 2, width: CW, height: CH, rx: 3, fill: "#fff", stroke: "#465162", "stroke-width": 1.2}, t.g);
+    el("path", {d: `M${-CW / 2 + 24} ${-CH / 2}V${CH / 2}H${-CW / 2 + 3}q-3 0-3-3V${-CH / 2 + 3}q0-3 3-3z`, fill: COLOR[t.n], stroke: "#465162", "stroke-width": 1.2}, t.g);
+    el("text", {x: -CW / 2 + 12, y: 4.5, "text-anchor": "middle", "font-size": 12.5}, t.g, NAME[t.n] + t.r);
+    t.text = el("text", {x: 12, y: 4.5, "text-anchor": "middle", "font-size": 13}, t.g);
+}
+
+//=============================================================
+// One frame. time = k means that step k has just finished
+//=============================================================
+let time = 0, playing = false, target = null, speed = 1, follow = null, last = 0;
+const MOVE = .38;
+const work = (kind, p) => kind === "G" ? [ease((p - .4) / .24), ease((p - .7) / .24)] : [ease((p - .42) / .45), ease((p - .42) / .45)];
+
+function value(t, st, p) { // number shown on the chip while its PE is turning it
+    const d = node[st.id];
+    if(d.kind === "D" || st.mode === "zero") return st.a;
+    const [w0, w1] = work(d.kind, p);
+    if(w1 === 1) return st.b;
+    if(d.kind === "P") return rot(...st.a, theta[st.id] * w0);
+    const pair = token[4 * t.n + (st.slot ? d.i : d.r)].path.find(q => q.id === st.id);
+    const [u, l] = st.slot ? [pair.a, st.a] : [st.a, pair.a];
+    return [rot(u[0], l[0], theta[st.id] * w0)[st.slot], rot(u[1], l[1], theta[st.id] * w1)[st.slot]];
+}
+
+function render() {
+    const s = Math.ceil(time - 1e-9) - 1, p = time - s, busy = {};
+    token.forEach((t, k) => {
+        const dim = follow !== null && follow !== t.n, j = s - t.n;
+        mini[k].style.display = j < 0 ? "" : "none";
+        mini[k].style.opacity = dim ? .2 : 1;
+        const gone = s > t.exit;
+        t.g.style.display = j < 0 || (gone && !(s === t.exit + 1 && p < .25)) ? "none" : "";
+        if(j < 0) return;
+        const spot = q => q < 0 ? t.start : q < t.path.length ? node[t.path[q].id].chip[t.path[q].slot] : [OUTX, outY(t.r)];
+        const q = Math.min(j, t.path.length), from = spot(q - 1), to = spot(q), m = gone ? 1 : ease(p / MOVE);
+        const grow = q === 0 ? lerp(.4, 1, m) : 1;
+        t.g.setAttribute("transform", `translate(${lerp(from[0], to[0], m)} ${lerp(from[1], to[1], m)}) scale(${grow})`);
+        t.g.style.opacity = (dim ? .15 : 1) * (gone ? 1 - p / .25 : 1);
+        const st = t.path[q];
+        t.text.textContent = cplx(st ? value(t, st, p) : t.out, 2);
+        if(st) (busy[st.id] = busy[st.id] || []).push({t, st});
+    });
+    for(const id in node) {
+        const d = node[id], b = busy[id], on = b && p > MOVE * .7 && (follow === null || b.some(e => e.t.n === follow));
+        const look = LOOK[d.kind], k = on ? 1 : 0;
+        d.box.setAttribute("fill", look.body[k]); d.box.setAttribute("stroke", look.head[k]);
+        if(d.head) d.head.setAttribute("fill", look.head[k]);
+        for(const e of d.ink) e.style.fill = look.ink[k];
+        if(!d.angle) continue;
+        const known = s > d.first || (s === d.first && p > .42), mode = b && p > MOVE * .7 ? b[0].st.mode : null;
+        d.angle.textContent = mode === "zero" ? "0 stays 0" : !known ? "" : (mode === "find" ? "vectoring " : mode === "reuse" ? "rotation " : "keep ") + deg(theta[id]);
+        d.angle.setAttribute("style", mode === "find" ? "fill:#b3261e" : mode ? "" : "fill:#596473;font-weight:400");
+    }
+    for(const c of inCells) c.box.setAttribute("fill", follow === c.n || (follow === null && c.n === s) ? COLOR[c.n] : "#fff");
+    for(const c of outCells) {
+        const t = token[4 * c.n + c.r], done = s > t.exit || (s === t.exit && p >= MOVE);
+        c.text.textContent = done ? cplx(t.out, 2) : "";
+        c.box.setAttribute("fill", done && (s === t.exit || follow === c.n) ? COLOR[c.n] : "#fff");
+    }
+    $("#seek").value = time;
+    $("#count").textContent = `Step ${s + 1} / ${STEPS}`;
+    $("#play").textContent = playing ? "Pause" : time >= STEPS ? "Replay" : "Play";
+}
+for(const id in node) if(node[id].kind !== "D") node[id].first = token[4 * node[id].i + node[id].r].path.find(q => q.id === id).s;
+
+//=============================================================
+// Controls
+//=============================================================
+const STEP_MS = 3600;
+function tick(now) {
+    const dt = Math.min(now - last, 100); last = now;
+    if(!playing && target === null) return;
+    time += dt / (playing ? STEP_MS / speed : 1500 / speed);
+    const end = playing ? STEPS : target;
+    if(time >= end) { time = end; playing = false; target = null; }
+    render();
+    requestAnimationFrame(tick);
+}
+const run = () => { last = performance.now(); requestAnimationFrame(tick); };
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+function next() {
+    const idle = !playing && target === null, goal = Math.min(STEPS, Math.floor(time + 1e-9) + 1);
+    if(!idle) { playing = false; target = null; time = goal; render(); return; } // a second press skips to the end of the step
+    if(time >= STEPS) return;
+    if(still.matches) { time = goal; render(); return; }
+    target = goal; run();
+}
+const jump = t => { playing = false; target = null; time = Math.max(0, Math.min(STEPS, t)); render(); };
+const prev = () => jump(Math.ceil(time - 1e-9) - 1);
+function toggle() {
+    const idle = !playing && target === null;
+    if(playing) playing = false;
+    else { if(time >= STEPS) time = 0; target = null; playing = true; if(idle) run(); }
+    render();
+}
+$("#first").onclick = () => jump(0);
+$("#prev").onclick = prev;
+$("#next").onclick = next;
+$("#play").onclick = toggle;
+$("#seek").oninput = e => jump(Number(e.target.value));
+$("#speed").onclick = e => { speed = speed === 1 ? 2 : speed === 2 ? .5 : 1; e.target.textContent = speed + "x"; };
+[null, ...NAME].forEach((name, k) => {
+    const b = document.createElement("button");
+    b.textContent = name || "All"; b.setAttribute("aria-pressed", k === 0);
+    if(name) b.style.background = COLOR[k - 1];
+    b.onclick = () => {
+        follow = name ? k - 1 : null;
+        document.querySelectorAll("#follow button").forEach(x => x.setAttribute("aria-pressed", x === b));
+        render();
+    };
+    $("#follow").append(b);
+});
+addEventListener("keydown", e => {
+    const f = {ArrowRight: next, ArrowLeft: prev, " ": toggle, Home: () => jump(0), End: () => jump(STEPS)}[e.key];
+    if(f) { e.preventDefault(); f(); }
+});
+function fit() {
+    const k = Math.min(innerWidth / 1018, innerHeight / 912);
+    $("#stage").style.transform = `translate(${(innerWidth - 1018 * k) / 2}px,${(innerHeight - 912 * k) / 2}px) scale(${k})`;
+}
+addEventListener("resize", fit);
+fit();
+const start = Number(location.hash.slice(1)); // #7 opens step 7
+if(start >= 0 && start <= STEPS) time = start;
+render();
+</script>
+</body>
+</html>

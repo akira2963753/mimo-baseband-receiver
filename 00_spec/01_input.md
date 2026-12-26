@@ -2,21 +2,47 @@
 
 # Chapter 1. Input Interface
 
-這章說明資料怎麼進到我們的硬體: 每個 cycle 收到什麼、照什麼順序、多久收一次。
+這章先講整個系統需要的通訊觀念, 再說明資料怎麼進到我們的硬體: 每個 cycle 收到什麼、照什麼順序、多久收一次。
+
+不熟的名詞可以查[附錄 A](A_terms.md)。
 
 ## 1.1 Preliminary
+
+### Symbol and 16-PSK
+
+無線電送出去的是一個弦波。傳送端可以改變它的兩個性質: **振幅** (多大) 和**相位** (從哪個角度開始)。這兩個數字剛好可以用一個**複數**表示: 複數的長度是振幅, 角度是相位。所以整份文件的訊號都是複數, 硬體裡每個訊號也都有實部和虛部兩個值。
+
+要傳送 bit, 就先約定幾個固定的複數, 每個代表一種 bit 的組合。送出的那一個複數叫做**符號** (symbol)。我們用的是 **16-PSK** (Phase Shift Keying), 有 16 個符號, 如 Fig. 1-1 所示。它們的長度都是 1, 只有角度不同, 每個相差 360 / 16 = 22.5 度:
+
+```math
+x = \cos(22.5^{\circ} \times s) + j\,\sin(22.5^{\circ} \times s), \qquad s = 0, 1, \dots, 15
+```
+
+16 種選擇可以分辨 4 個 bit (2 的 4 次方 = 16), 所以一個符號帶 **4 bits**。例如要送 0010, 就送出角度 67.5 度的符號 (s = 3)。
+
+<div align="center">
+
+![Fig. 1-1](fig/psk16.svg)
+
+**Fig. 1-1** 16-PSK 的 16 個符號, 橘色是 s = 3, 帶的 bit 是 0010
+
+</div>
+
+圖中的 4 個 bit 不是照 0、1、2、3 的順序排, 而是用 **Gray code**: 相鄰的兩個符號只差 1 個 bit。這樣做是因為雜訊最常讓接收端誤認成**隔壁**的符號, 用 Gray code 時只會錯 1 個 bit。如果照順序排, s = 7 (0111) 誤認成 s = 8 (1000), 4 個 bit 就全錯了。由編號 s 換算成 Gray code 只要一個 XOR: `s ^ (s >> 1)`。例如 s = 3 (0011), 右移一位是 0001, XOR 之後是 0010。
+
+符號長度都是 1 對硬體也有好處: 乘上一個符號就是旋轉, 角度又只有 16 種, 所以不需要一般的乘法器, [第 4 章](04_mimo_det.md#hardware-architecture)會用到。
 
 ### MIMO
 
 MIMO (Multiple-Input Multiple-Output) 用多根天線同時送出不同的資料, 讓同樣的頻寬傳更多 bit。我們的系統是 4x4, 也就是 4 根 TX 天線和 4 根 RX 天線。
 
-4 根 TX 天線同時送出 x0 到 x3, 訊號在空中會混在一起。如 Fig. 1-1 所示, 每根 RX 天線收到的都是 4 個符號的混合。圖中用 y0 當例子, 4 種顏色各代表一根 TX 天線送到 RX 天線 0 的訊號。
+4 根 TX 天線同時送出 x0 到 x3, 訊號在空中會混在一起。如 Fig. 1-2 所示, 每根 RX 天線收到的都是 4 個符號的混合。圖中用 y0 當例子, 4 種顏色各代表一根 TX 天線送到 RX 天線 0 的訊號。
 
 <div align="center">
 
-![Fig. 1-1](fig/mimo.svg)
+![Fig. 1-2](fig/mimo.svg)
 
-**Fig. 1-1** 4x4 MIMO 通道
+**Fig. 1-2** 4x4 MIMO 通道
 
 </div>
 
@@ -34,51 +60,72 @@ y_0 = h_{00}x_0 + h_{01}x_1 + h_{02}x_2 + h_{03}x_3 + n_0
 
 接收機的工作就是從 **y** 反推出 **x**。未知數有 4 個, 所以一定要湊齊 4 根天線的值才能解。
 
+用小一點的例子看。假設只有 2 根 TX 天線和 2 根 RX 天線, 沒有雜訊, 通道用實數:
+
+```math
+\mathbf{H} = \begin{bmatrix} 3 & 1 \\ 4 & 2 \end{bmatrix}, \qquad \mathbf{x} = \begin{bmatrix} 1 \\ -1 \end{bmatrix}, \qquad \mathbf{y} = \mathbf{H}\mathbf{x} = \begin{bmatrix} 3 \times 1 + 1 \times (-1) \\ 4 \times 1 + 2 \times (-1) \end{bmatrix} = \begin{bmatrix} 2 \\ 2 \end{bmatrix}
+```
+
+只看第一根 RX 天線, 收到的是 2, 沒辦法知道 x0 和 x1 各是多少, 例如 (1, -1) 和 (0, 2) 都會得到 2。加上第二根天線的式子, 才能確定答案是 (1, -1)。[第 3 章](03_qrd.md)會用同一個例子說明怎麼有系統地解出來。
+
+為什麼不同的 RX 天線會得到不同的式子? 因為天線的位置不同, 每條路徑的長度和反射都不一樣, 所以 16 個 h 都不同。如果兩根 RX 天線收到的混合方式幾乎一樣, 兩條式子就等於只有一條, 會很難解, 這時我們說通道的條件很差。
+
 ### Bandwidth
 
-無線訊號會佔用一段頻率範圍, 這段範圍的寬度叫做**頻寬** (bandwidth)。例如 Wi-Fi 的一個 40 MHz 頻道, 佔用的是 5170 MHz 到 5210 MHz。頻寬越大, 每秒能傳的資料越多。
+無線訊號會佔用一段頻率範圍, 這段範圍的寬度叫做**頻寬** (bandwidth)。例如 Wi-Fi 的一個 80 MHz 頻道, 佔用的是 5170 MHz 到 5250 MHz。頻寬越大, 每秒能傳的資料越多。
 
-我們的頻寬是 **40 MHz**, 參考 IEEE 802.11n (Wi-Fi 4)。802.11n 有 20 MHz 和 40 MHz 兩種模式, 其中 40 MHz 模式用 128 點的 FFT, 和我們的設計相同。我們只參考它的頻寬和時間參數, 並不相容, 例如我們用的是 16-PSK。
+我們的頻寬是 **80 MHz**, 參考 IEEE 802.11ac (Wi-Fi 5)。802.11ac 有 20、40、80 和 160 MHz 四種模式, 其中 80 MHz 模式用 256 點的 FFT, 和我們的設計相同。我們只參考它的頻寬和時間參數, 並不相容, 例如我們用的是 16-PSK。
 
-頻寬也決定了取樣的速度。要完整記錄 40 MHz 的 baseband 訊號, 每秒要取 40M 個複數 sample, 也就是每 **25 ns** 一個。
+頻寬也決定了取樣的速度。要完整記錄 80 MHz 的 baseband 訊號, 每秒要取 80M 個複數 sample, 也就是每 **12.5 ns** 一個。
 
-> **Note**: 40 MHz 是訊號的取樣速度, 不是硬體的 clock。硬體的 clock 是另外決定的, 可以快很多。
+> **Note**: 80 MHz 是訊號的取樣速度, 不是硬體的 clock。硬體的 clock 是另外決定的, 可以快很多。我們最慢的 clock 是 400 MHz, 剛好是取樣速度的 5 倍。
 
 ### OFDM
 
-無線訊號會經過不同長度的路徑, 先後到達接收端, 造成回音。OFDM (Orthogonal Frequency-Division Multiplexing) 把 40 MHz 的頻寬切成 128 個很窄的小頻道來處理這個問題, 每個小頻道叫做一個 **subcarrier**, 寬度是 40 MHz / 128 = 312.5 kHz。在每個 subcarrier 裡, 通道只是一個 4x4 矩陣, 所以上面的式子對每個 subcarrier k 都成立:
+無線訊號會經過不同長度的路徑, 先後到達接收端, 造成回音。80 MHz 的一個 sample 只有 12.5 ns, 而回音可以晚到 188 ns, 也就是 15 個 sample。如果直接一個接一個送出符號, 每個符號都會和前面 15 個符號的回音疊在一起, 很難分開。
+
+OFDM (Orthogonal Frequency-Division Multiplexing) 的作法是**放慢速度, 但是同時送很多個**。它把 80 MHz 的頻寬切成 256 個很窄的小頻道, 每個小頻道叫做一個 **subcarrier**, 寬度是 80 MHz / 256 = 312.5 kHz。每個 subcarrier 各送一個符號, 而且這個符號維持 3.2 µs, 比回音長很多。
+
+為什麼這樣就不怕回音? 一個 subcarrier 就是一個固定頻率的弦波。弦波加上它自己的回音 (晚一點到、弱一點的同一個弦波), 結果**還是同樣頻率的弦波**, 只有振幅和相位改變。振幅和相位的改變, 就是乘上一個複數 h。所以不管有幾條回音, 在一個 subcarrier 裡, 每一對天線之間的通道都只是一個複數, 4 x 4 對天線合起來就是一個 4x4 矩陣。上面的式子對每個 subcarrier k 都成立:
 
 ```math
-\mathbf{y}(k) = \mathbf{H}(k)\,\mathbf{x}(k) + \mathbf{n}(k), \qquad k = 0, 1, \dots, 126
+\mathbf{y}(k) = \mathbf{H}(k)\,\mathbf{x}(k) + \mathbf{n}(k), \qquad k = 0, 1, \dots, 254
 ```
 
-k 只到 126, 因為最後的 subcarrier 127 不使用, 下面的 Pilot 會說明。
+這也表示 256 個 subcarrier 互不影響, 可以**一個一個分開解**。除了 `CHE` 會參考左右的鄰居, 第 3、4 章的模組都是一次只處理一個 k。
 
-TX 一次送出 128 個 sample, 前面再加 32 個 sample 的 CP (Cyclic Prefix), 用來擋掉前一次傳送的回音。這 160 個 sample 合起來是一個 **OFDM symbol**, 長度是:
+k 只到 254, 因為最後的 subcarrier 255 不使用, 下面的 Pilot 會說明。
+
+TX 一次送出 256 個 sample, 前面再加 64 個 sample 的 **CP** (Cyclic Prefix)。CP 是把這 256 個 sample 的最後 64 個複製一份放在最前面, 有兩個作用:
+
+- **擋掉前一次的回音**: 前一個 OFDM symbol 的回音只會落在 CP 裡, 而 RX 會把 CP 丟掉。
+- **讓弦波保持完整**: 因為 CP 和結尾相同, 晚到的回音在 256 個 sample 裡看起來還是完整的弦波, 上面「弦波加回音還是弦波」才會成立。
+
+代價是 CP 不帶新的資料, 佔了 64 / 320 = 20% 的時間。CP 的長度是 0.8 µs, 比最長的回音 188 ns 長, 所以夠用。這 320 個 sample 合起來是一個 **OFDM symbol**, 長度是:
 
 ```math
-T_{sym} = \frac{128 + 32}{40\ \text{MHz}} = 4\ \mu s
+T_{sym} = \frac{256 + 64}{80\ \text{MHz}} = 4\ \mu s
 ```
 
 這些參數整理如下:
 
 | 參數 | 數值 | 來源 |
 |---|---|---|
-| Bandwidth | 40 MHz | 參考 802.11n 的 40 MHz 模式 |
-| Sample 間隔 | 25 ns | 1 / 40 MHz |
-| FFT 點數 | 128 | 參考 802.11n 的 40 MHz 模式 |
-| Subcarrier 寬度 | 312.5 kHz | 40 MHz / 128 |
-| 資料部分的長度 | 3.2 µs | 128 x 25 ns |
-| CP 長度 | 0.8 µs | 32 x 25 ns |
+| Bandwidth | 80 MHz | 參考 802.11ac 的 80 MHz 模式 |
+| Sample 間隔 | 12.5 ns | 1 / 80 MHz |
+| FFT 點數 | 256 | 參考 802.11ac 的 80 MHz 模式 |
+| Subcarrier 寬度 | 312.5 kHz | 80 MHz / 256 |
+| 資料部分的長度 | 3.2 µs | 256 x 12.5 ns |
+| CP 長度 | 0.8 µs | 64 x 12.5 ns |
 | OFDM symbol 長度 | 4 µs | 3.2 µs + 0.8 µs |
 
-RX 的每根天線各自去掉 CP, 再做 128 點的 FFT, 就會得到 128 個 subcarrier 的值。4 根天線排在一起是一張 4 x 128 的表, 如 Fig. 1-2 所示。表中的一個 column 就是一個 y(k), 也就是我們的硬體在**一個 cycle** 收到的資料。
+RX 的每根天線各自去掉 CP, 再做 256 點的 FFT。FFT 的作用是把混在一起的 256 個弦波分開, 算出每個頻率的振幅和相位, 所以會得到 256 個 subcarrier 的值。4 根天線排在一起是一張 4 x 256 的表, 如 Fig. 1-3 所示。表中的一個 column 就是一個 y(k), 也就是我們的硬體在**一個 cycle** 收到的資料。
 
 <div align="center">
 
-![Fig. 1-2](fig/ofdm.svg)
+![Fig. 1-3](fig/ofdm.svg)
 
-**Fig. 1-2** 4 根天線的 FFT 輸出
+**Fig. 1-3** 4 根天線的 FFT 輸出
 
 </div>
 
@@ -105,60 +152,128 @@ Pilot 和資料的差別:
 
 用來送 pilot 的 OFDM symbol 叫做 **pilot symbol**, 用來送資料的叫做**資料 symbol**。實際的系統有 4 根天線和雜訊, 完整的做法在[第 2 章](02_che.md)說明。
 
-Pilot symbol 裡只有**偶數**的 subcarrier 放 pilot。相鄰 subcarrier 的通道很接近, 所以奇數 subcarrier 的通道可以用左右兩邊的平均得到, 例如 125 的通道是 124 和 126 的平均。最後的 127 左邊有 126, 右邊卻沒有 pilot, 沒辦法平均, 也就得不到通道。沒有通道就解不出資料, 所以 **subcarrier 127 不使用**, 資料只放在 0 到 126, 共 127 個 subcarrier。
+Pilot symbol 裡只有**偶數**的 subcarrier 放 pilot。相鄰 subcarrier 的通道很接近, 所以奇數 subcarrier 的通道可以用左右兩邊的平均得到, 例如 253 的通道是 252 和 254 的平均。最後的 255 左邊有 254, 右邊卻沒有 pilot, 沒辦法平均, 也就得不到通道。沒有通道就解不出資料, 所以 **subcarrier 255 不使用**, 可以用的是 0 到 254, 共 255 個 subcarrier。
+
+### Noise and SNR
+
+接收電路一定會有雜訊, 所以式子裡有 **n**。雜訊每次都不同, 沒辦法事先知道, 只能知道它平均有多大。**σ²** 是一根 RX 天線的雜訊的平均能量 (複數長度的平方的平均)。
+
+**SNR** (Signal-to-Noise Ratio) 是訊號和雜訊的能量比。這份文件的定義是, 4 根 TX 天線的能量總和除以一根 RX 天線的 σ²。每根天線送出的符號長度是 1, 能量也是 1, 所以總和是 4:
+
+```math
+\text{SNR} = \frac{4}{\sigma^2}, \qquad \text{SNR (dB)} = 10 \log_{10} \frac{4}{\sigma^2}
+```
+
+能量比的範圍很大, 所以習慣用 **dB** 表示。每增加 10 dB 是 10 倍, 每增加 3 dB 約是 2 倍。我們的系統在 16 dB 附近工作, 雜訊的能量約是訊號的 1/40:
+
+| SNR | 4 / σ² | σ² |
+|:---:|:---:|:---:|
+| 15 dB | 31.6 | 0.1265 |
+| **16 dB** | **39.8** | **0.1005** |
+| 16.5 dB | 44.7 | 0.0895 |
+| 20 dB | 100 | 0.0400 |
+
+後面常看到「需要的 SNR 增加 0.1 dB」這種說法。它的意思是, 要達到一樣的錯誤率, 訊號必須再強 0.1 dB。所以這個數字越小, 接收機越好。
+
+硬體也需要知道雜訊有多大: `MIMO_DET` 要用 2σ² 決定搜尋多久, `LLR` 要用 1/σ² 計算可信程度。這兩個值由外部從 `in_margin` 和 `in_inv_n0` 輸入。以 16 dB 為例:
+
+- `in_margin` = 2σ² = 0.201, 格式 U1.6 (見 [Number Format](#number-format)) 的間隔是 1/64, 0.201 x 64 = 12.9, 所以輸入 **13**。
+- `in_inv_n0` = 1/σ² = 9.95, 格式 U5.0 只有整數, 所以輸入 **10**。
 
 ## 1.2 Design Description
 
 ### System Flow
 
-Fig. 1-3 是整個系統。虛線框內的 `MIMO_RX` 是我們要做的硬體, 從 FFT 的輸出開始。虛線框外不用做成硬體: TX 和通道由 Python 產生, 同步、去 CP、FFT 假設前面已經完成。線上的數字 4 代表 4 根天線, 72 是一個 y(k) 的 bit 數。
+Fig. 1-4 是整個系統。虛線框內的 `MIMO_RX` 是我們要做的硬體, 從 FFT 的輸出開始。虛線框外不用做成硬體: TX 和通道由 Python 產生, 同步、去 CP、FFT 假設前面已經完成。線上的數字 4 代表 4 根天線, 72 是一個 y(k) 的 bit 數。
 
-`MIMO_RX` 裡的顏色代表功能: 橘色處理 pilot, 每個 frame 算一次; 藍色從資料中解出 **x** 和 LLR; 綠色把 LLR 還原成 information bits。
+`MIMO_RX` 裡的顏色代表功能: 橘色處理 pilot, 每個 frame 算一次; 藍色從資料中解出 **x** 和 LLR; 綠色把 LLR 還原成 information bits; **紫色**是 memory。
 
 <div align="center">
 
-![Fig. 1-3](fig/system.svg)
+![Fig. 1-4](fig/system.svg)
 
-**Fig. 1-3** 系統架構
+**Fig. 1-4** 系統架構
 
 </div>
 
 收到 pilot 時:
 
-1. **CHE** (Channel Estimation) 用 pilot 算出每個 subcarrier 的 **H**。
-2. **QRD** 把 **H** 分解成 **Q** 和 **R**, 存起來給後面的資料用。
+1. `CHE` (Channel Estimation) 用 pilot 算出每個 subcarrier 的 **H**, 存進 **H memory**。
+2. `QRD` 把 **H** 分解成 **Q** 和 **R**, 存進 **QR memory**, 給後面的資料用。
 
 收到資料時:
 
-1. **y** 先乘上 **Q** 的共軛轉置 (**Q**<sup>H</sup>**y**), 讓後面的搜尋變簡單。
-2. **Best-First** 找出最可能的 **x**, **LLR** 算出每個 bit 有多可信。
-3. **Deinterleaver** 還原 bit 的順序, **LDPC Decoder** 更正錯誤, 輸出 information bits。
+1. `QHY` 把 **y** 乘上 **Q** 的共軛轉置 (**Q**<sup>H</sup>**y**), 讓後面的搜尋變簡單。
+2. `MIMO_DET` 用 Best-First 找出最可能的 **x**, `LLR` 算出每個 bit 有多可信。
+3. `DEINTER` 還原 bit 的順序, `LDPC_DEC` 更正錯誤, 輸出 information bits。
 
 每個模組的細節在後面的章節說明。
 
+### Two Lanes
+
+資料一直進來, 所以每個模組都必須在 4 µs 內做完一個 symbol 的工作, 不然會越積越多。`MIMO_DET` 和 `LDPC_DEC` 用 1.6 GHz 的 clock, 4 µs 是 6400 cycles。一個 symbol 有 244 筆 **y** 和 6 個 codeword (算法見 [Frame Format](#frame-format)), 所以一筆 **y** 只能用 6400 / 244 = 26.2 cycles, 一個 codeword 只能用 6400 / 6 = 1066 cycles。只有一份電路時都來不及:
+
+| 模組 | 只有一份時, 每筆可用的 cycles | 需要的 cycles |
+|---|:---:|:---:|
+| `MIMO_DET` | 26.2 | 最慢的 frame 平均 35.6 |
+| `LDPC_DEC` | 1066 | 最久 1651 |
+
+作法是把資料平均分給兩條相同的 **lane**。**偶數** subcarrier 走 lane 0, **奇數**走 lane 1。每條 lane 有自己的 y memory、`QHY`、FIFO、`MIMO_DET`、`LLR`、`DEINTER`、`LDPC_DEC` 和 QR memory。`CHE`、H memory 和 `QRD` 每個 frame 只用一次, 一份就夠, 兩條 lane 一起用。
+
+分成兩份之後, 每筆可用的時間變成 2 倍, 也就是 52.5 和 2133 cycles, 就夠用了。
+
+Subcarrier k 在 lane 裡的編號是 k / 2 (取整數)。例如 k = 37 是奇數, 走 lane 1, 編號是 18。反過來, lane 1 的編號 18 就是 k = 2 x 18 + 1 = 37。每條 lane 每個 symbol 處理前 **122 個**, 編號 0 到 121, 所以兩條共用 244 個 subcarrier。第 4 到 6 章都是講**一條 lane** 裡的模組, 那裡的 subcarrier 編號就是 lane 裡的編號。
+
+### Memory
+
+模組之間的 memory 都放在 `MIMO_RX`, 如下表。LLR memory 在 `DEINTER` 裡面, 所以 Fig. 1-4 沒有畫。
+
+| Memory | 為什麼需要 | 大小 | 說明 |
+|---|---|---:|---|
+| **H memory** | 一個 pilot symbol 只能算出 **H** 的一個 column, 要等 4 個都到齊 | 73440 bits | [2.2](02_che.md#hardware-architecture) |
+| **QR memory** | 每個 frame 只算一次, 要給 16 個資料 symbol 重複使用 | 110160 bits, 兩條 lane 各一半 | [3.2](03_qrd.md#hardware-architecture) |
+| **y memory** | FIFO 滿的時候, 還沒處理的 **y** 要有地方放 | 每條 lane 16 筆 x 72 bits = 1152 bits | [3.2](03_qrd.md#hardware-architecture) |
+| **FIFO** | `MIMO_DET` 每筆需要的時間不同, 後面的要先排隊 | 每條 lane 32 筆 x 87 bits = 2784 bits | [4.2](04_mimo_det.md#hardware-architecture) |
+| **LLR memory** | 要先存滿一個 symbol, 才能換順序讀出來 | 每條 lane 2 x 1944 個 x 5 bits = 19440 bits | [5.2](05_llr.md#architecture-of-deinter) |
+
+FIFO 的一筆是 `QHY` 的輸出 (80 bits) 和 subcarrier 編號 (7 bits)。**R** 不用放進 FIFO, 輪到這一筆時再從 QR memory 讀。FIFO 快滿時, `QHY` 先停下來, 還沒處理的 **y** 就留在 y memory。
+
+`LDPC_DEC` 內部的 memory 寫在[第 6 章](06_ldpc.md#memory)。
+
 ### Frame Format
 
-資料以 **frame** 為單位傳送。如 Fig. 1-4 所示, 一個 frame 有 4 個 pilot symbol 和 16 個資料 symbol **(待定)**, 共 80 µs。我們假設通道在一個 frame 內不變, 所以前面 4 個 pilot symbol 算出的 **H**, 可以用在後面 16 個資料 symbol。
+資料以 **frame** 為單位傳送。如 Fig. 1-5 所示, 一個 frame 有 4 個 pilot symbol 和 16 個資料 symbol **(待定)**, 共 80 µs。我們假設通道在一個 frame 內不變, 所以前面 4 個 pilot symbol 算出的 **H**, 可以用在後面 16 個資料 symbol。
 
 <div align="center">
 
-![Fig. 1-4](fig/frame.svg)
+![Fig. 1-5](fig/frame.svg)
 
-**Fig. 1-4** Frame 格式, 每格是一個 4 µs 的 OFDM symbol
+**Fig. 1-5** Frame 格式, 每格是一個 4 µs 的 OFDM symbol
 
 </div>
 
-16-PSK 有 16 種相位, 所以一個符號帶 4 bits (2 的 4 次方 = 16)。每個 subcarrier 上, 4 根 TX 天線各送一個符號, 所以一個資料 symbol 最多可以放:
+接著算一個資料 symbol 可以放多少 bits。兩個限制要一起考慮: subcarrier 的數量是固定的, 而 LDPC 的一個 **codeword** ([第 6 章](06_ldpc.md)的更正碼一次處理的單位) 固定是 648 bits, 不能只放一部分。
+
+| 步驟 | 計算 | 結果 |
+|:---:|---|---:|
+| 1 | 256 個 subcarrier, 扣掉不使用的 255 | 255 個 |
+| 2 | 每個 subcarrier 有 4 根天線, 每根一個符號, 每個符號 4 bits | 16 bits |
+| 3 | 一個 symbol 最多可以放 255 x 16 | 4080 bits |
+| 4 | 4080 / 648 = 6.3, 只能放整數個 codeword | **6 個** |
+| 5 | 兩條 lane 平分 | 每條 3 個 |
+| 6 | 一條 lane 的 bits, 3 x 648 | 1944 bits |
+| 7 | 1944 / 16 = 121.5, 不是整數, 要用 122 個 subcarrier | **每條 122 個** |
+| 8 | 兩條 lane 合計 | **244 個** |
+
+所以 subcarrier 0 到 243 放資料, 244 到 254 這 11 個空著, TX 在上面補 0。每條 lane 的 122 個 subcarrier 可以放 1952 bits, 比 1944 多 8 bits, 也補 0, 這 8 bits 在每條 lane 最後一個 subcarrier 的後半。檢查一下: 沒有用到的 bits 是 11 x 16 + 2 x 8 = 192, 剛好等於 4080 - 6 x 648。
+
+Codeword 裡不是每個 bit 都是真正的資料。**Code rate** 1/2 的意思是, 648 bits 之中有一半 (324 個) 是要傳的 **information bits**, 另一半是用來更正錯誤的檢查 bits。所以整個 frame 的資料速率是:
 
 ```math
-127\ \text{subcarriers} \times 4\ \text{antennas} \times 4\ \text{bits} = 2032\ \text{bits}
+R = \frac{16 \times 6 \times 324}{80\ \mu s} = 388.8\ \text{Mbps}
 ```
 
-LDPC 的一個 codeword 是 648 bits, 所以一個資料 symbol 放 **3 個 codeword** (1944 bits), 剩下的 88 bits 補 0。Code rate 是 1/2, 每個 codeword 有 324 個 information bits, 整個 frame 的資料速率是:
-
-```math
-R = \frac{16 \times 3 \times 324}{80\ \mu s} = 194.4\ \text{Mbps}
-```
+分母是整個 frame 的 80 µs, 包含 4 個 pilot symbol。Pilot 佔了 4 / 20 = 20% 的時間, 如果全部都是資料 symbol, 速率會是 486 Mbps。這就是量測通道的代價。
 
 ### Number Format
 
@@ -168,6 +283,15 @@ R = \frac{16 \times 3 \times 324}{80\ \mu s} = 194.4\ \text{Mbps}
 - **U1.6**: 沒有正負號 (unsigned), 1 個整數 bit, 6 個小數 bits, 共 **7 bits**。
 
 最小的間隔叫做 1 個 **LSB** (Least Significant Bit)。例如 S3.5 的 1 LSB 是 1/32。
+
+硬體裡存的其實是一個整數, 真正的值是這個整數乘上 1 LSB。以 S3.5 為例:
+
+| 想存的值 | 乘以 32 | 捨入成整數 | 存的 bits | 實際的值 | 誤差 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1.3 | 41.6 | 42 | `000101010` | 1.3125 | 0.4 LSB |
+| -1.3 | -41.6 | -42 | `111010110` | -1.3125 | 0.4 LSB |
+
+捨入到最近的整數, 誤差最多是 0.5 LSB。小數 bits 越多, 間隔越小, 誤差也越小, 但是加法器、乘法器和 memory 都會變大。決定位寬就是在這兩者之間取捨。
 
 模組之間的訊號使用下面的格式。複數的實部和虛部各用一個:
 
@@ -180,20 +304,20 @@ R = \frac{16 \times 3 \times 324}{80\ \mu s} = 194.4\ \text{Mbps}
 | **Q**<sup>H</sup>**y** | S3.6 | 10 | 1/64 | -8 ≤ v < 8 |
 | 最佳答案的距離 | U1.6 | 7 | 1/64 | 0 ≤ v < 2 |
 
-這些格式是用 Python 模擬決定的, 測試的方法和結果寫在各章的 Word Length: [`CHE`](02_che.md#word-length)、[`QRD` 和 `QHY`](03_qrd.md#word-length)、[`MIMO_DET`](04_mimo_det.md#word-length)。程式放在 `02_fxp`。
+這些格式是用 Python 模擬決定的, 測試的方法和結果寫在各章的 Word Length: [`CHE`](02_che.md#word-length)、[`QRD` 和 `QHY`](03_qrd.md#word-length)、[`MIMO_DET`](04_mimo_det.md#word-length)。程式放在 `02_fxp`。這個專案一開始的頻寬是 40 MHz, 各章的位寬模擬是在那時候做的。改成現在的 80 MHz 之後, 每個 subcarrier 的訊號特性相同, 所以沿用這些格式, 並用整個系統重新確認過 ([第 6 章](06_ldpc.md#64-specifications))。
 
-輸出的值超出範圍時要**飽和** (saturate), 也就是輸出範圍內最接近的值, 不能讓高位的 bit 直接消失。
+輸出的值超出範圍時要**飽和** (saturate), 也就是輸出範圍內最接近的值, 不能讓高位的 bit 直接消失。例如 S3.5 要存 9.0, 飽和之後是 7.97 (255 / 32), 還算接近。如果只是把高位丟掉, 9 個 bit 會被看成 **-7.0**, 連正負號都錯。
 
 這些範圍的前提是, 每根 TX 天線的資料符號能量是 1, **H** 每個值的平均能量也是 1。我們假設前面的電路已經把訊號調整到這個大小。
 
-**Port 的寫法**: 複數分成 `_re` (實部) 和 `_im` (虛部) 兩個 port, 多個值用 SystemVerilog 的 array。例如 4 根天線的 **y** 是:
+**Port 的寫法**: 複數分成 `_re` (實部) 和 `_im` (虛部) 兩個 port。表格的 `in_y_re [0:3]`、9 x 4, 代表 4 個 9-bit 的值。RTL 用 Verilog 寫, port 不能是 array, 所以多個值接成一條 bus, index 0 放在最低的 bits:
 
-```systemverilog
-input signed [8:0] in_y_re [0:3],
-input signed [8:0] in_y_im [0:3],
+```verilog
+input [35:0] in_y_re, // in_y_re [i] = in_y_re[9*i +: 9]
+input [35:0] in_y_im,
 ```
 
-表格的 Bit width 寫成 9 x 4, 代表 4 個 9-bit 的值。內文和圖中把 `in_y_re` 和 `in_y_im` 合稱 `in_y`, 其他訊號也一樣。
+有兩個 index 的 port 也一樣, 例如 4x4 的 `in_qh_re [r][c]` 是 `in_qh_re[9*(4*r + c) +: 9]`。內文和圖中把 `in_y_re` 和 `in_y_im` 合稱 `in_y`, 其他訊號也一樣。
 
 ### Allowed Error
 
@@ -210,73 +334,88 @@ RTL 的輸出不用和 Python 每個 bit 都相同, 只要誤差在規定以內,
 - **最大誤差**: 所有輸出中, 誤差絕對值最大的一個。
 - **平均誤差**: 所有輸出的誤差絕對值的平均。
 
-只做最後的捨入, 最大誤差就有 0.5 LSB, 平均 0.25 LSB, 其餘是留給模組內部計算的空間。測試資料用 SNR = 16 dB, 至少 30000 個 subcarrier **(待定)**。
+就算內部的計算完全正確, 輸出時還是要捨入一次。這一次捨入的誤差平均分布在 0 到 0.5 LSB 之間, 所以最大是 0.5 LSB, 平均是 0.25 LSB。規定的上限比這個大, 其餘是留給模組內部計算的空間。測試資料用 SNR = 16 dB, 至少 30000 個 subcarrier **(待定)**。
 
 ### Input
 
 每個 frame 開始時, `in_start` 會和第一個 y(0) 同時拉高一個 cycle。硬體從這裡開始數 symbol: 第 0 到 3 個是 pilot, 第 4 到 19 個是資料。
 
-`in_valid` 為 high 時, 硬體每個 cycle 從 `in_y` 收到一個 y(k), 裡面有 4 根天線的值, `in_k` 是它的 subcarrier 編號。每個 symbol 從 y(0) 依序送到 y(127), 共 128 個。其中 y(127) 會送進來, 但是不使用 (原因見 1.1 的 Pilot)。
+`in_valid` 為 high 時, 硬體從 `in_y` 收到一個 y(k), 裡面有 4 根天線的值, `in_k` 是它的 subcarrier 編號。每個 symbol 從 y(0) 依序送到 y(255), 共 256 個。其中 y(255) 會送進來, 但是不使用 (原因見 1.1 的 Pilot)。
+
+FFT 每 12.5 ns 收進一個 sample, 所以輸出也不會比這個更快。輸入用 400 MHz 的 clock, 12.5 ns 是 **5 cycles**, 所以相鄰兩筆 `in_valid` 至少隔 5 cycles。一個 symbol 是 4 µs = 1600 cycles, 而 256 x 5 = 1280 cycles, 多出來的 320 cycles 就是 CP 的時間, 這段時間沒有新的資料。
 
 天線的訊號會一直進來, 硬體**沒有辦法叫 FFT 停下來等**。如果來不及處理, 資料就會遺失。
 
 ### Output
 
-輸出 LDPC 解碼後的 information bits, 介面在[第 6 章](06_ldpc.md)定義。
+輸出 LDPC 解碼後的 information bits。兩條 lane 各有一組輸出, 每組就是那條 lane 的 `LDPC_DEC` 的輸出, 詳細的規則在[第 6 章](06_ldpc.md)。
+
+一個 codeword 有 324 個 information bits, 每個 cycle 輸出 27 個, 所以要連續 12 個 cycle。`out_ok` 告訴後面的電路, 這個 codeword 的檢查式有沒有全部成立。沒有成立時, 裡面一定還有錯誤的 bit, 通常會要求對方重傳。
 
 ## 1.3 I/O Specification
 
 | Signal name | Direction | Bit width | Definition |
 |---|---|:---:|---|
-| `clk` | input | 1 | Clock. |
+| `clk` | input | 1 | 400 MHz clock, 給所有的 `in_` 使用. |
+| `clk_2x` | input | 1 | 800 MHz clock. |
+| `clk_4x` | input | 1 | 1.6 GHz clock, 給所有的 `out_` 使用. |
 | `rst_n` | input | 1 | Asynchronous active-low reset. |
-| `in_start` **(待定)** | input | 1 | 每個 frame 的第一個 y(0) 為 high. |
+| `in_start` | input | 1 | 每個 frame 的第一個 y(0) 為 high. |
 | `in_valid` | input | 1 | `in_k` 和 `in_y` 有效時為 high. |
-| `in_k` | input | 7 | Subcarrier 編號, 範圍 [0, 127]. |
+| `in_k` | input | 8 | Subcarrier 編號, 範圍 [0, 255]. |
 | `in_y_re [0:3]` | input | 9 x 4 | y(k) 的實部, index 是 RX 天線編號, S3.5. |
 | `in_y_im [0:3]` | input | 9 x 4 | y(k) 的虛部, S3.5. |
+| `in_margin` | input | 7 | 2σ², U1.6, 見[第 4 章](04_mimo_det.md#second-distance). |
+| `in_inv_n0` | input | 5 | 1 / σ², U5.0, 見[第 5 章](05_llr.md#llr-calculation). |
+| `out_valid [0:1]` | output | 1 x 2 | 同一條 lane 的其他 output 有效時為 high。Index 是 lane 編號, 下面三個也一樣. |
+| `out_cw [0:1]` | output | 2 x 2 | Codeword 在 lane 裡的編號, 範圍 [0, 2]. |
+| `out_bits [0:1]` | output | 27 x 2 | Information bits, 一個 codeword 分 12 次輸出. |
+| `out_ok [0:1]` | output | 1 x 2 | 這個 codeword 的檢查式全部成立時為 high. |
 
 ## 1.4 Specifications
 
-1. Top module name: `MIMO_RX` **(待定)**。
+1. Top module name: `MIMO_RX`。
 2. Reset 是 **asynchronous**、**active-low**。Reset 後所有輸出都要是 **0**。
 3. `in_start` 只在每個 frame 的第一個 y(0) 為 high, 長度 **1 cycle**, 此時 `in_valid` 也是 high。
 4. `in_valid` 為 low 時, `in_k` 和 `in_y` 是 **unknown**, 不能使用。
-5. 每個 symbol 的 `in_valid` 總共 high **128 cycles**, `in_k` 依序從 0 到 127。
-6. 這 128 個 cycle **不一定連續**, 中間可能有空檔, 但一定會在下一個 symbol 開始前送完。
-7. `in_k` = **127** 的 `in_y` 不能影響輸出結果。
+5. 每個 symbol 的 `in_valid` 總共 high **256 cycles**, `in_k` 依序從 0 到 255。
+6. 相鄰兩筆 `in_valid` 至少隔 **5 cycles**, 也可能隔更久, 但是 256 筆一定會在下一個 symbol 開始前送完。
+7. `in_k` = **255** 的 `in_y` 不能影響輸出結果。
 8. 相鄰兩個 symbol 的 y(0) 間隔 **4 µs**, frame 和 frame 之間也一樣, 沒有額外的空檔。
 9. 沒有 `in_ready` 訊號。硬體平均每 **4 µs** 要處理完一個 symbol, 連續輸入多個 frame 時**不能遺失資料**。
+10. `in_margin` 和 `in_inv_n0` 只在每個 frame 的第一個**資料** y(0) 有效, 硬體在那個 cycle 記下來, 用在整個 frame。其他時候是 **unknown**。
+11. 三個 clock 由同一個來源產生, `clk` 的 rising edge 要和另外兩個的 rising edge 對齊。
+12. 輸出的順序和時間見 [6.4](06_ldpc.md#64-specifications), 兩條 lane 各自照 `LDPC_DEC` 的規則輸出, 不會互相等。
 
 ## 1.5 Block Diagram
 
 <div align="center">
 
-![Fig. 1-5](fig/block.svg)
+![Fig. 1-6](fig/block.svg)
 
-**Fig. 1-5** 測試環境
+**Fig. 1-6** 測試環境
 
 </div>
 
 ## 1.6 Sample Waveform
 
-**Input waveform**: 一個 frame 的開頭, 128 個 y 連續輸入。斜線代表 unknown, 灰字的 127 不使用。
+**Input waveform**: 一個 frame 的開頭, FFT 用最快的速度送, 每 5 cycles 一筆。斜線代表 unknown, 灰字的 255 不使用。
 
 <div align="center">
 
-![Fig. 1-6](fig/input_wave.svg)
+![Fig. 1-7](fig/input_wave.svg)
 
-**Fig. 1-6** 連續輸入
+**Fig. 1-7** 每 5 cycles 一筆的輸入
 
 </div>
 
-**Input waveform (有空檔)**: FFT 送得比較慢時, `in_valid` 會斷斷續續, 硬體也要能正確接收 (規則 6)。
+**Input waveform (有空檔)**: 兩筆之間也可能隔超過 5 cycles, 硬體也要能正確接收 (規則 6)。
 
 <div align="center">
 
-![Fig. 1-7](fig/input_wave_gap.svg)
+![Fig. 1-8](fig/input_wave_gap.svg)
 
-**Fig. 1-7** 中間有空檔的輸入
+**Fig. 1-8** 間隔不固定的輸入
 
 </div>
 
@@ -286,12 +425,10 @@ RTL 的輸出不用和 Python 每個 bit 都相同, 只要誤差在規定以內,
 
 | 項目 | 目前的建議 | 說明 |
 |---|---|---|
-| `in_start` | 加 | 沒有它, 硬體不知道現在是 pilot 還是資料 |
 | 資料 symbol 數 | 16 | 越多速率越高, 但通道會隨時間改變, 太長 **H** 會過期 |
 | 測試資料的數量 | 至少 30000 個 subcarrier | 太少的話, 平均誤差會不穩定 |
-| 雜訊的能量 σ² | 加兩個 input: `in_margin` 和 `in_inv_n0` | [第 4 章](04_mimo_det.md#second-distance)和[第 5 章](05_llr.md#llr-calculation)要用, 先假設由外部提供 |
-| 輸入端的 clock | 375 MHz | Core clock 1.5 GHz 除以 4, 做時間預算時決定 |
-| Top module name | `MIMO_RX` | 寫 RTL 前決定 |
+| 雜訊的能量 σ² | `in_margin` 和 `in_inv_n0` 由外部提供 | 之後也可以在硬體裡用 pilot 估計 |
+| Clock | 400、800 和 1600 MHz | 400 MHz 是取樣速度 80 MHz 的 5 倍, 三個 clock 由同一個來源產生。還沒有合成 |
 
 ---
 

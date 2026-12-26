@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470">
+ <style>polyline,rect,polygon,circle,path{stroke-width:1.8;stroke-linejoin:miter}polyline,path,.n{fill:none}text{font-family:CMS,'Segoe UI',Arial,sans-serif}.M{font-family:CMM,'Times New Roman',serif}.B{font-family:CMB,'Times New Roman',serif}.R{font-family:CMR,'Times New Roman',serif}.M,.B{font-size:1.1em}.k{stroke:#1f2328}.kt{fill:#1f2328}.g{stroke:#77818c}.gt{fill:#77818c}.w{stroke:#4d5661}.wt{fill:#4d5661}.s0{stroke:#1f6fc4}.s0t{fill:#1f6fc4}.s1{stroke:#d9660a}.s1t{fill:#d9660a}.s2{stroke:#2b8a3e}.s2t{fill:#2b8a3e}.s3{stroke:#9a3fa8}.s3t{fill:#9a3fa8}.fy{fill:#e3e6ea}.fo{fill:#fbd3a4}.fb{fill:#bcd6f2}.fg{fill:#c3e2b8}@media(prefers-color-scheme:dark){.k{stroke:#e6edf3}.kt{fill:#e6edf3}.g{stroke:#8b949e}.gt{fill:#8b949e}.w{stroke:#b4bdc7}.wt{fill:#b4bdc7}.s0{stroke:#6cb6ff}.s0t{fill:#6cb6ff}.s1{stroke:#f5a04c}.s1t{fill:#f5a04c}.s2{stroke:#6fd07f}.s2t{fill:#6fd07f}.s3{stroke:#d894e0}.s3t{fill:#d894e0}.fy{fill:#32383f}.fo{fill:#7d4a14}.fb{fill:#1d4c7c}.fg{fill:#2e5e2b}}</style>
+ <style>@font-face{font-family:CMS;src:url(data:font/woff;base64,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)}</style>
+ <defs><pattern id="x" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="g" x1="0" y1="0" x2="0" y2="6" stroke-width="1.4" stroke-opacity="0.6"/></pattern></defs>
+ <text class="gt" x="56" y="83" font-size="13" text-anchor="end">0</text>
+ <rect class="g fb" x="70" y="64" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="85.5" y="83" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fb" x="194" y="64" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="209.5" y="83" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fb" x="225" y="64" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="240.5" y="83" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fb" x="318" y="64" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="333.5" y="83" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fb" x="411" y="64" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="426.5" y="83" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fo" x="442" y="64" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="457.5" y="83" font-size="13" text-anchor="middle">1</text>
+ <rect class="g fo" x="473" y="64" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="488.5" y="83" font-size="13" text-anchor="middle">0</text>
+ <text class="gt" x="56" y="111" font-size="13" text-anchor="end">1</text>
+ <rect class="g fb" x="70" y="92" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="85.5" y="111" font-size="13" text-anchor="middle">22</text>
+ <rect class="g fb" x="101" y="92" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="116.5" y="111" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fb" x="194" y="92" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="209.5" y="111" font-size="13" text-anchor="middle">17</text>
+ <rect class="g fb" x="256" y="92" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="271.5" y="111" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fb" x="287" y="92" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="302.5" y="111" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fb" x="318" y="92" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="333.5" y="111" font-size="13" text-anchor="middle">12</text>
+ <rect class="g fo" x="473" y="92" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="488.5" y="111" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fo" x="504" y="92" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="519.5" y="111" font-size="13" text-anchor="middle">0</text>
+ <text class="gt" x="56" y="139" font-size="13" text-anchor="end">2</text>
+ <rect class="g fb" x="70" y="120" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="85.5" y="139" font-size="13" text-anchor="middle">6</text>
+ <rect class="g fb" x="132" y="120" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="147.5" y="139" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fb" x="194" y="120" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="209.5" y="139" font-size="13" text-anchor="middle">10</text>
+ <rect class="g fb" x="318" y="120" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="333.5" y="139" font-size="13" text-anchor="middle">24</text>
+ <rect class="g fb" x="380" y="120" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="395.5" y="139" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fo" x="504" y="120" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="519.5" y="139" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fo" x="535" y="120" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="550.5" y="139" font-size="13" text-anchor="middle">0</text>
+ <text class="gt" x="56" y="167" font-size="13" text-anchor="end">3</text>
+ <rect class="g fb" x="70" y="148" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="85.5" y="167" font-size="13" text-anchor="middle">2</text>
+ <rect class="g fb" x="163" y="148" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="178.5" y="167" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fb" x="194" y="148" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="209.5" y="167" font-size="13" text-anchor="middle">20</text>
+ <rect class="g fb" x="318" y="148" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="333.5" y="167" font-size="13" text-anchor="middle">25</text>
+ <rect class="g fb" x="349" y="148" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="364.5" y="167" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fo" x="535" y="148" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="550.5" y="167" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fo" x="566" y="148" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="581.5" y="167" font-size="13" text-anchor="middle">0</text>
+ <text class="gt" x="56" y="195" font-size="13" text-anchor="end">4</text>
+ <rect class="g fb" x="70" y="176" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="85.5" y="195" font-size="13" text-anchor="middle">23</text>
+ <rect class="g fb" x="194" y="176" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="209.5" y="195" font-size="13" text-anchor="middle">3</text>
+ <rect class="g fb" x="318" y="176" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="333.5" y="195" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fb" x="380" y="176" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="395.5" y="195" font-size="13" text-anchor="middle">9</text>
+ <rect class="g fb" x="411" y="176" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="426.5" y="195" font-size="13" text-anchor="middle">11</text>
+ <rect class="g fo" x="566" y="176" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="581.5" y="195" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fo" x="597" y="176" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="612.5" y="195" font-size="13" text-anchor="middle">0</text>
+ <text class="gt" x="56" y="223" font-size="13" text-anchor="end">5</text>
+ <rect class="g fb" x="70" y="204" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="85.5" y="223" font-size="13" text-anchor="middle">24</text>
+ <rect class="g fb" x="132" y="204" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="147.5" y="223" font-size="13" text-anchor="middle">23</text>
+ <rect class="g fb" x="163" y="204" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="178.5" y="223" font-size="13" text-anchor="middle">1</text>
+ <rect class="g fb" x="194" y="204" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="209.5" y="223" font-size="13" text-anchor="middle">17</text>
+ <rect class="g fb" x="256" y="204" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="271.5" y="223" font-size="13" text-anchor="middle">3</text>
+ <rect class="g fb" x="318" y="204" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="333.5" y="223" font-size="13" text-anchor="middle">10</text>
+ <rect class="g fo" x="597" y="204" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="612.5" y="223" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fo" x="628" y="204" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="643.5" y="223" font-size="13" text-anchor="middle">0</text>
+ <text class="gt" x="56" y="251" font-size="13" text-anchor="end">6</text>
+ <rect class="g fb" x="70" y="232" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="85.5" y="251" font-size="13" text-anchor="middle">25</text>
+ <rect class="g fb" x="194" y="232" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="209.5" y="251" font-size="13" text-anchor="middle">8</text>
+ <rect class="g fb" x="318" y="232" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="333.5" y="251" font-size="13" text-anchor="middle">7</text>
+ <rect class="g fb" x="349" y="232" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="364.5" y="251" font-size="13" text-anchor="middle">18</text>
+ <rect class="g fo" x="442" y="232" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="457.5" y="251" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fo" x="628" y="232" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="643.5" y="251" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fo" x="659" y="232" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="674.5" y="251" font-size="13" text-anchor="middle">0</text>
+ <text class="gt" x="56" y="279" font-size="13" text-anchor="end">7</text>
+ <rect class="g fb" x="70" y="260" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="85.5" y="279" font-size="13" text-anchor="middle">13</text>
+ <rect class="g fb" x="101" y="260" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="116.5" y="279" font-size="13" text-anchor="middle">24</text>
+ <rect class="g fb" x="194" y="260" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="209.5" y="279" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fb" x="256" y="260" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="271.5" y="279" font-size="13" text-anchor="middle">8</text>
+ <rect class="g fb" x="318" y="260" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="333.5" y="279" font-size="13" text-anchor="middle">6</text>
+ <rect class="g fo" x="659" y="260" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="674.5" y="279" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fo" x="690" y="260" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="705.5" y="279" font-size="13" text-anchor="middle">0</text>
+ <text class="gt" x="56" y="307" font-size="13" text-anchor="end">8</text>
+ <rect class="g fb" x="70" y="288" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="85.5" y="307" font-size="13" text-anchor="middle">7</text>
+ <rect class="g fb" x="101" y="288" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="116.5" y="307" font-size="13" text-anchor="middle">20</text>
+ <rect class="g fb" x="163" y="288" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="178.5" y="307" font-size="13" text-anchor="middle">16</text>
+ <rect class="g fb" x="194" y="288" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="209.5" y="307" font-size="13" text-anchor="middle">22</text>
+ <rect class="g fb" x="225" y="288" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="240.5" y="307" font-size="13" text-anchor="middle">10</text>
+ <rect class="g fb" x="318" y="288" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="333.5" y="307" font-size="13" text-anchor="middle">23</text>
+ <rect class="g fo" x="690" y="288" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="705.5" y="307" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fo" x="721" y="288" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="736.5" y="307" font-size="13" text-anchor="middle">0</text>
+ <text class="gt" x="56" y="335" font-size="13" text-anchor="end">9</text>
+ <rect class="g fb" x="70" y="316" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="85.5" y="335" font-size="13" text-anchor="middle">11</text>
+ <rect class="g fb" x="194" y="316" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="209.5" y="335" font-size="13" text-anchor="middle">19</text>
+ <rect class="g fb" x="318" y="316" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="333.5" y="335" font-size="13" text-anchor="middle">13</text>
+ <rect class="g fb" x="380" y="316" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="395.5" y="335" font-size="13" text-anchor="middle">3</text>
+ <rect class="g fb" x="411" y="316" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="426.5" y="335" font-size="13" text-anchor="middle">17</text>
+ <rect class="g fo" x="721" y="316" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="736.5" y="335" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fo" x="752" y="316" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="767.5" y="335" font-size="13" text-anchor="middle">0</text>
+ <text class="gt" x="56" y="363" font-size="13" text-anchor="end">10</text>
+ <rect class="g fb" x="70" y="344" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="85.5" y="363" font-size="13" text-anchor="middle">25</text>
+ <rect class="g fb" x="132" y="344" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="147.5" y="363" font-size="13" text-anchor="middle">8</text>
+ <rect class="g fb" x="194" y="344" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="209.5" y="363" font-size="13" text-anchor="middle">23</text>
+ <rect class="g fb" x="225" y="344" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="240.5" y="363" font-size="13" text-anchor="middle">18</text>
+ <rect class="g fb" x="287" y="344" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="302.5" y="363" font-size="13" text-anchor="middle">14</text>
+ <rect class="g fb" x="318" y="344" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="333.5" y="363" font-size="13" text-anchor="middle">9</text>
+ <rect class="g fo" x="752" y="344" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="767.5" y="363" font-size="13" text-anchor="middle">0</text>
+ <rect class="g fo" x="783" y="344" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="798.5" y="363" font-size="13" text-anchor="middle">0</text>
+ <text class="gt" x="56" y="391" font-size="13" text-anchor="end">11</text>
+ <rect class="g fb" x="70" y="372" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="85.5" y="391" font-size="13" text-anchor="middle">3</text>
+ <rect class="g fb" x="194" y="372" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="209.5" y="391" font-size="13" text-anchor="middle">16</text>
+ <rect class="g fb" x="287" y="372" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="302.5" y="391" font-size="13" text-anchor="middle">2</text>
+ <rect class="g fb" x="318" y="372" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="333.5" y="391" font-size="13" text-anchor="middle">25</text>
+ <rect class="g fb" x="349" y="372" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="364.5" y="391" font-size="13" text-anchor="middle">5</text>
+ <rect class="g fo" x="442" y="372" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="457.5" y="391" font-size="13" text-anchor="middle">1</text>
+ <rect class="g fo" x="783" y="372" width="31" height="28" style="stroke-width:1"/>
+ <text class="kt" x="798.5" y="391" font-size="13" text-anchor="middle">0</text>
+ <text class="gt" x="85.5" y="56" font-size="12.5" text-anchor="middle">0</text>
+ <text class="gt" x="116.5" y="56" font-size="12.5" text-anchor="middle">1</text>
+ <text class="gt" x="147.5" y="56" font-size="12.5" text-anchor="middle">2</text>
+ <text class="gt" x="178.5" y="56" font-size="12.5" text-anchor="middle">3</text>
+ <text class="gt" x="209.5" y="56" font-size="12.5" text-anchor="middle">4</text>
+ <text class="gt" x="240.5" y="56" font-size="12.5" text-anchor="middle">5</text>
+ <text class="gt" x="271.5" y="56" font-size="12.5" text-anchor="middle">6</text>
+ <text class="gt" x="302.5" y="56" font-size="12.5" text-anchor="middle">7</text>
+ <text class="gt" x="333.5" y="56" font-size="12.5" text-anchor="middle">8</text>
+ <text class="gt" x="364.5" y="56" font-size="12.5" text-anchor="middle">9</text>
+ <text class="gt" x="395.5" y="56" font-size="12.5" text-anchor="middle">10</text>
+ <text class="gt" x="426.5" y="56" font-size="12.5" text-anchor="middle">11</text>
+ <text class="gt" x="457.5" y="56" font-size="12.5" text-anchor="middle">12</text>
+ <text class="gt" x="488.5" y="56" font-size="12.5" text-anchor="middle">13</text>
+ <text class="gt" x="519.5" y="56" font-size="12.5" text-anchor="middle">14</text>
+ <text class="gt" x="550.5" y="56" font-size="12.5" text-anchor="middle">15</text>
+ <text class="gt" x="581.5" y="56" font-size="12.5" text-anchor="middle">16</text>
+ <text class="gt" x="612.5" y="56" font-size="12.5" text-anchor="middle">17</text>
+ <text class="gt" x="643.5" y="56" font-size="12.5" text-anchor="middle">18</text>
+ <text class="gt" x="674.5" y="56" font-size="12.5" text-anchor="middle">19</text>
+ <text class="gt" x="705.5" y="56" font-size="12.5" text-anchor="middle">20</text>
+ <text class="gt" x="736.5" y="56" font-size="12.5" text-anchor="middle">21</text>
+ <text class="gt" x="767.5" y="56" font-size="12.5" text-anchor="middle">22</text>
+ <text class="gt" x="798.5" y="56" font-size="12.5" text-anchor="middle">23</text>
+ <rect class="k n" x="70" y="64" width="744" height="336" style="stroke-width:2"/>
+ <polyline class="k" points="442,64 442,400" style="stroke-width:2"/>
+ <text class="kt" x="256" y="26" font-size="15" text-anchor="middle">Information bits (column 0 to 11)</text>
+ <text class="kt" x="628" y="26" font-size="15" text-anchor="middle">Parity bits (column 12 to 23)</text>
+ <text class="gt" x="24" y="232" font-size="14" text-anchor="middle" transform="rotate(-90 24 232)">Layer</text>
+ <text class="gt" x="442" y="436" font-size="14" text-anchor="middle">One square = 27 x 27 bits, the number is the shift. An empty square is all 0.</text>
+</svg>
