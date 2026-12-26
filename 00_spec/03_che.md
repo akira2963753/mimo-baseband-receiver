@@ -291,11 +291,15 @@ H memory 使用 **single-port** SRAM。以 400 MHz 計算, `QRD` 每 8 cycles �
 
 ### Input
 
-輸入訊號與 [2.8](02_architecture.md#28-top-module-interface) 相同, 另有 `in_tx` 表示目前的 pilot symbol 編號, 也就是傳送 pilot 的 TX 天線編號。`in_tx` 由 [Fig. 2-1](02_architecture.md#21-system-flow) 的 symbol counter 產生。資料 symbol 不輸入 `CHE`。
+輸入訊號與 [2.8](02_architecture.md#28-top-module-interface) 相同, 另有 `in_tx` 表示目前的 pilot symbol 編號 (範圍 0 到 3), 也就是傳送 pilot 的 TX 天線編號, 由 [Fig. 2-1](02_architecture.md#21-system-flow) 的 symbol counter 產生。`CHE` 只接收每個 frame 前 4 個 **pilot symbol**, 資料 symbol 不輸入 `CHE`。
+
+每個 pilot symbol 透過 `in_valid` 依序輸入 **256 筆** **y**(k) (`in_k` = 0 到 255, 每筆包含 4 根 RX 天線的複數值), 相鄰兩筆 `in_valid` **至少間隔 5 cycles** (不是每個 cycle 輸入一筆)。其中只有 **128 個偶數 subcarrier** (`in_k` = 0, 2, ..., 254) 帶有有效 pilot; 所有奇數 `in_k` (包含 255) 直接忽略, 不進入運算。
 
 ### Output
 
-每個 pilot symbol 輸出 255 筆, `out_k` 依序為 0 到 254, 相鄰兩筆至少間隔 4 cycles。`out_h` 是 **H**(k) 第 `out_tx` 個 column 的 4 個值。
+每個 pilot symbol 的 128 個有效 pilot 經由除 pilot、平滑與線性內插後, 輸出 **255 筆** (`out_k` 依序為 0 到 254), 相鄰兩筆 `out_valid` **至少間隔 4 cycles**。`k` = 255 右側沒有 pilot 無法內插, 因此不輸出。每筆 `out_h` 包含 4 根 RX 天線的值, 即 **H**(k) 的第 `out_tx` 個 column。
+
+4 個 pilot symbol 合計輸入 4 x 256 = 1024 筆 (含 512 個有效 pilot), 輸出 4 x 255 = 1020 個 column, 存入外部 H memory 後湊齊 **255 個完整的 4x4 矩陣** **H**(0) 到 **H**(254)。
 
 平滑和內插都使用右側的 pilot, 例如 h(5) 需要 g(8), 因此輸出晚於輸入。最後的 h(253) 和 h(254) 之後沒有新的 pilot, 由 `Control` 在輸入 k = 254 的 8 cycles 之後再執行一輪運算, 完成輸出。
 

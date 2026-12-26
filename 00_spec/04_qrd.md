@@ -179,6 +179,18 @@ CORDIC 有兩種模式, 如 Fig. 4-3 所示:
 
 以 round 1 的一個 PE 為例: column 0 在該列是 0, 不受旋轉影響; column 1 以 vectoring 模式決定方向; column 2、3 和 **I** 的 4 個 column 使用記錄的方向旋轉。下一個矩陣的 column 1 到達時, 更新為新的方向。
 
+Fig. 4-5 以一個矩陣為例, 顯示 8 個 column 通過 16 個 PE 的過程。A 到 D 是 **H** 的 4 個 column, W 到 Z 是 **I** 的 4 個 column, 字母後的數字是列編號, 例如 B2 是 column 1 在 Row 2 的值。PE 下方的文字是目前的模式和角度。
+
+<div align="center">
+
+![Fig. 4-5](fig/qrd_array.webp)
+
+**Fig. 4-5** 一個矩陣通過 systolic array 的過程
+
+</div>
+
+動畫的一個 step 代表資料通過一個 PE, 且每個 step 輸入一個 column。實際的 PE 需要 9 cycles, 每 2 cycles 輸入一個 column, 因此同一個 PE 內同時有多個 column 位於不同的 pipeline 級。[09_html/QRD.html](../09_html/QRD.html) 是相同動畫的互動版本, 下載後以瀏覽器開啟, 可以暫停、逐步播放, 或只顯示一個 column 的路徑。
+
 **Throughput**: Make zero 先處理實部, 再處理虛部, 因此每 2 cycles 輸入一個 column, 一個矩陣需要 8 x 2 = **16 cycles**。
 
 **Clock**: `QRD` 使用 **800 MHz**, 其 2 cycles 等於 400 MHz 的 1 cycle。H memory 和 QR memory 使用 400 MHz, 每個 cycle 存取一格, 與 `QRD` 的速度一致。
@@ -271,13 +283,13 @@ CORDIC 有兩種模式, 如 Fig. 4-3 所示:
 \text{noise} = \text{average of } \left| \tilde{\mathbf{y}} - \mathbf{R}\mathbf{x} \right|^2
 ```
 
-這個值增加的 dB 數等於所需 SNR 增加的 dB 數, 因此作為比較位寬的指標。方法與 [3.2](03_che.md#word-length) 相同: 整數 bits 固定, 每次只捨入一個訊號, SNR 是 16 dB。上限訂為 0.05 dB, 輸入的 **H** 採用已選定的 S2.6。結果如 Fig. 4-5 所示。
+這個值增加的 dB 數等於所需 SNR 增加的 dB 數, 因此作為比較位寬的指標。方法與 [3.2](03_che.md#word-length) 相同: 整數 bits 固定, 每次只捨入一個訊號, SNR 是 16 dB。上限訂為 0.05 dB, 輸入的 **H** 採用已選定的 S2.6。結果如 Fig. 4-6 所示。
 
 <div align="center">
 
-![Fig. 4-5](fig/qrd_width.svg)
+![Fig. 4-6](fig/qrd_width.svg)
 
-**Fig. 4-5** QRD 和 QHY 的位寬和雜訊
+**Fig. 4-6** QRD 和 QHY 的位寬和雜訊
 
 </div>
 
@@ -373,23 +385,23 @@ CORDIC 有兩種模式, 如 Fig. 4-3 所示:
 
 ## 4.7 Sample Waveform
 
-`QRD` 的輸入和輸出如 Fig. 4-6 所示。斜線代表 unknown, c0 到 c3 是 **H** 的 column, r0 到 r3 是 **R** 的 column, q0 到 q3 是 **Q**<sup>H</sup> 的 column。
+`QRD` 的輸入和輸出如 Fig. 4-7 所示。斜線代表 unknown, c0 到 c3 是 **H** 的 column, r0 到 r3 是 **R** 的 column, q0 到 q3 是 **Q**<sup>H</sup> 的 column。
 
 <div align="center">
 
-![Fig. 4-6](fig/qrd_wave.svg)
+![Fig. 4-7](fig/qrd_wave.svg)
 
-**Fig. 4-6** QRD 的輸入和輸出
+**Fig. 4-7** QRD 的輸入和輸出
 
 </div>
 
-`QHY` 的輸入和輸出如 Fig. 4-7 所示。q0 到 q3 是 **Q**<sup>H</sup> 的 column, v0 和 v1 是第 0 和第 1 筆的 **y**, a0 是第 0 筆的結果。
+`QHY` 的輸入和輸出如 Fig. 4-8 所示。q0 到 q3 是 **Q**<sup>H</sup> 的 column, v0 和 v1 是第 0 和第 1 筆的 **y**, a0 是第 0 筆的結果。
 
 <div align="center">
 
-![Fig. 4-7](fig/qhy_wave.svg)
+![Fig. 4-8](fig/qhy_wave.svg)
 
-**Fig. 4-7** QHY 的輸入和輸出
+**Fig. 4-8** QHY 的輸入和輸出
 
 </div>
 
