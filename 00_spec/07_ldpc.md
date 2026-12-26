@@ -118,7 +118,9 @@ Iteration 的上限是錯誤率和運算時間之間的取捨。SNR = 15 dB 時,
 總和需要 648 x 8 = 5184 bits。儲存所有訊息需要 2376 x 6 = 14256 bits, 但是同一條檢查式的訊息只有兩種絕對值, 因此每條檢查式只需要儲存 21 bits: 最小值和第二小的值 (各 5 bits)、最小值的位置 (3 bits) 和 8 個正負號。324 條共 6804 bits, 少於原本的一半。
 
 - **總和**存入 register: 每個 cycle 需要同時讀寫, 檢查時需要同時讀取 648 個正負號。
-- **訊息**存入 SRAM: 一格儲存一個 layer, 27 x 21 = 567 bits。每個 layer 在一次 iteration 中讀寫各一次, 且不在同一個 cycle, 因此使用 single-port SRAM, 由 6 塊 16 x 96 bits 並排組成。
+- **訊息**存入 register: 共 12 格, 一格儲存一個 layer, 27 x 21 = 567 bits。每個 layer 在一次 iteration 中讀寫各一次, 且不在同一個 cycle, 因此 single-port SRAM 也能提供足夠的存取次數。但是這個容量的 SRAM 無法在 1.6 GHz 下運作, 而且只有 12 格時, SRAM 的面積也大於 register, 因此採用 register。
+
+訊息的讀取分為 2 cycles, 以縮短每個 cycle 的電路: 第一個 cycle 將 layer 編號轉換為 12 bits 的 one-hot (只有對應該 layer 的 bit 是 1), 第二個 cycle 以此從 12 格中選出一格。第一次 iteration 沒有上一次的訊息, 因此以 0 代替讀出的值。
 
 ### Hardware Architecture
 
@@ -203,7 +205,6 @@ Iteration 的上限是錯誤率和運算時間之間的取捨。SNR = 15 dB 時,
 |---|---|---|
 | Code rate | 1/2 | 後續可能加入其他 code rate |
 | Clock | 1.6 GHz | 尚未合成。限制頻率的可能是 Min Search, 其比較運算無法以 pipeline 分級, 但是取絕對值可以移到前一級 |
-| 訊息的 memory | SRAM, 6 塊 16 x 96 bits | SRAM 的容量很小時, 面積可能大於 register。RTL 可以切換, 合成後再比較 |
 
 ---
 
