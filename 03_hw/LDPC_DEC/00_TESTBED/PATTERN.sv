@@ -195,8 +195,8 @@ module PATTERN (
                 $fatal();
             end
 
-            // A decoder can find another codeword than the right one, but this is so rare that here it must be a bug
-            if(ok && info != INFO[n]) begin
+            // A decoder can end at another valid codeword than the right one. This is rare, and only fine if golden ends there, too.
+            if(ok && info != INFO[n] && info != gold_info) begin
                 $display("=============================================================");
                 $display("    [ERROR] codeword %0d: out_ok is high, but the bits are wrong", n);
                 $display("=============================================================");

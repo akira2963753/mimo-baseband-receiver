@@ -174,7 +174,6 @@ y(255) 雖然不使用, 但是要靠它知道一個 symbol 結束了。
 
 ### What Is Not Covered
 
-- **`LDPC_DEC` 的 30000 個 codeword 還沒跑完**: 目前只確認過較少的數量, 一次最多 900 個。[6.4](06_ldpc.md#64-specifications) 的 FER 規則要跑完全部才算確認。
 - **還沒有合成**: 所有結果都是 RTL 模擬, 三個 clock 能不能達到還不知道, 也沒有 gate-level 模擬。
 - **y memory 和 FIFO 滿的情況**: 用另外的壓力測試檢查過, 還沒有加進正式的 testbench。
 - **真實的環境**: 通道在一個 frame 內不變, 同步和頻率誤差假設已經處理好, σ² 也假設已經知道。

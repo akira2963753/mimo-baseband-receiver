@@ -82,6 +82,8 @@ LDPC 是 Low-Density Parity-Check 的縮寫。Parity check 就是上面的檢查
 
 結束之後, 前 324 個總和的正負號就是 information bits, 大於等於 0 是 bit 0。輸出時會附上 `out_ok`, 表示檢查式是否全部成立。
 
+`out_ok` 為 high 不保證答案一定對。雜訊很大時, decoder 可能停在**另一個合法的 codeword**: 檢查式全部成立, 但不是 TX 送的那一個。這種情況很少, SNR = 15 dB 時 30000 個 codeword 只有 1 個, 浮點的 decoder 也一樣。實際的系統會在資料裡再加一段 CRC (Cyclic Redundancy Check) 來發現它, 我們沒有做這一部分。
+
 ### Word Length
 
 輸入的 LLR 在[第 5 章](05_llr.md#word-length)已經決定是 S3.1, 輸出只有 0 和 1, 所以要決定的都在內部。圖中看的是 FER, 和浮點的 decoder 用同一批 LLR 比較, 再換算成需要的 SNR 增加多少, 上限訂為 0.05 dB。SNR 用 15.5 dB, 因為 16 dB 時錯誤太少, 要跑很多資料。這裡兩者都最多做 8 次 iteration。結果如 Fig. 6-2 所示。
@@ -203,7 +205,7 @@ RTL 模擬 (還沒有合成) 的結果: SNR = 16.5 dB 時, 兩批資料共 1920 
 
 </div>
 
-`out_cw` 和 `out_ok` 在 12 次之中不會改變, 所以後面的電路看到第一筆 `out_ok`, 就知道整個 codeword 能不能用。圖中是 codeword 0, 所以 `out_cw` 看起來一直是 0。
+`out_cw` 和 `out_ok` 在 12 次之中不會改變, 所以後面的電路看到第一筆 `out_ok`, 就知道整個 codeword 的檢查式有沒有全部成立。圖中是 codeword 0, 所以 `out_cw` 看起來一直是 0。
 
 ## 6.6 Note
 

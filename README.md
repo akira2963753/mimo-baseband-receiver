@@ -33,7 +33,7 @@
 | 規格文件 | 完成 |
 | Python 浮點模型 | 完成, FER = 1% 需要 15.1 dB |
 | 定點分析 | 完成, 所有介面的位寬都已決定 |
-| RTL 和 testbench | 7 個模組和 top module 都通過 RTL 模擬, `LDPC_DEC` 的 30000 個 codeword 還沒跑完 |
+| RTL 和 testbench | 7 個模組和 top module 都通過 RTL 模擬 |
 | 合成和 gate-level 模擬 | **還沒有做**, 上面的 clock 是設計目標 |
 
 RTL 模擬中, SNR = 16.5 dB 的 1920 個 codeword 全部解對。從一個資料 symbol 的最後一個輸入到最後一筆 information bits, 最多 2.90 µs。
