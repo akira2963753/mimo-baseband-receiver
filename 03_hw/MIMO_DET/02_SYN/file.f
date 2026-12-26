@@ -1,0 +1,1 @@
+-sverilog ../01_RTL/MIMO_DET.v

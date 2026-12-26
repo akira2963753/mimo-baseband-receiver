@@ -1,3 +1,19 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# SRAM macros of the process library, not for the public repo
+03_hw/sram.v
+03_hw/sram_macro*.vh
+
+# Synthesis scripts name the process library, and the results come from it
+03_hw/*/02_SYN/*
+!03_hw/*/02_SYN/.gitkeep
+!03_hw/*/02_SYN/02_run
+!03_hw/*/02_SYN/file.f
+
+# 27 MB, made by 01_sw/gen/gen_ldpc.py
+03_hw/LDPC_DEC/00_TESTBED/src/llr.hex
+
+# Backups of draw.io
+*.drawio.bkp
