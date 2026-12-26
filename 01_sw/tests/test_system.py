@@ -28,17 +28,17 @@ def test_gray_mapping():
 
 
 def test_channel_power():
-    for mode in ("flat", "tdl8"):
+    for mode in ("flat", "tdl"):
         H = channel.gen_channel(20_000, mode, RNG(1), n_sc=8)
         p = np.mean(np.abs(H) ** 2, axis=(0, 1))
         assert np.allclose(p, 1, atol=0.05), (mode, p)
     H = channel.gen_channel(4, "flat", RNG(1))
-    assert H.shape == (4, 127, 4, 4) and (H == H[:, :1]).all()
+    assert H.shape == (4, 255, 4, 4) and (H == H[:, :1]).all()
 
 
 def test_tdl_correlation():
     """E[H(k) H*(k+d)] must be the Fourier transform of the tap powers."""
-    H = channel.gen_channel(20_000, "tdl8", RNG(2))
+    H = channel.gen_channel(20_000, "tdl", RNG(2))
     for d in (1, 8, 32):
         got = np.mean(H[:, 0] * np.conj(H[:, d]))
         want = np.sum(channel.tap_power() * np.exp(2j * np.pi * np.arange(channel.N_TAP) * d / channel.N_FFT))
@@ -146,16 +146,16 @@ def _pilots(H, sigma2, rng):
 
 
 def test_channel_estimator():
-    """Exact without noise on a flat channel, small interpolation error on 8 taps, and the expected noise in H."""
+    """Exact without noise on a flat channel, small interpolation error on 16 taps, and the expected noise in H."""
     x = frame.pilot_symbols()
-    assert np.isclose(np.sum(np.abs(x) ** 2) / 4, 4 * 127, rtol=0.01)       # a pilot symbol has the energy of a data symbol
+    assert np.isclose(np.sum(np.abs(x) ** 2) / 4, 4 * 255, rtol=0.01)       # a pilot symbol has the energy of a data symbol
     H = channel.gen_channel(50, "flat", RNG(30))
     for che in (che_float, che_smooth_float):
         assert np.allclose(che(_pilots(H, 0, RNG(31))), H)
-    H = channel.gen_channel(500, "tdl8", RNG(32))
+    H = channel.gen_channel(500, "tdl", RNG(32))
     h = che_float(_pilots(H, 0, RNG(33)))
     assert np.allclose(h[:, ::2], H[:, ::2]) and np.mean(np.abs(h - H) ** 2) < 1e-3
-    H = np.zeros((2000, 127, 4, 4))
+    H = np.zeros((2000, 255, 4, 4))
     y = _pilots(H, 0.1, RNG(34))
     for che, even, odd in ((che_float, 1, 1 / 2), (che_smooth_float, 6 / 16, 5 / 16)):
         e = np.mean(np.abs(che(y)) ** 2, axis=(0, 2, 3)) / (0.1 / 8)        # noise in H, 1 = one pilot of energy 8
@@ -167,17 +167,17 @@ def test_time_domain():
     F, r = 5, RNG(35)
     N, cp, n_tap = channel.N_FFT, channel.N_CP, channel.N_TAP
     X = np.zeros((F, 5, N, 4), dtype=complex)                           # 4 pilot symbols and 1 data symbol
-    X[:, :4, :127] = frame.pilot_symbols()
-    X[:, 4, :127] = tx.psk16_map(tx.gen_bits(F, 1, 127, r))[:, 0]
+    X[:, :4, :255] = frame.pilot_symbols()
+    X[:, 4, :255] = tx.psk16_map(tx.gen_bits(F, 1, 255, r))[:, 0]
     x = np.fft.ifft(X, axis=2)
     x = np.concatenate([x[:, :, -cp:], x], axis=2).reshape(F, -1, 4)
     h = r.standard_normal((F, n_tap, 4, 4)) + 1j * r.standard_normal((F, n_tap, 4, 4))
     y = np.zeros_like(x)
     for d in range(n_tap):
         y[:, d:] += x[:, :x.shape[1] - d] @ h[:, d].swapaxes(1, 2)
-    Y = np.fft.fft(y.reshape(F, 5, N + cp, 4)[:, :, cp:], axis=2)[:, :, :127]
-    H = np.fft.fft(h, N, axis=1)[:, :127]                               # as in gen_channel
-    assert np.allclose(Y, channel.apply_channel(X[:, :, :127], H, 0, r))
+    Y = np.fft.fft(y.reshape(F, 5, N + cp, 4)[:, :, cp:], axis=2)[:, :, :255]
+    H = np.fft.fft(h, N, axis=1)[:, :255]                               # as in gen_channel
+    assert np.allclose(Y, channel.apply_channel(X[:, :, :255], H, 0, r))
 
 
 def test_encoder():
@@ -194,14 +194,16 @@ def test_encoder():
 
 def test_frame():
     """Interleaver and deinterleaver undo each other, and neighbouring code bits are far apart."""
-    c = RNG(26).integers(0, 2, size=(3, 2, 3, 648))
+    c = RNG(26).integers(0, 2, size=(3, 2, 6, 648))
     b = frame.map_codewords(c)
-    assert b.shape == (3, 2, 127, 4, 4) and b.sum() == c.sum()
+    assert b.shape == (3, 2, 255, 4, 4) and b.sum() == c.sum()
     assert (frame.demap_llr(b.astype(float)) == c).all()
-    assert (np.sort(frame.POS) == np.arange(1944)).all() and frame.POS.max() < 127 * 16 - 87
-    sc = frame.POS.reshape(3, 648) // 16
+    assert (np.sort(frame.POS) == np.arange(1944)).all() and not b[:, :, 244:].any()
+    sc = frame.POS.reshape(3, 648) // 16                                # in a lane
     assert (np.abs(np.diff(sc, axis=1)) > 40).all()                     # subcarriers between neighbouring code bits
-    assert all(len(np.unique(s)) == 122 for s in sc)                    # every codeword uses all subcarriers
+    assert all(len(np.unique(s)) == 122 for s in sc)                    # every codeword uses all subcarriers of its lane
+    c[:, :, :3] = 0
+    assert not frame.map_codewords(c)[:, :, ::2].any()                  # codewords 3 to 5 only use the odd ones
 
 
 def test_ldpc():
@@ -229,7 +231,7 @@ def test_coded_system():
 
 def test_noiseless_and_seed():
     """Without noise there are no errors (also checks the data order for S > 1), and a seed repeats exactly."""
-    for mode in ("flat", "tdl8"):
+    for mode in ("flat", "tdl"):
         for qrd in ("float", "sorted_float"):
             e = run_batch(SystemCfg(channel=mode, S=3, llr=True, mode={"che": "perfect", "qrd": qrd}), 200, 5, 1)
             assert e["det"].sum() == 0 and e["llr"].sum() == 0
@@ -274,13 +276,13 @@ def test_sorted_qrd():
     assert (k_ml[0] == k_ml[1]).all()
 
 
-def test_flat_equals_tdl8():
-    """Averaged over many channels, one subcarrier of the 8-tap channel behaves like flat Rayleigh."""
+def test_flat_equals_tdl():
+    """Averaged over many channels, one subcarrier of the 16-tap channel behaves like flat Rayleigh."""
     e = {c.channel: run_batch(c, 18, F, 5)["det"] / (16 * c.n_sc)
          for c, F in ((SystemCfg(channel="flat", n_sc=1, mode={"che": "perfect"}), 60_000),
                       (SystemCfg(mode={"che": "perfect"}), 1000))}
     se = sum(v.var() / len(v) for v in e.values()) ** 0.5
-    assert abs(e["flat"].mean() - e["tdl8"].mean()) < 4 * se
+    assert abs(e["flat"].mean() - e["tdl"].mean()) < 4 * se
 
 
 if __name__ == "__main__":

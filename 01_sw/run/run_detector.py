@@ -26,7 +26,7 @@ from system import SystemCfg, run_batch  # noqa: E402
 NAME = "ber_ml_vs_bestfirst"
 N_BIT = 16 * N_SC   # bits per frame
 SEED = 2026
-N_BATCH = 100       # frames per batch, one frame = 127 vectors
+N_BATCH = 100       # frames per batch, one frame = 255 vectors
 # SNR in dB: frames
 FRAMES = {12: 2000, 14: 2000, 16: 2000, 18: 2000, 19: 4000, 20: 8000, 21: 8000, 22: 8000, 23: 8000, 24: 8000,
           25: 8000, 26: 8000}
@@ -87,7 +87,7 @@ def plot():
             gap = cross[c] - cross["ber_ml"]
             label[c] += f"  [{cross[c]:.2f} dB]" if c == "ber_ml" else f"  (+{gap:.2f} dB vs. ML)"
 
-    fig, ax = new_axes("4x4 16-PSK, 8-tap Rayleigh channel, floating point, perfect channel knowledge", "SNR (dB)",
+    fig, ax = new_axes("4x4 16-PSK, 16-tap Rayleigh channel, floating point, perfect channel knowledge", "SNR (dB)",
                        "Uncoded bit error rate (BER)")
     for c, st in STYLE.items():
         ax.semilogy(snr, ber[c], label=label[c], **st)

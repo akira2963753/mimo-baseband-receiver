@@ -6,7 +6,7 @@ is the price of the channel estimation. The noise variance is always the true on
 
 The figure goes to results/fig/system_fer.png, the numbers behind it to results/csv/:
 
-    python run/run_system.py          simulate and draw, under a minute
+    python run/run_system.py          simulate and draw, about a minute
     python run/run_system.py --plot   only draw again from the .csv file
 """
 import argparse
@@ -25,7 +25,7 @@ from plot_style import INK, MUTED, csv_path, fer_axes, save_fig, snr_at  # noqa:
 from system import SystemCfg, run_coded_batch  # noqa: E402
 
 SEED = 2026
-N_BATCH = 100           # frames per batch: 1 data symbol, so 3 codewords, and a new channel in every frame
+N_BATCH = 100           # frames per batch: 1 data symbol, so 6 codewords, and a new channel in every frame
 FER_TARGET = 1e-2
 SNR_TARGET = 16.5       # dB, the system has to reach FER_TARGET here, fixed point included
 MIN_ERRORS = 20         # points with fewer wrong codewords are too uncertain to draw
@@ -70,7 +70,7 @@ def plot():
     low = 1e-3
     with open(csv_path("system_fer"), newline="") as f:
         rows = [r for r in csv.DictReader(f) if int(r["errors"]) >= MIN_ERRORS]
-    fig, ax = fer_axes("Whole receiver, 4x4 16-PSK, 8-tap Rayleigh channel, LDPC rate 1/2, floating point", "SNR (dB)", low)
+    fig, ax = fer_axes("Whole receiver, 4x4 16-PSK, 16-tap Rayleigh channel, LDPC rate 1/2, floating point", "SNR (dB)", low)
     for c, st in STYLE.items():
         snr, fer = zip(*[(float(r["snr_dB"]), float(r["fer"])) for r in rows if r["channel"] == c])
         s = snr_at(FER_TARGET, snr, fer)

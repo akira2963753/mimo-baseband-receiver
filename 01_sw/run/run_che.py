@@ -35,14 +35,14 @@ def che_error(snr, frames=FRAMES):
     """Error of every estimator in dB. snr = None: no noise, only the error of the method itself."""
     seed = [SEED, 0 if snr is None else int(round(100 * snr)) + 30_000]
     rng = np.random.default_rng(seed)
-    H = channel.gen_channel(frames, "tdl8", rng)
+    H = channel.gen_channel(frames, "tdl", rng)
     x = np.broadcast_to(pilot_symbols(), (frames, 4, channel.N_SC, channel.N_TX))
     y = channel.apply_channel(x, H, 0 if snr is None else channel.snr_to_sigma2(snr), rng)
     return {n: 10 * np.log10(np.mean(np.abs(f(y) - H) ** 2) / np.mean(np.abs(H) ** 2)) for n, f in CHE.items()}
 
 
 def plot(rows, floor):
-    fig, ax = new_axes("Channel estimation only, 4x4, 8-tap Rayleigh channel, floating point", "SNR (dB)",
+    fig, ax = new_axes("Channel estimation only, 4x4, 16-tap Rayleigh channel, floating point", "SNR (dB)",
                        "Error of the estimated H (dB)")
     for n, st in STYLE.items():
         now = rows[SNR_WORK][n]

@@ -8,11 +8,11 @@ import numpy as np
 
 N_RX = 4
 N_TX = 4
-N_FFT = 128
-N_CP = 32
-N_SC = 127          # subcarriers k = 0..126, as in the channel estimator
-N_TAP = 8           # short enough for the linear interpolation of the channel estimator
-TAP_DECAY = 3.0     # power of tap l ~ exp(-l / TAP_DECAY)
+N_FFT = 256         # 80 MHz: one tap is 12.5 ns
+N_CP = 64
+N_SC = 255          # subcarriers k = 0..254, as in the channel estimator
+N_TAP = 16          # short enough for the linear interpolation of the channel estimator
+TAP_DECAY = 6.0     # power of tap l ~ exp(-l / TAP_DECAY), 75 ns
 
 
 def snr_to_sigma2(snr_db):
@@ -35,13 +35,13 @@ def gen_channel(F, mode, rng, n_sc=N_SC):
     """
     Channel of F frames, constant within a frame, independent between frames and antenna pairs.
       "flat" : one Rayleigh matrix for all subcarriers
-      "tdl8" : N_TAP Rayleigh taps with exponentially decaying power
+      "tdl"  : N_TAP Rayleigh taps with exponentially decaying power
     Returns H (F, n_sc, 4, 4) with E|H|^2 = 1 per entry.
     """
     if mode == "flat":
         h = _cn((F, 1, N_RX, N_TX), rng)
         return np.broadcast_to(h, (F, n_sc, N_RX, N_TX))
-    if mode == "tdl8":
+    if mode == "tdl":
         h = _cn((F, N_TAP, N_RX, N_TX), rng) * np.sqrt(tap_power())[None, :, None, None]
         return np.fft.fft(h, N_FFT, axis=1)[:, :n_sc]
     raise ValueError(f"Unknown channel mode {mode!r}")

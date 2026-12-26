@@ -32,7 +32,7 @@ from widths import Row, plot_widths, save_widths  # noqa: E402
 SEED = 2026
 SNR_LDPC = 15.5             # dB
 BATCHES = 112
-FRAMES = 100                # per batch, 3 codewords each
+FRAMES = 100                # per batch, 6 codewords each
 SLOPE = 2.6                 # of ln(FER) per dB, from results/csv/system_fer.csv between 15 and 15.5 dB
 FRONT = SystemCfg(mode={m: "rounded" for m in ("che", "qrd", "det", "llr")})
 BEST = LdpcFxpCfg()

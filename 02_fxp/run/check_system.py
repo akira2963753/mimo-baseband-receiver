@@ -45,7 +45,7 @@ def simulate():
 
 def plot():
     low = 1e-3
-    fig, ax = fer_axes("Whole receiver, 4x4 16-PSK, 8-tap Rayleigh channel, LDPC rate 1/2", "SNR (dB)", low)
+    fig, ax = fer_axes("Whole receiver, 4x4 16-PSK, 16-tap Rayleigh channel, LDPC rate 1/2", "SNR (dB)", low)
     for path, label, st in ((FLOAT, "Floating point", dict(color=INK, marker="o", mfc="white", mew=1.6, ms=8, lw=2.6)),
                             (csv_path("system_fer"), "Fixed-point interfaces and LDPC decoder",
                              dict(color="#2A6FB0", marker="^", ms=7, lw=2.2, ls="--"))):

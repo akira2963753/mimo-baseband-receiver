@@ -8,7 +8,7 @@ from frame import PILOT
 
 
 def che_float(y_pilot):
-    """y_pilot (F, 4 pilot symbols, 127, 4 receive antennas) -> H (F, 127, 4, 4)."""
+    """y_pilot (F, 4 pilot symbols, 255, 4 receive antennas) -> H (F, 255, 4, 4)."""
     return _interpolate(_divide(y_pilot))
 
 
@@ -21,7 +21,7 @@ def che_smooth_float(y_pilot):
 
 
 def _divide(y_pilot):
-    """Estimates on the 64 pilot subcarriers (F, 64, rx, tx)."""
+    """Estimates on the 128 pilot subcarriers (F, 128, rx, tx)."""
     g = y_pilot[:, :, ::2] * (np.conj(PILOT) / np.abs(PILOT) ** 2)[:, None]
     return np.moveaxis(g, 1, -1)
 

@@ -36,7 +36,7 @@ DEFAULT = {"che": "smooth_float", "qrd": "float", "det": "bestfirst_float", "llr
 
 @dataclass(frozen=True)
 class SystemCfg:
-    channel: str = "tdl8"           # "flat" or "tdl8"
+    channel: str = "tdl"            # "flat" or "tdl"
     n_sc: int = N_SC                # subcarriers; flat with n_sc = S = 1 gives a new channel for every vector
     S: int = 1                      # OFDM data symbols per frame
     ml: bool = False                # also run the ML reference on the same data

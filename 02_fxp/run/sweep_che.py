@@ -30,7 +30,7 @@ LIMIT = 0.2                 # dB
 
 def simulate():
     rng = np.random.default_rng([SEED, 60_000])
-    h = gen_channel(FRAMES, "tdl8", rng)
+    h = gen_channel(FRAMES, "tdl", rng)
     y = apply_channel(np.broadcast_to(pilot_symbols(), (FRAMES, N_TX, N_SC, N_TX)), h, snr_to_sigma2(SNR), rng)
     mse = lambda est: np.mean(np.abs(est - h) ** 2)
     ref = che_smooth_float(y)

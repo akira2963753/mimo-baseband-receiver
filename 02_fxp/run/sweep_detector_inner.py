@@ -26,7 +26,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fixed import DET_OVER, INFO_TOL, OTHER_MAX, OTHER_OVER, PED, PED_TOL, SNR, X_TOL  # noqa: E402  (first: finds 01_sw)
-from channel import snr_to_sigma2  # noqa: E402
+from channel import N_SC, snr_to_sigma2  # noqa: E402
 from fxp_models.detector_fxp import DetCfg, bestfirst_fxp  # noqa: E402
 from information import loss_db, lost  # noqa: E402
 from inputs import detector_inputs, mul  # noqa: E402
@@ -39,7 +39,7 @@ from widths import save_widths  # noqa: E402
 
 SEED = 2026
 TOP = PED.limit - PED.lsb
-FRAMES = 10                 # per batch
+FRAMES = 5                  # per batch
 BATCHES = 24                # about 30000 vectors
 BATCHES_CHECK = 160         # about 200000 vectors
 WIDE = 12
@@ -109,7 +109,7 @@ def check(cfg=DetCfg()):
     a = measure([cfg], BATCHES_CHECK)[:, 0]
     m, err = a.mean(axis=0), a.std(axis=0) / len(a) ** 0.5
     loss, loss_err = loss_db(*np.split(a[:, 7:], 2, axis=1))
-    print(f"{cfg}, {len(a) * FRAMES * 127} vectors")
+    print(f"{cfg}, {len(a) * FRAMES * N_SC} vectors")
     print(f"farther than the golden answer: mean {m[0]:.4f} +- {err[0]:.4f} LSB (limit {X_TOL.mean}), above {X_TOL.max} LSB "
           f"{m[1]:.2%} +- {err[1]:.2%} (limit {DET_OVER:.1%})  {'ok' if allowed(m) else 'TOO MUCH'}")
     print(f"distance of the answer: mean error {m[4]:.2f} LSB (limit {PED_TOL.mean}), above {PED_TOL.max} LSB {m[5]:.3%} "
