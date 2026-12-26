@@ -12,6 +12,11 @@ __pycache__/
 !03_hw/*/02_SYN/02_run
 !03_hw/*/02_SYN/file.f
 
+# The gate-level file list names the process library, too
+03_hw/*/03_GATE/*
+!03_hw/*/03_GATE/.gitkeep
+!03_hw/*/03_GATE/03_run
+
 # 27 MB, made by 01_sw/gen/gen_ldpc.py
 03_hw/LDPC_DEC/00_TESTBED/src/llr.hex
 

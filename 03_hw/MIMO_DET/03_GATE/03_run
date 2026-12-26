@@ -1,0 +1,1 @@
+vcs -full64 -R -debug_access+all -timescale=1ns/1ps +v2k +neg_tchk +define+GATE -f file.f
