@@ -29,7 +29,7 @@ module PATTERN (
 
     localparam CLK_PERIOD = 1.248;  // 800 MHz
     localparam TIMEOUT = 10000000;
-    localparam real R_ERROR_MAX = 1.0; // LSB of S2.6, SPEC 3.4
+    localparam real R_ERROR_MAX = 1.0; // LSB of S2.6, SPEC 4.6
     localparam real R_ERROR_MEAN = 0.5;
     localparam real QHH_ERROR_MAX = 1.0; // Q^H x H against R, also in LSB of S2.6
     localparam real QHH_ERROR_MEAN = 0.25;

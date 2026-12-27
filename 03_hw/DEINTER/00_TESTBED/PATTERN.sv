@@ -29,7 +29,7 @@ module PATTERN (
     localparam CLK_FAST_PERIOD = 0.624;  // 1.6 GHz
     localparam CLK_PERIOD = 2.496;  // 400 MHz
     localparam TIMEOUT = 10000000;
-    localparam DECODER_CYCLES = 525; // of LDPC_DEC for one codeword, SPEC 6.4
+    localparam DECODER_CYCLES = 525; // of LDPC_DEC for one codeword, SPEC 7.4
     int fd;
 
     bit [15:0] GAP [$]; // clk_fast cycles since the vector before

@@ -40,7 +40,7 @@ module PATTERN (
     localparam real PI = 3.14159265358979323846;
     localparam real INFINITE = 1.0e9; // distance of a node that does not exist
     localparam real DISTANCE_MAX = 127 / 64.0; // largest value of U1.6
-    localparam real CYCLE_MAX = 52.0; // cycles per vector: 122 vectors in 4 us, SPEC 4.4 rule 4
+    localparam real CYCLE_MAX = 52.0; // cycles per vector: 122 vectors in 4 us, SPEC 5.4 rule 4
 
     // Distances in LSB of U1.6. OVER: share of the values that may be further away than MAX.
     localparam real X_ERROR_MAX = 2.0; // rule 7
@@ -303,7 +303,7 @@ module PATTERN (
         end
     endfunction
 
-    // Distance of a complete answer, the formula in SPEC 4.1
+    // Distance of a complete answer, the formula in SPEC 5.1
     function automatic real answer_distance(input int x [0:3]);
         real z_re, z_im;
 

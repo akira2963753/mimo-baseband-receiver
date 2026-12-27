@@ -30,10 +30,10 @@ module PATTERN (
 
     localparam CLK_PERIOD = 2.496;  // 400 MHz
     localparam TIMEOUT = 10000000;
-    localparam real ERROR_MAX = 1.0; // LSB, SPEC 2.4
+    localparam real ERROR_MAX = 1.0; // LSB, SPEC 3.4
     localparam real ERROR_MEAN = 0.5;
-    localparam IN_INTERVAL = 5; // cycles between two inputs, SPEC 1.4
-    localparam OUT_INTERVAL = 4; // SPEC 2.4
+    localparam IN_INTERVAL = 5; // cycles between two inputs, SPEC 2.10
+    localparam OUT_INTERVAL = 4; // SPEC 3.4
     localparam LATENCY_MAX = 24; // from in_k = 254 to out_k = 254
     int seed;
     int fd;

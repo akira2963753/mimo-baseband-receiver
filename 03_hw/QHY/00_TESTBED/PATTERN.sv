@@ -31,8 +31,8 @@ module PATTERN (
 
     localparam CLK_PERIOD = 0.624;  // 1.6 GHz
     localparam TIMEOUT = 10000000;
-    localparam LATENCY_MAX = 16; // cycles from the last column to the output, SPEC 3.4
-    localparam real ERROR_MAX = 1.0; // LSB of S3.6, SPEC 3.4
+    localparam LATENCY_MAX = 16; // cycles from the last column to the output, SPEC 4.6
+    localparam real ERROR_MAX = 1.0; // LSB of S3.6, SPEC 4.6
     localparam real ERROR_MEAN = 0.5;
     int fd;
     int cycle_cnt;
