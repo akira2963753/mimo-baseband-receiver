@@ -27,13 +27,13 @@
 對角線以下都是 0 的矩陣稱為**上三角矩陣**。將 **H** 表示為 **Q** 和上三角矩陣 **R** 的乘積, 稱為 **QR decomposition (QRD)**:
 
 ```math
-\mathbf{H} = \mathbf{Q}\mathbf{R}, \qquad \mathbf{Q}^{H}\mathbf{Q} = \mathbf{I}
+𝐇 = 𝐐𝐑, \qquad 𝐐^{H}𝐐 = 𝐈
 ```
 
 **Q**<sup>H</sup> 是 **Q** 的共軛轉置, **I** 是單位矩陣。將 **y** 乘以 **Q**<sup>H</sup> 之後, 式中只剩下 **R**:
 
 ```math
-\tilde{\mathbf{y}} = \mathbf{Q}^{H}\mathbf{y} = \mathbf{R}\mathbf{x} + \mathbf{Q}^{H}\mathbf{n}
+\tilde{𝐲} = 𝐐^{H}𝐲 = 𝐑𝐱 + 𝐐^{H}𝐧
 ```
 
 以下將第 i 列稱為 **layer i**, 求解的順序是 layer 3、2、1、0。
@@ -43,13 +43,13 @@
 以 [1.3](01_system_model.md#13-mimo) 的 2x2 系統為例, 通道和接收值是:
 
 ```math
-\mathbf{H} = \begin{bmatrix} 3 & 1 \\ 4 & 2 \end{bmatrix}, \qquad \mathbf{y} = \begin{bmatrix} 2 \\ 2 \end{bmatrix}
+𝐇 = \begin{bmatrix} 3 & 1 \\ 4 & 2 \end{bmatrix}, \qquad 𝐲 = \begin{bmatrix} 2 \\ 2 \end{bmatrix}
 ```
 
 **(1) 分解**: 第一個 column 是 (3, 4), 長度是 5。將其旋轉到水平方向, 成為 (5, 0)。這個旋轉的矩陣即是 **Q**<sup>H</sup>, 同時作用於第二個 column:
 
 ```math
-\mathbf{Q}^{H} = \begin{bmatrix} 0.6 & 0.8 \\ -0.8 & 0.6 \end{bmatrix}, \qquad \mathbf{R} = \mathbf{Q}^{H}\mathbf{H} = \begin{bmatrix} 5 & 2.2 \\ 0 & 0.4 \end{bmatrix}
+𝐐^{H} = \begin{bmatrix} 0.6 & 0.8 \\ -0.8 & 0.6 \end{bmatrix}, \qquad 𝐑 = 𝐐^{H}𝐇 = \begin{bmatrix} 5 & 2.2 \\ 0 & 0.4 \end{bmatrix}
 ```
 
 左下角成為 0。右上角的 2.2 是 0.6 x 1 + 0.8 x 2。
@@ -65,7 +65,7 @@
 另一種求解的方法是將 **y** 乘以 **H** 的反矩陣, 但是雜訊會同時放大。以上例的 **H** 計算:
 
 ```math
-\mathbf{H}^{-1} = \begin{bmatrix} 1 & -0.5 \\ -2 & 1.5 \end{bmatrix}
+𝐇^{-1} = \begin{bmatrix} 1 & -0.5 \\ -2 & 1.5 \end{bmatrix}
 ```
 
 雜訊乘以反矩陣之後, 能量乘以每一列的平方和: 第一列是 1 + 0.25 = 1.25 倍, 第二列是 4 + 2.25 = **6.25 倍**, 因此 x1 的錯誤率明顯增加。**H** 的 column 越接近平行, 放大的倍數越大。
@@ -262,7 +262,7 @@ Fig. 4-5 以一個矩陣為例, 顯示 8 個 column 通過 16 個 PE 的過程�
 `QHY` 計算 4x4 矩陣和向量的乘積, 共 16 次複數乘法。在 1.6 GHz 下, 一條 lane 平均每 52 cycles 處理一筆 **y**, 因此使用 **1 個複數乘法器** (4 個實數乘法器) 依序計算。計算的順序是每次處理 **Q**<sup>H</sup> 的一個 column:
 
 ```math
-\tilde{\mathbf{y}} = \mathbf{q}_0 y_0 + \mathbf{q}_1 y_1 + \mathbf{q}_2 y_2 + \mathbf{q}_3 y_3
+\tilde{𝐲} = 𝐪_0 y_0 + 𝐪_1 y_1 + 𝐪_2 y_2 + 𝐪_3 y_3
 ```
 
 **q**<sub>j</sub> 是 **Q**<sup>H</sup> 的 column j, y<sub>j</sub> 是 RX 天線 j 的接收值。每個 cycle 計算一個 row, 因此一個 column 需要 **4 cycles**, 等於 QR memory 在 400 MHz 的 1 個 cycle。4 個 column 的結果相加即為輸出, 一筆至少需要 **16 cycles**。

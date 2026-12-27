@@ -63,7 +63,7 @@ y_0 = h_{00}x_0 + h_{01}x_1 + h_{02}x_2 + h_{03}x_3 + n_0
 將 4 根 RX 天線的式子寫成矩陣形式:
 
 ```math
-\mathbf{y} = \mathbf{H}\mathbf{x} + \mathbf{n}
+𝐲 = 𝐇𝐱 + 𝐧
 ```
 
 接收機的目的是由 **y** 求出 **x**。未知數有 4 個, 因此必須同時使用 4 根 RX 天線的值。
@@ -71,7 +71,7 @@ y_0 = h_{00}x_0 + h_{01}x_1 + h_{02}x_2 + h_{03}x_3 + n_0
 以 2 根 TX 天線、2 根 RX 天線、沒有雜訊且通道為實數的情況為例:
 
 ```math
-\mathbf{H} = \begin{bmatrix} 3 & 1 \\ 4 & 2 \end{bmatrix}, \qquad \mathbf{x} = \begin{bmatrix} 1 \\ -1 \end{bmatrix}, \qquad \mathbf{y} = \mathbf{H}\mathbf{x} = \begin{bmatrix} 3 \times 1 + 1 \times (-1) \\ 4 \times 1 + 2 \times (-1) \end{bmatrix} = \begin{bmatrix} 2 \\ 2 \end{bmatrix}
+𝐇 = \begin{bmatrix} 3 & 1 \\ 4 & 2 \end{bmatrix}, \qquad 𝐱 = \begin{bmatrix} 1 \\ -1 \end{bmatrix}, \qquad 𝐲 = 𝐇𝐱 = \begin{bmatrix} 3 \times 1 + 1 \times (-1) \\ 4 \times 1 + 2 \times (-1) \end{bmatrix} = \begin{bmatrix} 2 \\ 2 \end{bmatrix}
 ```
 
 只使用第一根 RX 天線時, 滿足 3 x0 + x1 = 2 的解不只一組, 例如 (1, -1) 和 (0, 2)。加入第二根 RX 天線的式子後, 唯一的解是 (1, -1)。[第 4 章](04_qrd.md#a-small-example)以相同的例子說明求解的方法。
@@ -119,7 +119,7 @@ h(k) = \sum_{l=0}^{15} g_l\, e^{-j 2\pi k l / 256}
 不論路徑有幾條, 一對天線在一個 subcarrier 上的通道都是一個複數, 4 x 4 對天線構成一個 4x4 矩陣。因此 MIMO 的式子對每個 subcarrier k 分別成立:
 
 ```math
-\mathbf{y}(k) = \mathbf{H}(k)\,\mathbf{x}(k) + \mathbf{n}(k), \qquad k = 0, 1, \dots, 254
+𝐲(k) = 𝐇(k)\,𝐱(k) + 𝐧(k), \qquad k = 0, 1, \dots, 254
 ```
 
 各 subcarrier 之間沒有干擾, 可以**獨立求解**。Subcarrier 255 不使用, 原因見 [1.6](#16-pilot)。

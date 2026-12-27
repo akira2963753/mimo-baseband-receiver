@@ -15,7 +15,7 @@
 [4.1](04_qrd.md#qr-decomposition) 的 ỹ = **Q**<sup>H</sup>**y** 等於 **Rx** 加上雜訊。因為雜訊的存在, 代入正確的 **x** 時, 等號兩側仍有差異。最可能的 **x** 是使差異最小的一組, 這個差異稱為**距離**:
 
 ```math
-d(\mathbf{x}) = \sum_{i=0}^{3} \left| \tilde{y}_i - \sum_{j=i}^{3} r_{ij}\,x_j \right|^2
+d(𝐱) = \sum_{i=0}^{3} \left| \tilde{y}_i - \sum_{j=i}^{3} r_{ij}\,x_j \right|^2
 ```
 
 每個 layer 對應一項, 而且 layer i 的項只與第 i 到第 3 個符號有關。因此可以由 layer 3 開始, 每決定一個符號即加上一項。尚未加完 4 項的距離稱為 **PED** (Partial Euclidean Distance)。每一項都不是負值, 因此每加上一個 layer 的項, PED 只會增加或不變。
@@ -31,7 +31,7 @@ d(\mathbf{x}) = \sum_{i=0}^{3} \left| \tilde{y}_i - \sum_{j=i}^{3} r_{ij}\,x_j \
 以 2 個 layer 的系統說明搜尋的過程。每個符號是實數, 只有 -3、-1、1、3 四種:
 
 ```math
-\mathbf{R} = \begin{bmatrix} 2 & 1 \\ 0 & 0.5 \end{bmatrix}, \qquad \tilde{\mathbf{y}} = \begin{bmatrix} 1.1 \\ 0.1 \end{bmatrix}
+𝐑 = \begin{bmatrix} 2 & 1 \\ 0 & 0.5 \end{bmatrix}, \qquad \tilde{𝐲} = \begin{bmatrix} 1.1 \\ 0.1 \end{bmatrix}
 ```
 
 目標是求出使距離最小的 (x0, x1), 共有 4 x 4 = 16 種組合:
