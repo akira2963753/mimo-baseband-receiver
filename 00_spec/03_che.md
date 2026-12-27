@@ -299,7 +299,12 @@ H memory 使用 **single-port** SRAM。以 400 MHz 計算, `QRD` 每 8 cycles �
 
 每個 pilot symbol 的 128 個有效 pilot 經由除 pilot、平滑與線性內插後, 輸出 **255 筆** (`out_k` 依序為 0 到 254), 相鄰兩筆 `out_valid` **至少間隔 4 cycles**。`k` = 255 右側沒有 pilot 無法內插, 因此不輸出。每筆 `out_h` 包含 4 根 RX 天線的值, 即 **H**(k) 的第 `out_tx` 個 column。
 
-4 個 pilot symbol 合計輸入 4 x 256 = 1024 筆 (含 512 個有效 pilot), 輸出 4 x 255 = 1020 個 column, 存入外部 H memory 後湊齊 **255 個完整的 4x4 矩陣** **H**(0) 到 **H**(254)。
+4 個 pilot symbol 合計輸入 4 x 256 = 1024 筆 (含 512 個有效 pilot), 輸出 4 x 255 = 1020 個 column, 存入外部 H memory 後湊齊 **255 個完整的 4x4 矩陣** **H**(0) 到 **H**(254)。整個 frame 的輸出順序是先掃完所有 subcarrier 的同一個 column, 再進行下一個 column:
+
+- **Pilot symbol 0 (`out_tx` = 0)**: 先算出 `k` = 0 到 254 所有 subcarrier 的 column 0, 存入 H memory。
+- **Pilot symbol 1 (`out_tx` = 1)**: 再算出 `k` = 0 到 254 所有的 column 1, 存入 H memory。
+- **Pilot symbol 2 (`out_tx` = 2)**: 算出 `k` = 0 到 254 所有的 column 2, 存入 H memory。
+- **Pilot symbol 3 (`out_tx` = 3)**: 依序算出 `k` = 0 到 254 的 column 3; 每寫入一個 `k` 的 column 3, 該 `k` 的 4 個 column 即齊全, `QRD` 馬上可以讀出該 `k` 的 column 0 到 3 開始分解, 不需要等待整個 pilot symbol 結束。
 
 平滑和內插都使用右側的 pilot, 例如 h(5) 需要 g(8), 因此輸出晚於輸入。最後的 h(253) 和 h(254) 之後沒有新的 pilot, 由 `Control` 在輸入 k = 254 的 8 cycles 之後再執行一輪運算, 完成輸出。
 

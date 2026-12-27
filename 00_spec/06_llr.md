@@ -109,7 +109,7 @@ SNR = 16 dB 時, I 約是 0.73, SNR 每增加 1 dB, I 增加 0.0488。因此 I �
 
 ### Architecture of LLR
 
-`LLR` 的硬體架構如 Fig. 6-2 所示。16 個 bits 各有一組相同的電路, 圖中的虛線框是其中一組, 標示為 lane。此處的 lane 是 bit 的運算電路, 與 [2.3](02_architecture.md#23-two-lanes) 的兩條 lane 不同。16 組電路同時運算, 因此每個 cycle 可以接收一筆。
+`LLR` 的硬體架構如 Fig. 6-2 所示。16 個 bits 各有一組相同的電路, 圖中灰底的虛線框是其中一組, 標示為 lane。此處的 lane 是 bit 的運算電路, 與 [2.3](02_architecture.md#23-two-lanes) 的兩條 lane 不同。16 組電路同時運算, 因此每個 cycle 可以接收一筆。
 
 <div align="center">
 
@@ -121,7 +121,7 @@ SNR = 16 dB 時, I 約是 0.73, SNR 每增加 1 dB, I 增加 0.0488。因此 I �
 
 1. **Subtract**: `in_other` 減去 `in_ped`。同時將 `in_x` 的符號編號轉換為 [Gray code](01_system_model.md#11-symbol-and-16-psk), 取出對應的 bit。
 2. **Multiply**: 乘以 1/σ²。
-3. **Round, Limit and Sign**: 距離的 1 LSB 是 1/64, LLR 的 1 LSB 是 1/2, 相差 32 倍, 因此加 16 再右移 5 bits 完成捨入。結果超過 15 時設為 15, 即 7.5。最後依照 bit 的值決定正負號。
+3. **Round, Limit and Sign**: 距離的 1 LSB 是 1/64, LLR 的 1 LSB 是 1/2, 相差 32 倍, 因此加 16 再右移 5 bits 完成捨入。結果超過 15 時設為 15, 即 7.5。最後由 mux 依照 bit 的值選擇: 0 時輸出正值, 1 時輸出負值。
 
 Latency 是 **3 cycles**。
 

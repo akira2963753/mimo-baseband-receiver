@@ -172,8 +172,8 @@ CORDIC 有兩種模式, 如 Fig. 4-3 所示:
 
 - **橘色**是 make real, **紫色**是 make zero。兩者使用相同的 CORDIC PE, 差別在於輸入的兩個值。
 - 每列對應一條直線, Row 0 到 Row 3 由上方輸入。Make zero 將上列的結果傳送到右側, 與下一列進行 make zero; 將下列的結果向下傳送到下一個 round。
-- **粉紅色**的 Delay 使資料延遲一個 PE 的 latency, 使上下兩列同時到達 make zero。
-- **藍色**是輸入的 4 列, **綠色**是輸出的 4 列。輸出前捨入為 9 bits, 並將先完成的列延遲, 使 4 列在同一個 cycle 輸出。這個部分未畫在圖中。
+- **灰藍色**的 Delay 使資料延遲一個 PE 的 latency, 使上下兩列同時到達 make zero。
+- **綠色**是輸入和輸出的 4 列。輸出前捨入為 9 bits, 並將先完成的列延遲, 使 4 列在同一個 cycle 輸出。這個部分未畫在圖中。
 
 **資料順序**: **H** 每次輸入一個 column, 之後是 **I** 的 4 個 column, 因此一個矩陣有 8 個 column。Round i 的角度由 column i 決定: column i 經過時, PE 以 vectoring 模式求出並記錄角度, 其後的 column 以 rotation 模式旋轉相同的角度。Column i 之前的 column 在該列已經是 0, 旋轉之後仍然是 0。
 

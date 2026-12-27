@@ -124,7 +124,7 @@ Iteration 的上限是錯誤率和運算時間之間的取捨。SNR = 15 dB 時,
 
 ### Hardware Architecture
 
-一個 layer 的 27 條檢查式, 在每個使用的 column 中各使用一個 bit, 因此電路有 27 組相同的運算單元, 每個 cycle 處理一個 column。`LDPC_DEC` 的硬體架構如 Fig. 7-3 所示, 圖中的 lane 是 27 組運算單元之一, 綠色圓圈是 pipeline 的級數。
+一個 layer 的 27 條檢查式, 在每個使用的 column 中各使用一個 bit, 因此電路有 27 組相同的運算單元, 每個 cycle 處理一個 column。`LDPC_DEC` 的硬體架構如 Fig. 7-3 所示, 圖中標示 x 27 的方塊是每組運算單元各有一份的電路, 綠色圓圈是 pipeline 的級數。
 
 <div align="center">
 
