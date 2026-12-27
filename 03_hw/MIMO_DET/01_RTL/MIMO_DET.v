@@ -9,16 +9,18 @@
 ******************************************************************************/
 // 4x4 16-PSK Best-First (L2) detector. Bit-exact to 02_fxp/fxp_models/detector_fxp.py.
 //
-// Four vectors share a ring of four stages. One trip around the ring is a lap: from a node down to a complete answer.
-//     Stage 1: distances of two layer 3 symbols, z of layer 2 for both
-//     Stage 2: nearest layer 2 symbol for both, the better one goes on, z of layer 1
-//     Stage 3: nearest layer 1 symbol, z of layer 0
-//     Stage 4: nearest layer 0 symbol, comparison with the best answer, kind of the next lap
-// z of a layer is y minus r x of the layers above it.
+// Six vectors share a ring of six stages. One trip around the ring is a lap: from a node down to a complete answer.
+//     Stage 1: z of layer 2 and error of layer 3, for two symbols of layer 3
+//     Stage 2: nearest layer 2 symbol and z of layer 1, distances of layer 3
+//     Stage 3: nearest layer 1 symbol, distances of layer 2
+//     Stage 4: the better one of the two goes on, z of layer 0
+//     Stage 5: nearest layer 0 symbol, distances of layer 1, nodes that stay open in layer 3
+//     Stage 6: distance of the answer, comparison with the best one, kind of the next lap
+// z of a layer is y minus r x of the layers above it. An error is z - r x, and its square is added one stage later.
 // Layers are numbered as in the SPEC: layer 3 is searched first, layer 0 last.
 //
-// Slot n is in stage 1 when the counter slot is n. The vector of a slot, y and R, does not move. R times the symbols is
-// worked out again in every lap, two cycles before the stage that needs it. This takes less memory than a table per slot.
+// The vector of a slot, y and R, does not move. R times the symbols is worked out again in every lap, two cycles before the
+// stage that needs it. This takes less memory than a table per slot.
 // The small modules at the end of this file do the arithmetic.
 module MIMO_DET (
     input clk,
@@ -53,6 +55,7 @@ module MIMO_DET (
 
     localparam [6:0] NONE = 7'd127; // largest distance, also "no node"
     localparam [6:0] LAST_LAP = 7'd127; // 128 laps
+    localparam [2:0] LAST_SLOT = 3'd5;
 
     genvar i;
     integer s;
@@ -64,23 +67,23 @@ module MIMO_DET (
     reg [35:0] front_r_diag;
     reg [53:0] front_r_re, front_r_im;
     reg [6:0] front_margin;
+    wire [23:0] front_size;
     wire [24:0] front_fold;
     wire [3:0] front_first3;
     wire front_down3;
 
     // Slots
-    reg [1:0] slot; // the one in stage 1
-    reg [1:0] load_slot, out_slot; // slots are filled and emptied in turn, so the order never changes
-    reg [6:0] slot_k [0:3];
-    reg [39:0] slot_y_re [0:3];
-    reg [39:0] slot_y_im [0:3];
-    reg [35:0] slot_r_diag [0:3];
-    reg [53:0] slot_r_re [0:3];
-    reg [53:0] slot_r_im [0:3];
-    reg [6:0] slot_margin [0:3];
+    reg [2:0] slot [1:6]; // index = stage: the slot that is in it
+    reg [2:0] load_slot, out_slot; // slots are filled and emptied in turn, so the order never changes
+    reg [6:0] slot_k [0:5];
+    reg [39:0] slot_y_re [0:5];
+    reg [39:0] slot_y_im [0:5];
+    reg [35:0] slot_r_diag [0:5];
+    reg [53:0] slot_r_re [0:5];
+    reg [53:0] slot_r_im [0:5];
+    reg [6:0] slot_margin [0:5];
 
     // Operands, read ahead of the stage that needs them
-    wire [1:0] read_slot [0:3]; // layer 0 to 3: the slot that needs R of this layer in two cycles
     reg [7:0] read_diag [0:3];
     reg [53:0] read_r_re, read_r_im;
     wire [35:0] diag [0:3];
@@ -90,103 +93,147 @@ module MIMO_DET (
     reg [11:0] y_im [0:3];
 
     // State that goes around the ring, index = stage
-    reg [2:0] kind [1:4];
-    reg first [1:4]; // no answer yet
-    reg [6:0] laps [1:4];
-    reg [3:0] first3 [1:4]; // layer 3: nearest symbol, and the side of the second nearest one
-    reg down3 [1:4];
-    reg [3:0] position3 [1:4]; // place of the next pair in the list of layer 3
-    reg skip_b [1:4]; // the second symbol of this pair has been used already
-    reg [6:0] open3 [1:4]; // smallest distance of a layer 3 node that is still open
-    reg [3:0] x3 [1:4]; // last path
-    reg [3:0] first2 [1:4];
-    reg down2 [1:4];
-    reg [2:0] position2 [1:4];
-    reg [6:0] leaf [1:4]; // distance of the best answer
-    reg [6:0] limit [1:4]; // nodes below it are worth a lap
-    reg [15:0] best_x [1:4];
-    reg [111:0] other [1:4]; // smallest distance with the opposite value of a bit, like out_other
+    reg [2:0] kind [1:6];
+    reg first [1:6]; // no answer yet
+    reg [6:0] laps [1:6];
+    reg [3:0] first3 [1:6]; // layer 3: nearest symbol, and the side of the second nearest one
+    reg down3 [1:6];
+    reg [3:0] position3 [1:6]; // place of the next pair in the list of layer 3
+    reg skip_b [1:6]; // the second symbol of this pair has been used already
+    reg [6:0] open3 [1:6]; // smallest distance of a layer 3 node that is still open
+    reg [3:0] first2 [1:6];
+    reg down2 [1:6];
+    reg [2:0] position2 [1:6];
+    reg [6:0] leaf [2:6]; // distance of the best answer
+    reg [6:0] limit [2:6]; // leaf + margin, nodes below it are worth a lap
+    reg [15:0] best_x [1:6];
+    reg [111:0] other [1:6]; // smallest distance with the opposite value of a bit, like out_other
 
-    // Stage 1
+    // Stage 1. What depends on the last decision of stage 6 is chosen here, behind the register.
+    reg [3:0] s1_x3; // last path
     reg [3:0] pair_a, pair_b;
-    reg [6:0] path_distance;
+    reg s1_better;
+    reg [6:0] s1_new_leaf, s1_old_leaf;
+    reg [6:0] s1_margin;
+    reg [6:0] s1_next_distance1, s1_next_distance2;
     wire s1_load, s1_pair;
     wire [2:0] s1_kind;
-    wire [3:0] s1_x3a;
     wire [2:0] s1_position2;
     wire [3:0] s1_x2;
+    wire [3:0] s1_lane_x3 [0:1];
+    wire [6:0] s1_leaf;
+    wire [7:0] s1_limit;
     wire [11:0] s1_term_re [0:1];
     wire [11:0] s1_term_im [0:1];
     wire [11:0] s1_z_re [0:1];
     wire [11:0] s1_z_im [0:1];
+    wire [23:0] s1_size [0:1];
     wire [24:0] s1_fold [0:1];
     wire [14:0] s1_error [0:1];
-    wire [6:0] s1_distance [0:1];
 
     // Stage 2, lane a = 0, lane b = 1
     reg [3:0] s2_x3 [0:1];
     reg [24:0] s2_fold [0:1];
-    reg [6:0] s2_distance3 [0:1];
-    reg [11:0] s2_z_re, s2_z_im, s2_y3_re, s2_y3_im;
+    reg [14:0] s2_error3 [0:1];
+    reg [11:0] s2_next_z_re, s2_next_z_im;
     reg [35:0] s2_diag3;
     reg [3:0] s2_x2, s2_next_x;
     reg s2_next_end;
     reg [6:0] s2_path_distance;
-    wire s2_pair, s2_choose_b;
+    wire s2_pair;
     wire [3:0] s2_nearest [0:1];
     wire s2_down [0:1];
     wire [14:0] s2_error [0:1];
     wire [14:0] s2_second_error [0:1];
-    wire [6:0] s2_sum [0:1];
-    wire [6:0] s2_distance2 [0:1];
+    wire [6:0] s2_distance3 [0:1];
     wire [3:0] s2_lane_x2 [0:1];
     wire [11:0] s2_term3_re [0:1];
     wire [11:0] s2_term3_im [0:1];
     wire [11:0] s2_term2_re [0:1];
     wire [11:0] s2_term2_im [0:1];
-    wire [11:0] s2_z1_re [0:1];
-    wire [11:0] s2_z1_im [0:1];
-    wire [24:0] s2_fold1 [0:1];
+    wire [11:0] s2_z_re [0:1];
+    wire [11:0] s2_z_im [0:1];
+    wire [23:0] s2_size [0:1];
     wire [14:0] s2_next_error;
-    wire [6:0] s2_next_sum;
 
     // Stage 3
-    reg [24:0] s3_fold;
-    reg [3:0] s3_x2;
-    reg [6:0] s3_distance3, s3_distance2, s3_other_distance2, s3_next_distance;
-    reg [14:0] s3_second_error2;
-    reg s3_choose_b;
-    wire s3_search, s3_pair, s3_layer1, s3_go, s3_keep;
-    wire [3:0] s3_nearest, s3_second, s3_x1;
-    wire s3_down;
-    wire [14:0] s3_error, s3_second_error;
-    wire [6:0] s3_sum, s3_second_sum, s3_sibling_sum;
-    wire [6:0] s3_waiting;
-    wire [11:0] s3_term_re [1:3];
-    wire [11:0] s3_term_im [1:3];
-    wire [11:0] s3_z_re, s3_z_im;
-    wire [24:0] s3_fold0;
+    reg [3:0] s3_x3 [0:1];
+    reg [3:0] s3_x2 [0:1];
+    reg s3_down2 [0:1];
+    reg [23:0] s3_size [0:1];
+    reg [14:0] s3_error2 [0:1];
+    reg [14:0] s3_second_error2 [0:1];
+    reg [6:0] s3_distance3 [0:1];
+    reg [14:0] s3_next_error;
+    reg [6:0] s3_path_distance;
+    wire s3_pair;
+    wire [24:0] s3_fold [0:1];
+    wire [3:0] s3_nearest [0:1];
+    wire s3_down [0:1];
+    wire [3:0] s3_second [0:1];
+    wire [14:0] s3_error [0:1];
+    wire [14:0] s3_second_error [0:1];
+    wire [6:0] s3_sum [0:1];
+    wire [6:0] s3_distance2 [0:1];
+    wire [6:0] s3_next_sum;
+    wire [11:0] s3_term3_re [0:1];
+    wire [11:0] s3_term3_im [0:1];
+    wire [11:0] s3_term2_re [0:1];
+    wire [11:0] s3_term2_im [0:1];
 
     // Stage 4
-    reg [24:0] s4_fold;
-    reg [3:0] s4_x2, s4_x1;
-    reg [6:0] s4_distance1, s4_next_distance1, s4_next_distance2;
-    reg s4_go;
-    reg [6:0] s4_margin;
-    wire [1:0] s4_slot;
-    wire [3:0] s4_x0;
-    wire [14:0] s4_error;
-    wire [6:0] s4_leaf;
-    wire [7:0] s4_new_limit;
-    wire [6:0] s4_limit;
-    wire s4_search, s4_better, s4_more1, s4_more2, s4_more3, s4_finish, s4_leave;
-    wire [15:0] s4_x, s4_differ;
+    reg [3:0] s4_x3 [0:1];
+    reg [3:0] s4_x2 [0:1];
+    reg [3:0] s4_x1 [0:1];
+    reg s4_down2 [0:1];
+    reg [11:0] s4_row_re [0:1]; // z of layer 0 without the term of layer 1
+    reg [11:0] s4_row_im [0:1];
+    reg [14:0] s4_error1 [0:1];
+    reg [14:0] s4_second_error1 [0:1];
+    reg [14:0] s4_second_error2 [0:1];
+    reg [6:0] s4_distance3 [0:1];
+    reg [6:0] s4_distance2 [0:1];
+    reg [6:0] s4_next_distance;
+    wire s4_choose_b;
+    wire [11:0] s4_term_re, s4_term_im;
+    wire [11:0] s4_z_re, s4_z_im;
+    wire [23:0] s4_size;
 
-    // Distances for the LLRs, one cycle after stage 4
+    // Stage 5
+    reg [3:0] s5_x3, s5_x2, s5_x1;
+    reg [23:0] s5_size;
+    reg [14:0] s5_error1, s5_second_error1, s5_second_error2;
+    reg [6:0] s5_distance3, s5_distance2, s5_other_distance2, s5_next_distance;
+    reg s5_choose_b;
+    wire s5_pair, s5_layer1, s5_search, s5_go, s5_keep;
+    wire [6:0] s5_waiting;
+    wire [24:0] s5_fold;
+    wire [3:0] s5_x0;
+    wire [14:0] s5_error;
+    wire [6:0] s5_sum, s5_second_sum, s5_sibling_sum;
+
+    // Stage 6
+    reg [15:0] s6_x;
+    reg [14:0] s6_error;
+    reg [6:0] s6_distance1;
+    reg [6:0] s6_next_distance [1:2]; // next node of layer 1 and of layer 2
+    reg s6_go;
+    reg [6:0] s6_margin;
+    wire [6:0] s6_square;
+    wire [6:0] s6_leaf;
+    wire signed [7:0] s6_leaf_gap;
+    wire [6:0] s6_node [1:3];
+    wire signed [8:0] s6_node_gap [1:3];
+    wire [3:1] s6_below;
+    wire s6_search, s6_better, s6_finish, s6_leave;
+    wire [3:1] s6_more;
+    wire [15:0] s6_differ;
+
+    // Distances for the LLRs, one cycle after stage 6
     reg leave;
     reg other_update;
     reg [15:0] other_differ; // bits that differ between the new answer and the best one
-    reg [6:0] other_distance;
+    wire [6:0] other_distance;
     wire [111:0] next_other;
 
     // Symbol number position of the list of a layer: first, then by turns on both sides of it
@@ -205,6 +252,11 @@ module MIMO_DET (
     function [6:0] final_distance;
         input [6:0] distance;
         final_distance = (distance >= 7'd125)? NONE : distance + 7'd2;
+    endfunction
+
+    function [2:0] next_slot;
+        input [2:0] number;
+        next_slot = (number == LAST_SLOT)? 3'd0 : number + 3'd1;
     endfunction
 
     //=============================================================
@@ -231,9 +283,13 @@ module MIMO_DET (
     end
 
     // y of layer 3 has nothing to subtract, so its list of symbols is known before the search
-    DET_FOLD u_front_fold (
+    DET_SIZE u_front_size (
         .in_re({front_y_re[39:30], 2'b00}),
         .in_im({front_y_im[39:30], 2'b00}),
+        .out_size(front_size)
+    );
+    DET_SORT u_front_sort (
+        .in_size(front_size),
         .out_fold(front_fold)
     );
     DET_SECTOR u_front_sector (
@@ -246,60 +302,73 @@ module MIMO_DET (
     //=============================================================
     //                            Slots
     //=============================================================
-    assign s1_load = front_valid && (kind[1] == EMPTY) && (slot == load_slot);
+    assign s1_load = front_valid && (kind[1] == EMPTY) && (slot[1] == load_slot);
 
     always @(posedge clk or negedge rst_n) begin
         if(!rst_n) begin
-            slot <= 2'd0;
-            load_slot <= 2'd0;
-            out_slot <= 2'd0;
+            slot[1] <= 3'd0;
+            for(s = 2; s <= 6; s = s + 1) slot[s] <= 3'd7 - s[2:0];
+            load_slot <= 3'd0;
+            out_slot <= 3'd0;
         end
         else begin
-            slot <= slot + 2'd1;
-            if(s1_load) load_slot <= load_slot + 2'd1;
-            if(s4_leave) out_slot <= out_slot + 2'd1;
+            slot[1] <= slot[6];
+            for(s = 2; s <= 6; s = s + 1) slot[s] <= slot[s-1];
+            if(s1_load) load_slot <= next_slot(load_slot);
+            if(s6_leave) out_slot <= next_slot(out_slot);
         end
     end
 
     always @(posedge clk) begin
         if(s1_load) begin
-            slot_k[slot] <= front_k;
-            slot_y_re[slot] <= front_y_re;
-            slot_y_im[slot] <= front_y_im;
-            slot_r_diag[slot] <= front_r_diag;
-            slot_r_re[slot] <= front_r_re;
-            slot_r_im[slot] <= front_r_im;
-            slot_margin[slot] <= front_margin;
+            slot_k[slot[1]] <= front_k;
+            slot_y_re[slot[1]] <= front_y_re;
+            slot_y_im[slot[1]] <= front_y_im;
+            slot_r_diag[slot[1]] <= front_r_diag;
+            slot_r_re[slot[1]] <= front_r_re;
+            slot_r_im[slot[1]] <= front_r_im;
+            slot_margin[slot[1]] <= front_margin;
         end
     end
 
     //=============================================================
     //                          Operands
     //=============================================================
-    // Stage 1 subtracts from y of layer 2, stage 2 from layer 1, stage 3 from layer 0. The diagonal of a layer is used
-    // one stage later. Only layer 3 needs no subtraction, its diagonal belongs to stages 1 and 2.
-    assign read_slot[0] = slot; // stage 3
-    assign read_slot[1] = slot + 2'd1; // stage 2
-    assign read_slot[2] = slot + 2'd2; // stage 1
-    assign read_slot[3] = slot + 2'd2; // stage 1
-
+    // R passes two registers, so it is read two cycles before the stage that uses it. Used in
+    //     stage 1: r23, diagonal of layer 3
+    //     stage 2: r12, r13, diagonal of layer 2
+    //     stage 3: r02, r03, diagonal of layer 1
+    //     stage 4: r01
+    //     stage 5: diagonal of layer 0
     always @(posedge clk) begin
-        read_diag[0] <= slot_r_diag[read_slot[0] - 2'd1][7:0];
-        read_diag[1] <= slot_r_diag[read_slot[1] - 2'd1][16:9];
-        read_diag[2] <= slot_r_diag[read_slot[2] - 2'd1][25:18];
-        read_diag[3] <= slot_r_diag[read_slot[3]][34:27];
-        read_r_re <= {slot_r_re[read_slot[2]][53:45], slot_r_re[read_slot[1]][44:27], slot_r_re[read_slot[0]][26:0]};
-        read_r_im <= {slot_r_im[read_slot[2]][53:45], slot_r_im[read_slot[1]][44:27], slot_r_im[read_slot[0]][26:0]};
+        read_diag[0] <= slot_r_diag[slot[3]][7:0];
+        read_diag[1] <= slot_r_diag[slot[1]][16:9];
+        read_diag[2] <= slot_r_diag[slot[6]][25:18];
+        read_diag[3] <= slot_r_diag[slot[5]][34:27];
+        read_r_re[8:0] <= slot_r_re[slot[2]][8:0];
+        read_r_re[26:9] <= slot_r_re[slot[1]][26:9];
+        read_r_re[44:27] <= slot_r_re[slot[6]][44:27];
+        read_r_re[53:45] <= slot_r_re[slot[5]][53:45];
+        read_r_im[8:0] <= slot_r_im[slot[2]][8:0];
+        read_r_im[26:9] <= slot_r_im[slot[1]][26:9];
+        read_r_im[44:27] <= slot_r_im[slot[6]][44:27];
+        read_r_im[53:45] <= slot_r_im[slot[5]][53:45];
     end
 
-    // y needs no arithmetic, so it is read one cycle later than R
+    // y needs no arithmetic, so it passes only one. It is used in stage 1 (layers 2 and 3), 2 (layer 1) and 3 (layer 0).
+    always @(posedge clk) begin
+        y_re[0] <= {slot_y_re[slot[2]][9:0], 2'b00};
+        y_im[0] <= {slot_y_im[slot[2]][9:0], 2'b00};
+        y_re[1] <= {slot_y_re[slot[1]][19:10], 2'b00};
+        y_im[1] <= {slot_y_im[slot[1]][19:10], 2'b00};
+        y_re[2] <= {slot_y_re[slot[6]][29:20], 2'b00};
+        y_im[2] <= {slot_y_im[slot[6]][29:20], 2'b00};
+        y_re[3] <= {slot_y_re[slot[6]][39:30], 2'b00};
+        y_im[3] <= {slot_y_im[slot[6]][39:30], 2'b00};
+    end
+
     generate
         for(i = 0; i < 4; i = i + 1) begin : LAYER
-            always @(posedge clk) begin
-                y_re[i] <= {slot_y_re[read_slot[i] - 2'd1][10*i +: 10], 2'b00};
-                y_im[i] <= {slot_y_im[read_slot[i] - 2'd1][10*i +: 10], 2'b00};
-            end
-
             DET_SCALE u_scale (
                 .clk(clk),
                 .in_r(read_diag[i]),
@@ -322,11 +391,10 @@ module MIMO_DET (
     //                State That Is Only Passed On
     //=============================================================
     always @(posedge clk or negedge rst_n) begin
-        if(!rst_n) for(s = 2; s <= 4; s = s + 1) kind[s] <= EMPTY;
+        if(!rst_n) for(s = 2; s <= 6; s = s + 1) kind[s] <= EMPTY;
         else begin
             kind[2] <= s1_kind;
-            kind[3] <= kind[2];
-            kind[4] <= kind[3];
+            for(s = 3; s <= 6; s = s + 1) kind[s] <= kind[s-1];
         end
     end
 
@@ -335,11 +403,11 @@ module MIMO_DET (
         laps[2] <= (s1_load)? 7'd0 : laps[1];
         first3[2] <= (s1_load)? front_first3 : first3[1];
         down3[2] <= (s1_load)? front_down3 : down3[1];
-        leaf[2] <= leaf[1] | {7{s1_load}};
-        limit[2] <= limit[1] | {7{s1_load}};
+        leaf[2] <= s1_leaf;
+        limit[2] <= s1_limit[6:0] | {7{s1_limit[7]}};
         best_x[2] <= best_x[1];
         other[2] <= next_other;
-        for(s = 3; s <= 4; s = s + 1) begin
+        for(s = 3; s <= 6; s = s + 1) begin
             first[s] <= first[s-1];
             laps[s] <= laps[s-1];
             first3[s] <= first3[s-1];
@@ -349,36 +417,61 @@ module MIMO_DET (
             best_x[s] <= best_x[s-1];
             other[s] <= other[s-1];
         end
+
+        // Stage 5 changes the first three, stage 4 the last three
+        position3[2] <= position3[1] & {4{~s1_load}};
+        skip_b[2] <= skip_b[1] & ~s1_load;
+        open3[2] <= open3[1] | {7{s1_load}};
+        first2[2] <= first2[1];
+        down2[2] <= down2[1];
+        position2[2] <= s1_position2 & {3{~s1_pair}};
+        for(s = 3; s <= 5; s = s + 1) begin
+            position3[s] <= position3[s-1];
+            skip_b[s] <= skip_b[s-1];
+            open3[s] <= open3[s-1];
+            position2[s] <= position2[s-1];
+        end
+        position2[6] <= position2[5];
+        for(s = 3; s <= 4; s = s + 1) begin
+            first2[s] <= first2[s-1];
+            down2[s] <= down2[s-1];
+        end
+        first2[6] <= first2[5];
+        down2[6] <= down2[5];
     end
 
     //=============================================================
-    //          Stage 1: Layer 3 Distances, z of Layer 2
+    //          Stage 1: z of Layer 2, Errors of Layer 3
     //=============================================================
     // Lane a is also used by the laps that stay on the last path
     assign s1_kind = (s1_load)? LOAD : kind[1];
     assign s1_pair = (kind[1] == PAIR);
-    assign s1_x3a = (s1_pair)? pair_a : x3[1];
+    assign s1_lane_x3[0] = (s1_pair)? pair_a : s1_x3;
+    assign s1_lane_x3[1] = pair_b;
     assign s1_position2 = position2[1] + {2'd0, kind[1] == LAYER2};
     assign s1_x2 = list_symbol(first2[1], down2[1], {1'b0, s1_position2});
 
+    assign s1_leaf = ((s1_better)? s1_new_leaf : s1_old_leaf) | {7{s1_load}};
+    assign s1_limit = {1'b0, s1_leaf} + {1'b0, s1_margin};
+
     generate
         for(i = 0; i < 2; i = i + 1) begin : STAGE_1
-            wire [3:0] x3_lane;
-
-            assign x3_lane = (i == 0)? s1_x3a : pair_b;
-
             DET_TERM u_term23 (
                 .in_re(product_re[5]),
                 .in_im(product_im[5]),
-                .in_k(x3_lane),
+                .in_k(s1_lane_x3[i]),
                 .out_re(s1_term_re[i]),
                 .out_im(s1_term_im[i])
             );
             assign s1_z_re[i] = y_re[2] + s1_term_re[i];
             assign s1_z_im[i] = y_im[2] + s1_term_im[i];
-            DET_FOLD u_fold2 (
+            DET_SIZE u_size2 (
                 .in_re(s1_z_re[i]),
                 .in_im(s1_z_im[i]),
+                .out_size(s1_size[i])
+            );
+            DET_SORT u_sort2 (
+                .in_size(s1_size[i]),
                 .out_fold(s1_fold[i])
             );
 
@@ -386,51 +479,51 @@ module MIMO_DET (
                 .in_re(y_re[3]),
                 .in_im(y_im[3]),
                 .in_diag(diag[3]),
-                .in_k(x3_lane),
+                .in_k(s1_lane_x3[i]),
                 .out_error(s1_error[i])
-            );
-            DET_DISTANCE u_distance3 (
-                .in_error(s1_error[i]),
-                .in_distance(7'd0),
-                .out_distance(s1_distance[i])
             );
 
             always @(posedge clk) begin
-                s2_x3[i] <= x3_lane;
+                s2_x3[i] <= s1_lane_x3[i];
                 s2_fold[i] <= s1_fold[i];
-                s2_distance3[i] <= s1_distance[i];
+                s2_error3[i] <= s1_error[i];
             end
         end
     endgenerate
 
     always @(posedge clk) begin
-        s2_z_re <= s1_z_re[0];
-        s2_z_im <= s1_z_im[0];
-        s2_y3_re <= y_re[3];
-        s2_y3_im <= y_im[3];
         s2_diag3 <= diag[3];
         s2_x2 <= s1_x2;
-        s2_path_distance <= path_distance;
+        s2_path_distance <= (kind[1] == LAYER1)? s1_next_distance1 : s1_next_distance2;
         // The node after the ones of this lap: layer 3 after a pair, otherwise layer 2
-        if(s1_pair) s2_next_x <= list_symbol(first3[1], down3[1], position3[1] + 4'd2);
-        else s2_next_x <= list_symbol(first2[1], down2[1], {1'b0, s1_position2} + 4'd1);
+        if(s1_pair) begin
+            s2_next_z_re <= y_re[3];
+            s2_next_z_im <= y_im[3];
+            s2_next_x <= list_symbol(first3[1], down3[1], position3[1] + 4'd2);
+        end
+        else begin
+            s2_next_z_re <= s1_z_re[0];
+            s2_next_z_im <= s1_z_im[0];
+            s2_next_x <= list_symbol(first2[1], down2[1], {1'b0, s1_position2} + 4'd1);
+        end
         s2_next_end <= (s1_pair)? (position3[1] >= 4'd14) : (s1_position2 == 3'd7);
-
-        position3[2] <= position3[1] & {4{~s1_load}};
-        skip_b[2] <= skip_b[1] & ~s1_load;
-        open3[2] <= open3[1] | {7{s1_load}};
-        first2[2] <= first2[1];
-        down2[2] <= down2[1];
-        position2[2] <= s1_position2;
     end
 
     //=============================================================
-    //          Stage 2: Layer 2 Distances, z of Layer 1
+    //     Stage 2: Nearest Layer 2 Symbol, Layer 3 Distances
     //=============================================================
     assign s2_pair = (kind[2] == PAIR);
+    assign s2_lane_x2[0] = (s2_pair)? s2_nearest[0] : s2_x2;
+    assign s2_lane_x2[1] = s2_nearest[1];
 
     generate
         for(i = 0; i < 2; i = i + 1) begin : STAGE_2
+            DET_DISTANCE u_distance3 (
+                .in_error(s2_error3[i]),
+                .in_distance(7'd0),
+                .out_distance(s2_distance3[i])
+            );
+
             DET_NEAREST u_nearest2 (
                 .in_fold(s2_fold[i]),
                 .in_diag(diag[2]),
@@ -438,11 +531,6 @@ module MIMO_DET (
                 .out_down(s2_down[i]),
                 .out_error(s2_error[i]),
                 .out_second_error(s2_second_error[i])
-            );
-            DET_DISTANCE u_distance2 (
-                .in_error(s2_error[i]),
-                .in_distance(s2_distance3[i]),
-                .out_distance(s2_sum[i])
             );
 
             DET_TERM u_term13 (
@@ -460,183 +548,249 @@ module MIMO_DET (
                 .out_im(s2_term2_im[i])
             );
             // + 1: the two terms bring two half LSBs
-            assign s2_z1_re[i] = (y_re[1] + s2_term3_re[i] + 12'd1) + s2_term2_re[i];
-            assign s2_z1_im[i] = (y_im[1] + s2_term3_im[i] + 12'd1) + s2_term2_im[i];
-            DET_FOLD u_fold1 (
-                .in_re(s2_z1_re[i]),
-                .in_im(s2_z1_im[i]),
-                .out_fold(s2_fold1[i])
+            assign s2_z_re[i] = (y_re[1] + s2_term3_re[i] + 12'd1) + s2_term2_re[i];
+            assign s2_z_im[i] = (y_im[1] + s2_term3_im[i] + 12'd1) + s2_term2_im[i];
+            DET_SIZE u_size1 (
+                .in_re(s2_z_re[i]),
+                .in_im(s2_z_im[i]),
+                .out_size(s2_size[i])
             );
+
+            always @(posedge clk) begin
+                s3_x3[i] <= s2_x3[i];
+                s3_x2[i] <= s2_lane_x2[i];
+                s3_down2[i] <= s2_down[i];
+                s3_size[i] <= s2_size[i];
+                s3_error2[i] <= s2_error[i];
+                s3_second_error2[i] <= s2_second_error[i];
+                s3_distance3[i] <= s2_distance3[i];
+            end
         end
     endgenerate
 
-    assign s2_lane_x2[0] = (s2_pair)? s2_nearest[0] : s2_x2;
-    assign s2_lane_x2[1] = s2_nearest[1];
-    assign s2_distance2[0] = (s2_pair)? s2_sum[0] : s2_path_distance;
-    // The list of layer 3 has 16 symbols, at position 15 there is no second one
-    assign s2_distance2[1] = s2_sum[1] | {7{~s2_pair | skip_b[2] | (position3[2] == 4'd15)}};
-    assign s2_choose_b = (s2_distance2[1] < s2_distance2[0]);
-
     DET_ERROR u_next_error (
-        .in_re((s2_pair)? s2_y3_re : s2_z_re),
-        .in_im((s2_pair)? s2_y3_im : s2_z_im),
+        .in_re(s2_next_z_re),
+        .in_im(s2_next_z_im),
         .in_diag((s2_pair)? s2_diag3 : diag[2]),
         .in_k(s2_next_x),
         .out_error(s2_next_error)
     );
-    DET_DISTANCE u_next_distance (
-        .in_error({s2_next_error[14] | s2_next_end, s2_next_error[13:0]}),
-        .in_distance(s2_distance3[0] & {7{~s2_pair}}),
-        .out_distance(s2_next_sum)
-    );
 
     always @(posedge clk) begin
-        s3_choose_b <= s2_choose_b;
-        s3_fold <= s2_fold1[s2_choose_b];
-        s3_x2 <= s2_lane_x2[s2_choose_b];
-        s3_distance3 <= s2_distance3[s2_choose_b];
-        s3_distance2 <= s2_distance2[s2_choose_b];
-        s3_other_distance2 <= s2_distance2[~s2_choose_b];
-        s3_second_error2 <= s2_second_error[s2_choose_b];
-        s3_next_distance <= s2_next_sum;
-
-        position3[3] <= position3[2];
-        skip_b[3] <= skip_b[2];
-        open3[3] <= open3[2];
-        x3[3] <= s2_x3[s2_choose_b];
-        first2[3] <= (s2_pair)? s2_nearest[s2_choose_b] : first2[2];
-        down2[3] <= (s2_pair)? s2_down[s2_choose_b] : down2[2];
-        position2[3] <= position2[2] & {3{~s2_pair}};
+        s3_next_error <= {s2_next_error[14] | s2_next_end, s2_next_error[13:0]};
+        s3_path_distance <= s2_path_distance;
     end
 
     //=============================================================
-    //          Stage 3: Layer 1 Distances, z of Layer 0
+    //     Stage 3: Nearest Layer 1 Symbol, Layer 2 Distances
     //=============================================================
     assign s3_pair = (kind[3] == PAIR);
-    assign s3_layer1 = (kind[3] == LAYER1);
-    assign s3_search = s3_pair | s3_layer1 | (kind[3] == LAYER2);
-    assign s3_go = s3_search & (first[3] | ~s3_pair | (s3_distance2 < limit[3]));
+    assign s3_distance2[0] = (s3_pair)? s3_sum[0] : s3_path_distance;
+    // The list of layer 3 has 16 symbols, at position 15 there is no second one
+    assign s3_distance2[1] = s3_sum[1] | {7{~s3_pair | skip_b[3] | (position3[3] == 4'd15)}};
 
-    // The symbol of the pair that was not chosen stays in the list as long as it is worth a lap
-    assign s3_keep = (s3_other_distance2 < limit[3]);
-    assign s3_waiting = s3_other_distance2 | {7{~s3_keep}};
+    generate
+        for(i = 0; i < 2; i = i + 1) begin : STAGE_3
+            DET_DISTANCE u_distance2 (
+                .in_error(s3_error2[i]),
+                .in_distance(s3_distance3[i]),
+                .out_distance(s3_sum[i])
+            );
 
-    DET_NEAREST u_nearest1 (
-        .in_fold(s3_fold),
-        .in_diag(diag[1]),
-        .out_k(s3_nearest),
-        .out_down(s3_down),
-        .out_error(s3_error),
-        .out_second_error(s3_second_error)
-    );
-    DET_DISTANCE u_distance1 (
-        .in_error(s3_error),
-        .in_distance(s3_distance2),
-        .out_distance(s3_sum)
-    );
-    DET_DISTANCE u_second_distance1 (
-        .in_error(s3_second_error),
-        .in_distance(s3_distance2),
-        .out_distance(s3_second_sum)
-    );
-    DET_DISTANCE u_second_distance2 (
-        .in_error(s3_second_error2),
-        .in_distance(s3_distance3),
-        .out_distance(s3_sibling_sum)
+            DET_SORT u_sort1 (
+                .in_size(s3_size[i]),
+                .out_fold(s3_fold[i])
+            );
+            DET_NEAREST u_nearest1 (
+                .in_fold(s3_fold[i]),
+                .in_diag(diag[1]),
+                .out_k(s3_nearest[i]),
+                .out_down(s3_down[i]),
+                .out_error(s3_error[i]),
+                .out_second_error(s3_second_error[i])
+            );
+            assign s3_second[i] = (s3_down[i])? s3_nearest[i] - 4'd1 : s3_nearest[i] + 4'd1;
+
+            DET_TERM u_term03 (
+                .in_re(product_re[2]),
+                .in_im(product_im[2]),
+                .in_k(s3_x3[i]),
+                .out_re(s3_term3_re[i]),
+                .out_im(s3_term3_im[i])
+            );
+            DET_TERM u_term02 (
+                .in_re(product_re[1]),
+                .in_im(product_im[1]),
+                .in_k(s3_x2[i]),
+                .out_re(s3_term2_re[i]),
+                .out_im(s3_term2_im[i])
+            );
+
+            always @(posedge clk) begin
+                s4_x3[i] <= s3_x3[i];
+                s4_x2[i] <= s3_x2[i];
+                s4_x1[i] <= (kind[3] == LAYER1)? s3_second[i] : s3_nearest[i];
+                s4_down2[i] <= s3_down2[i];
+                // + 2: the three terms of layer 0 bring three half LSBs, and z has one itself
+                s4_row_re[i] <= y_re[0] + s3_term3_re[i] + s3_term2_re[i] + 12'd2;
+                s4_row_im[i] <= y_im[0] + s3_term3_im[i] + s3_term2_im[i] + 12'd2;
+                s4_error1[i] <= s3_error[i];
+                s4_second_error1[i] <= s3_second_error[i];
+                s4_second_error2[i] <= s3_second_error2[i];
+                s4_distance3[i] <= s3_distance3[i];
+                s4_distance2[i] <= s3_distance2[i];
+            end
+        end
+    endgenerate
+
+    DET_DISTANCE u_next_distance (
+        .in_error(s3_next_error),
+        .in_distance(s3_distance3[0] & {7{~s3_pair}}),
+        .out_distance(s3_next_sum)
     );
 
-    assign s3_second = (s3_down)? s3_nearest - 4'd1 : s3_nearest + 4'd1;
-    assign s3_x1 = (s3_layer1)? s3_second : s3_nearest;
+    always @(posedge clk) s4_next_distance <= s3_next_sum;
+
+    //=============================================================
+    //          Stage 4: Choice of the Lane, z of Layer 0
+    //=============================================================
+    // Only a pair has a second lane, in all other laps its distance is NONE
+    assign s4_choose_b = (s4_distance2[1] < s4_distance2[0]);
 
     DET_TERM u_term01 (
         .in_re(product_re[0]),
         .in_im(product_im[0]),
-        .in_k(s3_x1),
-        .out_re(s3_term_re[1]),
-        .out_im(s3_term_im[1])
+        .in_k(s4_x1[s4_choose_b]),
+        .out_re(s4_term_re),
+        .out_im(s4_term_im)
     );
-    DET_TERM u_term02 (
-        .in_re(product_re[1]),
-        .in_im(product_im[1]),
-        .in_k(s3_x2),
-        .out_re(s3_term_re[2]),
-        .out_im(s3_term_im[2])
-    );
-    DET_TERM u_term03 (
-        .in_re(product_re[2]),
-        .in_im(product_im[2]),
-        .in_k(x3[3]),
-        .out_re(s3_term_re[3]),
-        .out_im(s3_term_im[3])
-    );
-    // + 2: the three terms bring three half LSBs, and z has one itself
-    assign s3_z_re = (y_re[0] + s3_term_re[2] + s3_term_re[3] + 12'd2) + s3_term_re[1];
-    assign s3_z_im = (y_im[0] + s3_term_im[2] + s3_term_im[3] + 12'd2) + s3_term_im[1];
-    DET_FOLD u_fold0 (
-        .in_re(s3_z_re),
-        .in_im(s3_z_im),
-        .out_fold(s3_fold0)
+    assign s4_z_re = s4_row_re[s4_choose_b] + s4_term_re;
+    assign s4_z_im = s4_row_im[s4_choose_b] + s4_term_im;
+    DET_SIZE u_size0 (
+        .in_re(s4_z_re),
+        .in_im(s4_z_im),
+        .out_size(s4_size)
     );
 
     always @(posedge clk) begin
-        s4_fold <= s3_fold0;
-        s4_x2 <= s3_x2;
-        s4_x1 <= s3_x1;
-        // A lap of kind LAYER1 brings the distance of its layer 1 node along
-        s4_distance1 <= (s3_layer1)? s3_distance2 : s3_sum;
-        s4_next_distance1 <= s3_second_sum;
-        s4_next_distance2 <= (s3_pair)? s3_sibling_sum : s3_next_distance;
-        s4_go <= s3_go;
-        s4_margin <= slot_margin[slot + 2'd2];
+        s5_choose_b <= s4_choose_b;
+        s5_x3 <= s4_x3[s4_choose_b];
+        s5_x2 <= s4_x2[s4_choose_b];
+        s5_x1 <= s4_x1[s4_choose_b];
+        s5_size <= s4_size;
+        s5_error1 <= s4_error1[s4_choose_b];
+        s5_second_error1 <= s4_second_error1[s4_choose_b];
+        s5_second_error2 <= s4_second_error2[s4_choose_b];
+        s5_distance3 <= s4_distance3[s4_choose_b];
+        s5_distance2 <= s4_distance2[s4_choose_b];
+        s5_other_distance2 <= s4_distance2[~s4_choose_b];
+        s5_next_distance <= s4_next_distance;
 
-        if(!s3_pair) begin
-            position3[4] <= position3[3];
-            skip_b[4] <= skip_b[3];
-            open3[4] <= open3[3];
-        end
-        else begin
-            // Next pair: the two after this one, or the symbol that waits and its partner
-            position3[4] <= position3[3] + {2'd0, ~s3_keep, s3_keep & ~s3_choose_b};
-            skip_b[4] <= s3_keep & s3_choose_b;
-            open3[4] <= (s3_waiting < s3_next_distance)? s3_waiting : s3_next_distance;
-        end
-        x3[4] <= x3[3];
-        first2[4] <= first2[3];
-        down2[4] <= down2[3];
-        position2[4] <= position2[3];
+        // A pair starts a new list of layer 2, at its nearest symbol
+        first2[5] <= (kind[4] == PAIR)? s4_x2[s4_choose_b] : first2[4];
+        down2[5] <= (kind[4] == PAIR)? s4_down2[s4_choose_b] : down2[4];
     end
 
     //=============================================================
-    //             Stage 4: Layer 0 Distance, Next Lap
+    //     Stage 5: Nearest Layer 0 Symbol, Layer 1 Distances
     //=============================================================
-    assign s4_slot = slot + 2'd1;
+    assign s5_pair = (kind[5] == PAIR);
+    assign s5_layer1 = (kind[5] == LAYER1);
+    assign s5_search = s5_pair | s5_layer1 | (kind[5] == LAYER2);
+    assign s5_go = s5_search & (first[5] | ~s5_pair | (s5_distance2 < limit[5]));
 
+    // The symbol of the pair that was not chosen stays in the list as long as it is worth a lap
+    assign s5_keep = (s5_other_distance2 < limit[5]);
+    assign s5_waiting = s5_other_distance2 | {7{~s5_keep}};
+
+    DET_SORT u_sort0 (
+        .in_size(s5_size),
+        .out_fold(s5_fold)
+    );
     DET_NEAREST #(.FINE(1)) u_nearest0 (
-        .in_fold(s4_fold),
+        .in_fold(s5_fold),
         .in_diag(diag[0]),
-        .out_k(s4_x0),
+        .out_k(s5_x0),
         .out_down(),
-        .out_error(s4_error),
+        .out_error(s5_error),
         .out_second_error()
     );
-    DET_DISTANCE u_distance0 (
-        .in_error(s4_error),
-        .in_distance(s4_distance1),
-        .out_distance(s4_leaf)
+    DET_DISTANCE u_distance1 (
+        .in_error(s5_error1),
+        .in_distance(s5_distance2),
+        .out_distance(s5_sum)
+    );
+    DET_DISTANCE u_second_distance1 (
+        .in_error(s5_second_error1),
+        .in_distance(s5_distance2),
+        .out_distance(s5_second_sum)
+    );
+    DET_DISTANCE u_second_distance2 (
+        .in_error(s5_second_error2),
+        .in_distance(s5_distance3),
+        .out_distance(s5_sibling_sum)
     );
 
-    assign s4_x = {x3[4], s4_x2, s4_x1, s4_x0};
-    assign s4_search = (kind[4] == PAIR) | (kind[4] == LAYER2) | (kind[4] == LAYER1);
-    assign s4_better = s4_go & (first[4] | (s4_leaf < leaf[4]));
-    assign s4_new_limit = {1'b0, s4_leaf} + {1'b0, s4_margin};
-    assign s4_limit = (s4_better)? s4_new_limit[6:0] | {7{s4_new_limit[7]}} : limit[4];
+    always @(posedge clk) begin
+        s6_x <= {s5_x3, s5_x2, s5_x1, s5_x0};
+        s6_error <= s5_error;
+        // A lap of kind LAYER1 brings the distance of its layer 1 node along
+        s6_distance1 <= (s5_layer1)? s5_distance2 : s5_sum;
+        s6_next_distance[1] <= s5_second_sum;
+        s6_next_distance[2] <= (s5_pair)? s5_sibling_sum : s5_next_distance;
+        s6_go <= s5_go;
+        s6_margin <= slot_margin[slot[5]];
+
+        if(!s5_pair) begin
+            position3[6] <= position3[5];
+            skip_b[6] <= skip_b[5];
+            open3[6] <= open3[5];
+        end
+        else begin
+            // Next pair: the two after this one, or the symbol that waits and its partner
+            position3[6] <= position3[5] + {2'd0, ~s5_keep, s5_keep & ~s5_choose_b};
+            skip_b[6] <= s5_keep & s5_choose_b;
+            open3[6] <= (s5_waiting < s5_next_distance)? s5_waiting : s5_next_distance;
+        end
+    end
+
+    //=============================================================
+    //             Stage 6: Layer 0 Distance, Next Lap
+    //=============================================================
+    DET_SQUARE u_square0 (
+        .in_error(s6_error[13:0]),
+        .out_square(s6_square)
+    );
+    DET_DISTANCE u_distance0 (
+        .in_error(s6_error),
+        .in_distance(s6_distance1),
+        .out_distance(s6_leaf)
+    );
+    assign s6_search = (kind[6] == PAIR) | (kind[6] == LAYER2) | (kind[6] == LAYER1);
+
+    // The square comes last, so everything else is subtracted before and each decision is one comparison with the square:
+    //     distance1 + square < leaf               the answer is better than the best one
+    //     node < distance1 + square + margin      the node is worth a lap after this answer
+    // A node must also be below the old limit. If the answer is not better, this is the stricter one of the two.
+    assign s6_leaf_gap = {1'b0, leaf[6]} - {1'b0, s6_distance1};
+    assign s6_better = s6_go & (first[6] | (~s6_error[14] & ($signed({1'b0, s6_square}) < s6_leaf_gap)));
+
+    assign s6_node[1] = s6_next_distance[1];
+    assign s6_node[2] = s6_next_distance[2];
+    assign s6_node[3] = open3[6];
+    generate
+        for(i = 1; i <= 3; i = i + 1) begin : NODE
+            assign s6_node_gap[i] = {2'b00, s6_node[i]} - {2'b00, s6_margin} - {2'b00, s6_distance1};
+            assign s6_below[i] = (s6_node[i] < limit[6]) & (~s6_go | s6_error[14] | ($signed({2'b00, s6_square}) > s6_node_gap[i]));
+        end
+    endgenerate
 
     // Only the two nearest symbols of layer 1 are tried
-    assign s4_more1 = s4_go & (kind[4] != LAYER1) & (first[4] | (s4_distance1 < limit[4])) & (s4_next_distance1 < s4_limit);
-    assign s4_more2 = s4_go & (s4_next_distance2 < s4_limit);
-    assign s4_more3 = (open3[4] < s4_limit);
-    assign s4_finish = (laps[4] == LAST_LAP) | ~(s4_more1 | s4_more2 | s4_more3);
-    assign s4_leave = (s4_slot == out_slot) & ((kind[4] == DONE) | (s4_search & s4_finish));
+    assign s6_more[1] = s6_go & (kind[6] != LAYER1) & (first[6] | (s6_distance1 < limit[6])) & s6_below[1];
+    assign s6_more[2] = s6_go & s6_below[2];
+    assign s6_more[3] = s6_below[3];
+    assign s6_finish = (laps[6] == LAST_LAP) | ~(s6_more[1] | s6_more[2] | s6_more[3]);
+    assign s6_leave = (slot[6] == out_slot) & ((kind[6] == DONE) | (s6_search & s6_finish));
 
     always @(posedge clk or negedge rst_n) begin
         if(!rst_n) begin
@@ -644,36 +798,39 @@ module MIMO_DET (
             leave <= 1'b0;
         end
         else begin
-            leave <= s4_leave;
-            if(s4_leave) kind[1] <= EMPTY;
-            else if(kind[4] == LOAD) kind[1] <= PAIR;
-            else if(!s4_search) kind[1] <= kind[4];
-            else if(s4_finish) kind[1] <= DONE;
-            else if(s4_more1) kind[1] <= LAYER1;
-            else if(s4_more2) kind[1] <= LAYER2;
+            leave <= s6_leave;
+            if(s6_leave) kind[1] <= EMPTY;
+            else if(kind[6] == LOAD) kind[1] <= PAIR;
+            else if(!s6_search) kind[1] <= kind[6];
+            else if(s6_finish) kind[1] <= DONE;
+            else if(s6_more[1]) kind[1] <= LAYER1;
+            else if(s6_more[2]) kind[1] <= LAYER2;
             else kind[1] <= PAIR;
         end
     end
 
     always @(posedge clk) begin
-        first[1] <= (kind[4] == LOAD);
-        laps[1] <= laps[4] + {6'd0, s4_search};
-        first3[1] <= first3[4];
-        down3[1] <= down3[4];
-        position3[1] <= position3[4];
-        skip_b[1] <= skip_b[4];
-        open3[1] <= open3[4];
-        x3[1] <= x3[4];
-        first2[1] <= first2[4];
-        down2[1] <= down2[4];
-        position2[1] <= position2[4];
-        leaf[1] <= (s4_better)? s4_leaf : leaf[4];
-        limit[1] <= s4_limit;
-        best_x[1] <= (s4_better)? s4_x : best_x[4];
-        other[1] <= other[4] | {112{first[4]}};
-        pair_a <= list_symbol(first3[4], down3[4], position3[4]);
-        pair_b <= list_symbol(first3[4], down3[4], position3[4] + 4'd1);
-        path_distance <= (s4_more1)? s4_next_distance1 : s4_next_distance2;
+        first[1] <= (kind[6] == LOAD);
+        laps[1] <= laps[6] + {6'd0, s6_search};
+        first3[1] <= first3[6];
+        down3[1] <= down3[6];
+        position3[1] <= position3[6];
+        skip_b[1] <= skip_b[6];
+        open3[1] <= open3[6];
+        first2[1] <= first2[6];
+        down2[1] <= down2[6];
+        position2[1] <= position2[6];
+        best_x[1] <= (s6_better)? s6_x : best_x[6];
+        other[1] <= other[6] | {112{first[6]}};
+        s1_x3 <= s6_x[15:12];
+        pair_a <= list_symbol(first3[6], down3[6], position3[6]);
+        pair_b <= list_symbol(first3[6], down3[6], position3[6] + 4'd1);
+        s1_better <= s6_better;
+        s1_new_leaf <= s6_leaf;
+        s1_old_leaf <= leaf[6];
+        s1_margin <= s6_margin;
+        s1_next_distance1 <= s6_next_distance[1];
+        s1_next_distance2 <= s6_next_distance[2];
     end
 
     //=============================================================
@@ -681,10 +838,11 @@ module MIMO_DET (
     //=============================================================
     // For a bit that differs between the new answer and the best one, the farther answer of the two has the opposite
     // value. The next lap does not depend on this, so it is done one cycle later.
+    assign other_distance = (s1_better)? s1_old_leaf : s1_new_leaf;
+
     always @(posedge clk) begin
-        other_update <= s4_go & ~first[4];
-        other_differ <= s4_differ;
-        other_distance <= (s4_better)? leaf[4] : s4_leaf;
+        other_update <= s6_go & ~first[6];
+        other_differ <= s6_differ;
     end
 
     generate
@@ -692,8 +850,8 @@ module MIMO_DET (
             wire [3:0] change;
 
             // The bits of a symbol are its Gray code k ^ (k >> 1)
-            assign change = s4_x[4*i +: 4] ^ best_x[4][4*i +: 4];
-            assign s4_differ[4*i +: 4] = change ^ {1'b0, change[3:1]};
+            assign change = s6_x[4*i +: 4] ^ best_x[6][4*i +: 4];
+            assign s6_differ[4*i +: 4] = change ^ {1'b0, change[3:1]};
         end
 
         for(i = 0; i < 16; i = i + 1) begin : BIT
@@ -721,9 +879,9 @@ module MIMO_DET (
 
     always @(posedge clk) begin
         if(leave) begin
-            out_k <= slot_k[slot];
+            out_k <= slot_k[slot[1]];
             out_x <= best_x[1];
-            out_ped <= final_distance(leaf[1]);
+            out_ped <= final_distance((s1_better)? s1_new_leaf : s1_old_leaf);
         end
     end
 
@@ -842,21 +1000,31 @@ module DET_TERM (
 
 endmodule
 
-// Folds z into the sector from 0 to 45 degrees, where only 3 of the 16 symbols are left to choose from
-module DET_FOLD (
+// Absolute values of the two coordinates of z
+module DET_SIZE (
     input [11:0] in_re, // S3.8
     input [11:0] in_im,
+
+    output [23:0] out_size // {sign of im, sign of re, size of im, size of re}
+);
+
+    assign out_size[10:0] = in_re[10:0] ^ {11{in_re[11]}};
+    assign out_size[21:11] = in_im[10:0] ^ {11{in_im[11]}};
+    assign out_size[23:22] = {in_im[11], in_re[11]};
+
+endmodule
+
+// Folds z into the sector from 0 to 45 degrees, where only 3 of the 16 symbols are left to choose from
+module DET_SORT (
+    input [23:0] in_size, // from DET_SIZE
 
     output [24:0] out_fold // {swap, sign of im, sign of re, smaller, larger}
 );
 
-    wire [10:0] size_re, size_im;
     wire swap;
 
-    assign size_re = in_re[10:0] ^ {11{in_re[11]}};
-    assign size_im = in_im[10:0] ^ {11{in_im[11]}};
-    assign swap = (size_im > size_re);
-    assign out_fold = {swap, in_im[11], in_re[11], (swap)? size_re : size_im, (swap)? size_im : size_re};
+    assign swap = (in_size[21:11] > in_size[10:0]);
+    assign out_fold = {swap, in_size[23:22], (swap)? in_size[10:0] : in_size[21:11], (swap)? in_size[21:11] : in_size[10:0]};
 
 endmodule
 
@@ -1043,6 +1211,24 @@ module DET_ERROR (
 
 endmodule
 
+// |error|^2, cut to the LSB of a distance
+module DET_SQUARE (
+    input [13:0] in_error, // two coordinates in U0.7
+
+    output [6:0] out_square // U1.6
+);
+
+    wire [6:0] a, b;
+    wire [14:0] square; // U1.14
+
+    // (a + 1/2)^2 = a (a + 1) + 1/4
+    assign a = in_error[13:7];
+    assign b = in_error[6:0];
+    assign square = a * ({8'd0, a} + 15'd1) + b * ({8'd0, b} + 15'd1);
+    assign out_square = square[14:8];
+
+endmodule
+
 // Adds |error|^2 to a distance. The largest value 127 also stands for "no node".
 module DET_DISTANCE (
     input [14:0] in_error, // {too large, two coordinates in U0.7}
@@ -1051,15 +1237,14 @@ module DET_DISTANCE (
     output [6:0] out_distance
 );
 
-    wire [6:0] a, b;
-    wire [14:0] square; // U1.14
+    wire [6:0] square;
     wire [7:0] sum;
 
-    // (a + 1/2)^2 = a (a + 1) + 1/4
-    assign a = in_error[13:7];
-    assign b = in_error[6:0];
-    assign square = a * ({8'd0, a} + 15'd1) + b * ({8'd0, b} + 15'd1);
-    assign sum = {1'b0, square[14:8]} + {1'b0, in_distance};
+    DET_SQUARE u_square (
+        .in_error(in_error[13:0]),
+        .out_square(square)
+    );
+    assign sum = {1'b0, square} + {1'b0, in_distance};
     assign out_distance = sum[6:0] | {7{sum[7] | in_error[14]}};
 
 endmodule

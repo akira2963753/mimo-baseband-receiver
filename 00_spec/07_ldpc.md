@@ -204,7 +204,7 @@ Iteration 的上限是錯誤率和運算時間之間的取捨。SNR = 15 dB 時,
 | 項目 | 目前的建議 | 說明 |
 |---|---|---|
 | Code rate | 1/2 | 後續可能加入其他 code rate |
-| Clock | 1.6 GHz | 尚未合成。限制頻率的可能是 Min Search, 其比較運算無法以 pipeline 分級, 但是取絕對值可以移到前一級 |
+| Clock | 1.6 GHz | 合成後符合, 但是沒有餘裕。Layout 後可能限制頻率的是 Min Search, 其比較運算無法以 pipeline 分級, 但是取絕對值可以移到前一級 |
 
 ---
 

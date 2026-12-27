@@ -62,7 +62,7 @@ Pilot 的處理流程:
 
 | 模組 | 一份電路時可用的 cycles | 兩份電路時可用的 cycles | 需要的 cycles |
 |---|:---:|:---:|:---:|
-| `MIMO_DET`, 每個 subcarrier | 26.2 | 52.5 | 最慢的 frame 平均 35.6 ([5.2](05_mimo_det.md#hardware-architecture)) |
+| `MIMO_DET`, 每個 subcarrier | 26.2 | 52.5 | 最慢的 frame 平均 39.9 ([5.2](05_mimo_det.md#hardware-architecture)) |
 | `LDPC_DEC`, 每個 codeword | 1066 | 2133 | 最久 1651 ([7.2](07_ldpc.md#hardware-architecture)) |
 
 因此本設計將資料平均分配到兩條相同的 **lane**: **偶數** subcarrier 由 lane 0 處理, **奇數**由 lane 1 處理。每條 lane 有各自的 y memory、`QHY`、FIFO、`MIMO_DET`、`LLR`、`DEINTER`、`LDPC_DEC` 和 QR memory。`CHE`、H memory 和 `QRD` 每個 frame 只運算一次, 由兩條 lane 共用。
@@ -89,7 +89,7 @@ Subcarrier 和 codeword 是對同一組 bits 的兩種劃分, 彼此沒有包含
 | `CHE` | 一個 pilot 的 **y**(k), 72 bits | **H**(k) 的一個 column, 72 bits | 一個 pilot symbol, 輸出 255 個 column |
 | `QRD` | **H**(k) 的一個 column, 72 bits | **R**(k) 或 **Q**<sup>H</sup>(k) 的一個 column, 72 bits | 一個 k, 輸入 4 次、輸出 8 次, 每 16 cycles 一個 |
 | `QHY` | **Q**<sup>H</sup>(k) 的一個 column 和 **y**(k), 144 bits | 一個 k 的 **Q**<sup>H</sup>**y**, 80 bits | 一個 k, 輸入 4 次、輸出 1 次, 每 16 cycles 一個 |
-| `MIMO_DET` | 一個 k 的 **Q**<sup>H</sup>**y** 和 **R**, 224 bits | 一個 k 的答案和 17 個距離, 135 bits | 一個 k, 時間不固定, SNR = 16 dB 時平均 22.4 cycles |
+| `MIMO_DET` | 一個 k 的 **Q**<sup>H</sup>**y** 和 **R**, 224 bits | 一個 k 的答案和 17 個距離, 135 bits | 一個 k, 時間不固定, SNR = 16 dB 時平均 25.8 cycles |
 | `LLR` | `MIMO_DET` 的一次輸出, 135 bits | 一個 k 的 16 個 LLR, 80 bits | 一個 k, 每個 cycle 可接收一個 |
 | `DEINTER` | 一個 k 的 16 個 LLR, 80 bits | 一個 codeword 的 27 個 LLR, 135 bits | 一個 symbol, 輸入 122 次、輸出 3 x 24 次 |
 | `LDPC_DEC` | 27 個 LLR, 135 bits | 27 個 information bits | 一個 codeword, 輸入 24 次、輸出 12 次, 最久 1651 cycles |
@@ -284,7 +284,7 @@ FFT 每 12.5 ns 接收一個 sample, 因此輸出的平均間隔不小於 12.5 n
 |---|---|---|
 | 測試資料的數量 | 至少 30000 個 subcarrier | 數量不足時, 平均誤差的統計不穩定 |
 | 雜訊的能量 σ² | `in_margin` 和 `in_inv_n0` 由外部提供 | 後續可改為在硬體內以 pilot 估計 |
-| Clock | 400、800 和 1600 MHz | 400 MHz 是取樣速率 80 MHz 的 5 倍, 三個 clock 由同一個來源產生。待合成確認 |
+| Clock | 400、800 和 1600 MHz | 400 MHz 是取樣速率 80 MHz 的 5 倍, 三個 clock 由同一個來源產生。合成後符合, 尚未進行 layout |
 
 ---
 

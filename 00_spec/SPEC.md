@@ -1,6 +1,6 @@
 # MIMO Baseband Receiver SPEC
 
-> v0.30 (2026-12-26), 重新安排章節的順序, 全文改為規格的論述方式。規格的數值和規則沒有改變。各模組和 `MIMO_RX` 的 RTL 都已完成並通過模擬, 尚未合成。
+> v0.31 (2026-12-27), `MIMO_DET` 由 4 級 pipeline 改為 6 級, 相關的時間和容量依此更新。整個 `MIMO_RX` 已通過 RTL 模擬、合成和 1 個 frame 的 gate-level 模擬, 尚未進行 layout。
 
 本文件定義一個 4x4 MIMO-OFDM 接收機的硬體規格, 並說明各項設計所需的觀念、選擇的依據和計算的例子。
 

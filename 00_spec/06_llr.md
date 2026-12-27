@@ -125,7 +125,7 @@ SNR = 16 dB 時, I 約是 0.73, SNR 每增加 1 dB, I 增加 0.0488。因此 I �
 
 Latency 是 **3 cycles**。
 
-16 個乘法器的大小各是 7 x 5 bits, 面積小。改用 4 個乘法器輪流計算也符合時間限制, 但是 `MIMO_DET` 可能在連續 4 個 cycles 各輸出一筆, 因此需要增加一個 FIFO, 每筆 142 bits。估計減少的面積與 FIFO 的面積相近, 因此採用較簡單的 16 個乘法器。
+16 個乘法器的大小各是 7 x 5 bits, 面積小。改用 4 個乘法器輪流計算也符合時間限制, 但是 `MIMO_DET` 可能在連續 6 個 cycles 各輸出一筆, 因此需要增加一個 FIFO, 每筆 142 bits。估計減少的面積與 FIFO 的面積相近, 因此採用較簡單的 16 個乘法器。
 
 ## 6.3 Design of DEINTER
 
@@ -147,7 +147,7 @@ Latency 是 **3 cycles**。
 
 </div>
 
-1. **Change Clock**: `LLR` 使用 1.6 GHz, 其後的電路使用 400 MHz, 兩者之間以 FIFO 連接。最多使用 5 筆, 因此深度是 8。
+1. **Change Clock**: `LLR` 使用 1.6 GHz, 其後的電路使用 400 MHz, 兩者之間以 FIFO 連接。`MIMO_DET` 最多連續輸出 6 筆, 而相鄰兩筆的輸入至少間隔 24 cycles, 因此 FIFO 最多使用 7 筆, 深度是 8。
 2. **Store in Arrival Order**: 依照到達的順序寫入 512 x 45 bits 的 single-port SRAM, 一格儲存 8 個 LLR (40 bits)。一個 symbol 使用 243 格, SRAM 可以儲存兩個 symbol。讀寫同時發生時寫入優先, 因為輸入無法暫停。
 3. **Pick One Codeword**: 讀出整個 symbol, 只將屬於目前 codeword 的 LLR 寫入 **Collector**。3 個 codeword 共讀取 3 次。
 4. **Send 27 LLRs**: Collector 收齊一個 codeword 之後, 每個 cycle 輸出 27 個 LLR。
@@ -252,7 +252,7 @@ column 的範圍是 0 到 71: 除以 24 的商是 codeword 編號, 餘數是 ban
 |---|---|---|
 | `LLR` 的 latency 上限 | 8 cycles | 目前的設計是 3 cycles。合成後可能需要增加 pipeline 的級數 |
 | σ² 的來源 | 由外部輸入 `in_margin` (2σ²) 和 `in_inv_n0` (1/σ²) | 模擬中假設已知, 實際的 RX 需要自行估計。1/σ² 減少 10% 時, 所需的 SNR 增加 0.014 dB, 減少 20% 時增加 0.04 dB |
-| Clock | 1.6 GHz 和 400 MHz | 尚未合成。兩個 clock 由同一個來源產生, 但是 FIFO 不要求兩者對齊 |
+| Clock | 1.6 GHz 和 400 MHz | 合成後符合, 尚未進行 layout。兩個 clock 由同一個來源產生, 但是 FIFO 不要求兩者對齊 |
 
 ---
 

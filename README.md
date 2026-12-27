@@ -34,9 +34,10 @@
 | Python 浮點模型 | 完成, FER = 1% 需要 15.1 dB |
 | 定點分析 | 完成, 所有介面的位寬都已決定 |
 | RTL 和 testbench | 7 個模組和 top module 都通過 RTL 模擬 |
-| 合成和 gate-level 模擬 | **還沒有做**, 上面的 clock 是設計目標 |
+| 合成和 gate-level 模擬 | 合成後三個 clock 都符合 setup, 1 個 frame 的 gate-level 模擬通過 |
+| Layout | **還沒有做** |
 
-RTL 模擬中, SNR = 16.5 dB 的 1920 個 codeword 全部解對。從一個資料 symbol 的最後一個輸入到最後一筆 information bits, 最多 2.90 µs。
+RTL 模擬中, SNR = 16.5 dB 的 2112 個 codeword 全部解對。從一個資料 symbol 的最後一個輸入到最後一筆 information bits, 最多 3.14 µs。
 
 ## 從哪裡開始看
 
@@ -57,7 +58,7 @@ RTL 模擬中, SNR = 16.5 dB 的 1920 個 codeword 全部解對。從一個資�
 |---|---|
 | `00_TESTBED` | Testbench。`PATTERN.sv` 產生輸入和檢查輸出, `src` 放輸入的 hex 檔 |
 | `01_RTL` | RTL 和 RTL 模擬的指令 |
-| `02_SYN`、`03_GATE` | 合成和 gate-level 模擬。目前 `02_SYN` 只有檔案清單, `03_GATE` 還是空的 |
+| `02_SYN`、`03_GATE` | 合成和 gate-level 模擬。這裡只放 RTL 的檔案清單, 和製程有關的檔案不公開 |
 
 ## 怎麼執行
 

@@ -32,13 +32,13 @@ Fig. 8-1 是 RTL 模擬中一個 frame 的開頭, 只畫 lane 0。橘色是 pilo
 </div>
 
 1. **0 到 15.2 µs**: `CHE` 接收 pilot 並同時運算, 每個 pilot symbol 產生 **H** 的一個 column, 存入 H memory。
-2. **12.05 µs**: P3 的第一個 **H**(0) 存入之後, 4 個 column 齊全, `QRD` 開始計算 k = 0, 不等待 P3 結束。全部 255 個 k 在 17.24 µs 完成。
-3. **15.98 µs**: 第一筆資料 **y**(0) 到達。此時 `QRD` 尚未全部完成, 但是 k = 0 的 **Q** 和 **R** 在 12.17 µs 已完成。其後每個 k 的 **Q** 和 **R** 都早於 **y**(k), 例如 k = 243 在 17.02 µs 完成, 其 **y** 在 19.01 µs 到達。
-4. **15.98 到 19.13 µs**: `QHY`、`MIMO_DET` 和 `LLR` 接收資料並同時運算。D0 最後一筆使用的 **y**(243) 到達之後, 0.12 µs 內完成。
-5. **19.13 µs 之後**: `DEINTER` 在整個 symbol 到達之後, 才能依照 codeword 的順序讀出。讀取一個 codeword 需要 243 cycles = 0.61 µs, 因此第一個 codeword 在 19.76 µs 輸入 `LDPC_DEC`。
-6. **19.99、20.84、21.65 µs**: 三個 codeword 依序解碼完成並輸出。
+2. **12.06 µs**: P3 的第一個 **H**(0) 存入之後, 4 個 column 齊全, `QRD` 開始計算 k = 0, 不等待 P3 結束。全部 255 個 k 在 17.27 µs 完成。
+3. **16.00 µs**: 第一筆資料 **y**(0) 到達。此時 `QRD` 尚未全部完成, 但是 k = 0 的 **Q** 和 **R** 在 12.19 µs 已完成。其後每個 k 的 **Q** 和 **R** 都早於 **y**(k), 例如 k = 243 在 17.05 µs 完成, 其 **y** 在 19.04 µs 到達。
+4. **16.00 到 19.07 µs**: `QHY`、`MIMO_DET` 和 `LLR` 接收資料並同時運算。此 frame 中, D0 在 lane 0 的最後一筆 **y**(242) 到達之後約 0.05 µs 完成。最後幾筆的圈數較多時, 完成的時間會延後。
+5. **19.07 µs 之後**: `DEINTER` 在整個 symbol 到達之後, 才能依照 codeword 的順序讀出。讀取一個 codeword 需要 243 cycles = 0.61 µs, 因此第一個 codeword 在 19.69 µs 輸入 `LDPC_DEC`。
+6. **20.01、20.75、21.43 µs**: 三個 codeword 依序解碼完成並輸出。
 
-因此 D0 的 latency, 即從最後一筆 **y** 到最後一筆 information bits, 約是 2.5 µs, 主要是 `DEINTER` 和 `LDPC_DEC` 的時間。這段期間 D1 已在先前的模組中運算, 因此不影響 throughput。
+因此 D0 的 latency, 即從最後一筆 **y** 到最後一筆 information bits, 約是 2.2 µs, 主要是 `DEINTER` 和 `LDPC_DEC` 的時間。這段期間 D1 已在先前的模組中運算, 因此不影響 throughput。
 
 ### Time Budget
 
@@ -49,7 +49,7 @@ Fig. 8-1 是 RTL 模擬中一個 frame 的開頭, 只畫 lane 0。橘色是 pilo
 | `CHE` | 每個 pilot symbol | 128 個 pilot x 8 = 1024 | 1600 | 64% |
 | `QRD` | 每個 frame | 255 x 16 = 4080 | 64000 | 6% |
 | `QHY` | 每個資料 symbol | 122 x 16 = 1952 | 6400 | 31% |
-| `MIMO_DET` | 每個資料 symbol | 最慢的 frame 平均 35.6 x 122 = 4343 | 6400 | 68% |
+| `MIMO_DET` | 每個資料 symbol | 最慢的 frame 平均 39.9 x 122 = 4868 | 6400 | 76% |
 | `LLR` | 每個資料 symbol | 122 | 6400 | 2% |
 | `DEINTER` | 每個資料 symbol | 寫 243 + 讀 729 = 972 | 1600 | 61% |
 | `LDPC_DEC` | 每個資料 symbol | 最久 3 x 1651 = 4953 | 6400 | 77% |
@@ -110,7 +110,7 @@ y -> y memory (16) -> QHY -> FIFO (32) -> MIMO_DET -> LLR -> DEINTER -> LDPC_DEC
 
 **避免 FIFO overflow**: `QHY` 是 pipeline, 開始運算之後無法暫停。若在 FIFO 已滿時才停止, `QHY` 內部的資料沒有儲存的位置。因此控制電路計算的不是 FIFO 內的筆數, 而是已從 y memory 讀出、`MIMO_DET` 尚未接收的筆數, 稱為 `waiting`。每讀出一筆加 1, `MIMO_DET` 每接收一筆減 1, 達到 32 時停止讀取。因此每筆資料讀出之前, 已確保 FIFO 有對應的位置。
 
-**y memory 的容量**: y memory 已滿時會遺失資料, 因此以模擬確認其容量。時間模型中最多使用 6 筆。在刻意暫停 `MIMO_DET` 使 FIFO 已滿的測試中, 最多使用 10 筆。兩者都小於 16。
+**y memory 的容量**: y memory 已滿時會遺失資料, 因此以模擬確認其容量。以 200 個 frame 的時間模型, **y** 持續以最小間隔輸入時, SNR = 16 dB 最多使用 8 筆, 15 dB 最多使用 15 筆, 都小於 16。SNR 更低而且持續以最小間隔輸入時可能不足。**y** 平均輸入時, 兩種 SNR 都只使用 1 筆。
 
 **DEINTER 和 LDPC_DEC** 之間使用 `valid` 和 `ready`。`LDPC_DEC` 解碼期間 `in_ready` 為 low, `DEINTER` 的輸出保持不變。`DEINTER` 無法要求 `LLR` 暫停, 因此其 SRAM 可以儲存兩個 symbol, 寫入新的 symbol 時同時讀取前一個 symbol。
 
@@ -130,7 +130,9 @@ y -> y memory (16) -> QHY -> FIFO (32) -> MIMO_DET -> LLR -> DEINTER -> LDPC_DEC
 
 **定點模擬**: 將 `CHE` 到 `LLR` 的輸入和輸出捨入為選定的格式, `LDPC_DEC` 採用整數模型, 結果是 **15.0 dB**。因此定點化的損失預算尚未使用, 保留給 RTL 的誤差。上述模擬的 iteration 上限是 8 次, 採用 12 次時所需的 SNR 不會增加。
 
-**RTL 模擬** (尚未合成): SNR = 16.5 dB 時, 兩批資料共 1920 個 codeword 全部解碼正確。從一個資料 symbol 的最後一筆 **y** 到最後一筆 information bits, 最長是 **2.84 µs**。**y** 持續以最小間隔輸入 (每 5 cycles 一筆) 時, 最長是 **2.90 µs**。
+**RTL 模擬**: SNR = 16.5 dB 時, 22 個 frame 共 2112 個 codeword 全部解碼正確。從一個資料 symbol 的最後一筆 **y** 到最後一筆 information bits, 最長是 **3.06 µs**。**y** 持續以最小間隔輸入 (每 5 cycles 一筆) 時, 最長是 **3.14 µs**。
+
+**合成和 gate-level 模擬**: 整個 `MIMO_RX` 合成後, 三個 clock 的 setup 都沒有違反, 但是 800 MHz 和 1.6 GHz 沒有餘裕。以合成的 netlist 模擬 1 個 frame, 96 個 codeword 全部解碼正確。
 
 ## 8.4 Verification
 
@@ -162,7 +164,8 @@ y -> y memory (16) -> QHY -> FIFO (32) -> MIMO_DET -> LLR -> DEINTER -> LDPC_DEC
 
 ### Limitations
 
-- **合成**: 所有結果都是 RTL 模擬, 三個 clock 是否能達到尚未確認, 也沒有進行 gate-level 模擬。
+- **Layout**: 尚未進行。合成沒有計入繞線的 delay, 因此 800 MHz 和 1.6 GHz 的電路在 layout 後可能需要再增加 pipeline 的級數。
+- **Gate-level 模擬**: 只測試 1 個 frame。
 - **y memory 和 FIFO 已滿的情況**: 已用另外的壓力測試檢查, 尚未加入正式的 testbench。
 - **實際的環境**: 通道在一個 frame 內不變, 同步和頻率誤差假設已由前端處理, σ² 假設已知。
 
@@ -173,8 +176,8 @@ y -> y memory (16) -> QHY -> FIFO (32) -> MIMO_DET -> LLR -> DEINTER -> LDPC_DEC
 | 項目 | 目前的建議 | 說明 |
 |---|---|---|
 | 三個 clock 的來源 | 由同一個 PLL 除頻 | 合成時必須設定為同一個來源, 工具才會檢查其間的路徑 |
-| 資料 symbol 結束到輸出的時間 | 12 µs 以內 | RTL 模擬最長是 2.90 µs, 合成後增加 pipeline 級數仍有充分的餘裕 |
-| 1.6 GHz 達不到時 | 優先增加 pipeline 的級數 | `MIMO_DET` 可以降為 1.2 GHz ([5.6](05_mimo_det.md#56-note)), 但是 `LDPC_DEC` 的時間不足 |
+| 資料 symbol 結束到輸出的時間 | 12 µs 以內 | RTL 模擬最長是 3.14 µs, 增加 pipeline 級數仍有充分的餘裕 |
+| 1.6 GHz 達不到時 | 優先增加 pipeline 的級數 | 1.2 GHz 時, `MIMO_DET` ([5.2](05_mimo_det.md#processing-time)) 和 `LDPC_DEC` 的時間都不足 |
 
 ---
 

@@ -273,7 +273,7 @@ Fig. 4-5 以一個矩陣為例, 顯示 8 個 column 通過 16 個 PE 的過程�
 
 **y** 到達時, 對應的 **Q** 已經完成 ([Timing in a Frame](#timing-in-a-frame)), 因此 **y** 不需要等待 **Q**。y memory 的用途是處理 `MIMO_DET` 前方的 FIFO 已滿的情況: 此時 `QHY` 停止運算, 尚未處理的 **y** 暫存於 y memory。
 
-以時間模型模擬, **y** 每 5 cycles 輸入一筆時, SNR = 16 dB 最多使用 1 筆, 15 dB 最多使用 6 筆。因此容量採用 **16 筆**。
+以時間模型模擬, **y** 每 5 cycles 輸入一筆時, SNR = 16 dB 最多使用 8 筆, 15 dB 最多使用 15 筆。因此容量採用 **16 筆**。
 
 ## 4.4 Word Length
 
@@ -411,7 +411,7 @@ Fig. 4-5 以一個矩陣為例, 顯示 8 個 column 通過 16 個 PE 的過程�
 
 | 項目 | 目前的建議 | 說明 |
 |---|---|---|
-| `QRD` 的 clock | 800 MHz | 尚未合成。達不到時, 優先增加 pipeline 的級數 |
+| `QRD` 的 clock | 800 MHz | 合成後符合, 但是沒有餘裕。Layout 後達不到時, 優先增加 pipeline 的級數 |
 | `QRD` 的 latency 上限 | 200 cycles | 目前的設計是 87 cycles, 每次迭代使用一級 register 時是 150 cycles, 其餘為保留的空間 |
 | `QHY` 的 latency 上限 | 16 cycles | 目前的設計是 8 cycles。合成後可能需要增加 pipeline 的級數 |
 | Subcarrier 244 到 254 | `QRD` 仍然計算 | 這 11 個不放置資料, 省略可以節省約 4% 的時間。兩條 lane 都不處理這 11 個 |
