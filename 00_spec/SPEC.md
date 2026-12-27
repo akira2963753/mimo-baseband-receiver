@@ -1,6 +1,6 @@
 # MIMO Baseband Receiver SPEC
 
-> v0.31 (2026-12-27), `MIMO_DET` 由 4 級 pipeline 改為 6 級, 相關的時間和容量依此更新。整個 `MIMO_RX` 已通過 RTL 模擬、合成和 1 個 frame 的 gate-level 模擬, 尚未進行 layout。
+> v0.31 (2026-12-27), `MIMO_DET` 由 4 級 pipeline 改為 6 級, `MIMO_RX` 加入 reset synchronizer, 相關的時間和容量依此更新。整個 `MIMO_RX` 已通過 RTL 模擬、合成和 1 個 frame 的 gate-level 模擬, 尚未進行 layout。
 
 本文件定義一個 4x4 MIMO-OFDM 接收機的硬體規格, 並說明各項設計所需的觀念、選擇的依據和計算的例子。
 

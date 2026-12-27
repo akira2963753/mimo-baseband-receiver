@@ -81,7 +81,7 @@ module PATTERN (
         release clk;
         release clk_2x;
         release clk_4x;
-        @(negedge clk);
+        repeat(4) @(negedge clk); // the design leaves the reset two edges of clk later
     endtask
 
     //=============================================================

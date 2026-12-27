@@ -68,6 +68,10 @@ Fig. 8-1 是 RTL 模擬中一個 frame 的開頭, 只畫 lane 0。橘色是 pilo
 
 本設計的三個 clock 由**同一個來源**產生, 而且 rising edge 對齊: 400 MHz 的每個 rising edge 同時也是 800 MHz 和 1.6 GHz 的 rising edge。因此合成工具可以直接檢查不同 clock 之間的路徑, 不需要 synchronizer。需要處理的是兩側 cycle 長度不同的問題。
 
+**Reset 的同步**: `rst_n` 由外部輸入, 與 clock 沒有固定的關係。`rst_n` 變為 low 時, 所有 register 立即清除, 不需要 clock。但是變為 high 的時間若接近 clock 的 rising edge, 部分 register 會進入不確定的值。`MIMO_DET` 的 slot 編號在 pipeline 中循環, 沒有新的資料會覆寫, 因此一旦錯誤就會一直保留。
+
+因此 `MIMO_RX` 以兩個 `clk` 的 register 組成 **reset synchronizer**, 所有模組使用同步之後的 reset。此 reset 立即變為 low, 但是只在 `clk` 的 rising edge 之後才變為 high, 下一個 rising edge 之前所有 register 都已脫離 reset。`rst_n` 變為 high 之後, 至少 4 個 `clk` cycles 才能輸入第一筆資料。
+
 ### Clock Domain Crossing
 
 不同 clock 之間的傳遞分為三種情況:
@@ -165,6 +169,7 @@ y -> y memory (16) -> QHY -> FIFO (32) -> MIMO_DET -> LLR -> DEINTER -> LDPC_DEC
 ### Limitations
 
 - **Layout**: 尚未進行。合成沒有計入繞線的 delay, 因此 800 MHz 和 1.6 GHz 的電路在 layout 後可能需要再增加 pipeline 的級數。
+- **Hold**: 合成後仍有 2 條路徑有很小的 hold 違反, 將於後續重新合成時修正。
 - **Gate-level 模擬**: 只測試 1 個 frame。
 - **y memory 和 FIFO 已滿的情況**: 已用另外的壓力測試檢查, 尚未加入正式的 testbench。
 - **實際的環境**: 通道在一個 frame 內不變, 同步和頻率誤差假設已由前端處理, σ² 假設已知。

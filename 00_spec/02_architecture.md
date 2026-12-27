@@ -242,7 +242,7 @@ FFT 每 12.5 ns 接收一個 sample, 因此輸出的平均間隔不小於 12.5 n
 ## 2.10 Specifications
 
 1. Top module name: `MIMO_RX`。
-2. Reset 是 **asynchronous**、**active-low**。Reset 後所有輸出必須為 **0**。
+2. Reset 是 **asynchronous**、**active-low**。Reset 後所有輸出必須為 **0**。`rst_n` 可以在任何時間變為 high, 其後至少 **4 個 `clk` cycles** 才能輸入第一筆資料 (見 [8.2](08_integration.md#clock-domain))。
 3. `in_start` 只在每個 frame 的第一個 y(0) 為 high, 長度 **1 cycle**, 此時 `in_valid` 也是 high。
 4. `in_valid` 為 low 時, `in_k` 和 `in_y` 是 **unknown**, 不可使用。
 5. 每個 symbol 的 `in_valid` 為 high 共 **256 cycles**, `in_k` 依序為 0 到 255。

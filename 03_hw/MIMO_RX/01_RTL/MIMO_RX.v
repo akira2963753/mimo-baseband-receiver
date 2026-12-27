@@ -16,7 +16,7 @@ module MIMO_RX (
     input clk, // 400 MHz, for in_*
     input clk_2x, // 800 MHz
     input clk_4x, // 1.6 GHz, for out_*
-    input rst_n,
+    input rst_n, // can be released at any time, the first in_valid comes at least 4 cycles of clk later
     input in_start, // first y of a frame
     input in_valid, // at least 5 cycles apart
     input [7:0] in_k,
@@ -40,6 +40,10 @@ module MIMO_RX (
     localparam [7:0] DATA_NUM = 8'd244; // subcarriers that carry data
 
     genvar b, n;
+
+    // Reset synchronizer
+    reg [1:0] reset_sync;
+    wire sync_rst_n;
 
     // Input control
     reg active; // between in_start and the last y of the frame
@@ -94,14 +98,27 @@ module MIMO_RX (
     reg [35:0] r_wdata;
 
     //=============================================================
+    //                     Reset Synchronizer
+    //=============================================================
+    // The reset starts without a clock but ends right after a rising edge of clk, which is an edge of all three clocks. So
+    // the order in which the clocks start is always the same, and the release has a whole cycle of clk_4x to reach the
+    // flip-flops.
+    always @(posedge clk or negedge rst_n) begin
+        if(!rst_n) reset_sync <= 2'b00;
+        else reset_sync <= {reset_sync[0], 1'b1};
+    end
+
+    assign sync_rst_n = reset_sync[1];
+
+    //=============================================================
     //                        Input Control
     //=============================================================
     assign in_symbol = (in_start)? 5'd0 : symbol;
     assign in_pilot = in_valid & (in_start | active) & (in_symbol < FIRST_DATA_SYMBOL);
     assign in_data = in_valid & ~in_start & active & (symbol >= FIRST_DATA_SYMBOL) & (in_k < DATA_NUM);
 
-    always @(posedge clk or negedge rst_n) begin
-        if(!rst_n) begin
+    always @(posedge clk or negedge sync_rst_n) begin
+        if(!sync_rst_n) begin
             active <= 1'b0;
             symbol <= 5'd0;
         end
@@ -116,8 +133,8 @@ module MIMO_RX (
     end
 
     // The last vector of the frame before has left the lanes long before the first data of this frame
-    always @(posedge clk or negedge rst_n) begin
-        if(!rst_n) begin
+    always @(posedge clk or negedge sync_rst_n) begin
+        if(!sync_rst_n) begin
             margin <= 7'd0;
             inv_n0 <= 5'd0;
         end
@@ -132,7 +149,7 @@ module MIMO_RX (
     //=============================================================
     CHE u_che (
         .clk(clk),
-        .rst_n(rst_n),
+        .rst_n(sync_rst_n),
         .in_valid(in_pilot),
         .in_tx(in_symbol[1:0]),
         .in_k(in_k),
@@ -153,8 +170,8 @@ module MIMO_RX (
     assign h_write = wait_valid & ~h_read;
     assign h_addr = (h_read)? {read_k, read_cnt[1:0]} : {wait_k, wait_tx};
 
-    always @(posedge clk or negedge rst_n) begin
-        if(!rst_n) wait_valid <= 1'b0;
+    always @(posedge clk or negedge sync_rst_n) begin
+        if(!sync_rst_n) wait_valid <= 1'b0;
         else if(che_valid) wait_valid <= 1'b1;
         else if(h_write) wait_valid <= 1'b0;
     end
@@ -189,8 +206,8 @@ module MIMO_RX (
     assign read_start = (read_cnt == 3'd0) & ~wait_valid & (read_k < complete_num);
     assign h_read = read_start | ((read_cnt != 3'd0) & ~read_cnt[2]);
 
-    always @(posedge clk or negedge rst_n) begin
-        if(!rst_n) begin
+    always @(posedge clk or negedge sync_rst_n) begin
+        if(!sync_rst_n) begin
             read_cnt <= 3'd0;
             read_k <= 8'd0;
             complete_num <= 8'd0;
@@ -204,8 +221,8 @@ module MIMO_RX (
         end
     end
 
-    always @(posedge clk or negedge rst_n) begin
-        if(!rst_n) begin
+    always @(posedge clk or negedge sync_rst_n) begin
+        if(!sync_rst_n) begin
             h_valid <= 1'b0;
             h_bank <= 1'b0;
             h_k <= 8'd0;
@@ -220,8 +237,8 @@ module MIMO_RX (
     end
 
     // QRD wants in_valid for one of its cycles. In the second one the data has had the whole cycle of clk to arrive.
-    always @(posedge clk_2x or negedge rst_n) begin
-        if(!rst_n) clk_toggle_2x <= 1'b0;
+    always @(posedge clk_2x or negedge sync_rst_n) begin
+        if(!sync_rst_n) clk_toggle_2x <= 1'b0;
         else clk_toggle_2x <= clk_toggle;
     end
 
@@ -229,7 +246,7 @@ module MIMO_RX (
 
     QRD u_qrd (
         .clk(clk_2x),
-        .rst_n(rst_n),
+        .rst_n(sync_rst_n),
         .in_valid(h_valid & second_half),
         .in_k(h_k),
         .in_h_re((h_bank)? h_rdata[1][35:0] : h_rdata[0][35:0]),
@@ -247,8 +264,8 @@ module MIMO_RX (
     // A column stays for two cycles of clk_2x, so clk sees each of them exactly once
     assign hold_valid = (hold_cnt != 2'd0);
 
-    always @(posedge clk_2x or negedge rst_n) begin
-        if(!rst_n) hold_cnt <= 2'd0;
+    always @(posedge clk_2x or negedge sync_rst_n) begin
+        if(!sync_rst_n) hold_cnt <= 2'd0;
         else hold_cnt <= {hold_cnt[0], qrd_valid};
     end
 
@@ -293,7 +310,7 @@ module MIMO_RX (
             RX_LANE u_lane (
                 .clk(clk),
                 .clk_4x(clk_4x),
-                .rst_n(rst_n),
+                .rst_n(sync_rst_n),
                 .clk_toggle(clk_toggle),
                 .y_write(in_data & (in_k[0] == n)),
                 .y_wdata({in_y_im, in_y_re}),
@@ -439,7 +456,7 @@ module RX_LANE (
     //=============================================================
     //                         QHY Control
     //=============================================================
-    // Q^H of a frame is always complete before its data arrives (SPEC 3.2), so only y has to be there
+    // Q^H of a frame is always complete before its data arrives (SPEC 4.2), so only y has to be there
     assign read_start = (read_col == 2'd0) & (y_stored != 5'd0) & ~waiting[5] & ~y_write & ~q_write;
     assign read_en = read_start | ((read_col != 2'd0) & ~q_write);
 
