@@ -280,7 +280,7 @@ Fig. 4-5 以一個矩陣為例, 顯示 8 個 column 通過 16 個 PE 的過程�
 位寬影響 QR memory 的大小, 以及輸入 `MIMO_DET` 的雜訊。將正確的 **x** 代入 [4.1](#qr-decomposition) 的 ỹ = **Rx** + **Q**<sup>H</sup>**n**, 等號兩側的差包含雜訊和捨入誤差:
 
 ```math
-\text{noise} = \text{average of } \left| \tilde{\mathbf{y}} - \mathbf{R}\mathbf{x} \right|^2
+\text{noise} = \text{average of } \left| \tilde{𝐲} - 𝐑𝐱 \right|^2
 ```
 
 這個值增加的 dB 數等於所需 SNR 增加的 dB 數, 因此作為比較位寬的指標。方法與 [3.2](03_che.md#word-length) 相同: 整數 bits 固定, 每次只捨入一個訊號, SNR 是 16 dB。上限訂為 0.05 dB, 輸入的 **H** 採用已選定的 S2.6。結果如 Fig. 4-6 所示。
