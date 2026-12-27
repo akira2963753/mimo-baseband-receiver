@@ -51,7 +51,7 @@ The bandwidth and symbol timing follow the 80 MHz mode of IEEE 802.11ac. The des
 | [`02_fxp`](02_fxp) | Fixed-point analysis: bit-true models (`fxp_models`) and word-length simulations (`run`) |
 | [`03_hw`](03_hw) | RTL and testbenches, one directory per module |
 | [`08_drawio`](08_drawio) | Editable block diagrams |
-| [`09_html`](09_html) | Presentation slides in HTML |
+| [`09_html`](09_html) | Animation of the `QRD` systolic array (`QRD.html`), opened in a web browser |
 
 Each module directory in `03_hw` has the same structure:
 
