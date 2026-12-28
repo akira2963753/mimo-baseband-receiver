@@ -94,7 +94,7 @@
 **Q**<sup>H</sup> 不需要另外計算。所有旋轉的乘積等於 **Q**<sup>H</sup>, 因此將單位矩陣 **I** 放在 **H** 的右側, 進行相同的旋轉, **H** 成為 **R** 時, **I** 即成為 **Q**<sup>H</sup>。以 4.1 的例子表示:
 
 ```math
-\left[ \begin{array}{cc|cc} 3 & 1 & 1 & 0 \\ 4 & 2 & 0 & 1 \end{array} \right] \ \rightarrow \ \left[ \begin{array}{cc|cc} 5 & 2.2 & 0.6 & 0.8 \\ 0 & 0.4 & -0.8 & 0.6 \end{array} \right]
+[\,𝐇 \mid 𝐈\,] = \left[ \begin{array}{ccccc} 3 & 1 & \vert & 1 & 0 \\ 4 & 2 & \vert & 0 & 1 \end{array} \right] \ \rightarrow \ \left[ \begin{array}{ccccc} 5 & 2.2 & \vert & 0.6 & 0.8 \\ 0 & 0.4 & \vert & -0.8 & 0.6 \end{array} \right] = [\,𝐑 \mid 𝐐^{H}\,]
 ```
 
 ### CORDIC
